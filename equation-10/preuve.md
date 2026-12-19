@@ -1,11 +1,12 @@
 # Équation (10) de Kihel–Luca — preuve et vérifications
 
-**Résultat.** Pour \(n,y\) entiers strictement positifs, si
+**Résultat.** Pour \(n,y\) entiers strictement positifs, posons
 \[
- R(n)=\prod_{\substack{1\le k\le n\\(k,n)=1}} k,
- \qquad R(n)+1=y^2,
+ R(n)=\prod_{\substack{1\le k\le n\\(k,n)=1}} k.
 \]
-alors et seulement alors \((n,y)=(4,2)\) ou \((5,5)\). Pour les racines entières signées, les opposées s'ajoutent. L'argument de grande taille ci-dessous est écrit sur papier; le calcul fini a été vérifié par deux programmes. **Le théorème intégral n'est pas encore vérifié dans Lean.** Aucune hypothèse abc, de Beal ou de Riemann n'est utilisée.
+L'égalité \(R(n)+1=y^2\) est vraie si et seulement si \((n,y)=(4,2)\) ou \((5,5)\). Pour les racines entières signées, les opposées s'ajoutent. Aucune hypothèse abc, de Beal ou de Riemann n'est utilisée.
+
+Lean a vérifié le théorème complet [`KihelLuca.equation10`](lean-app/KihelLuca10.lean), y compris le calcul fini. La [preuve formelle](README_Lean.md) utilise des bornes élémentaires sur \(\psi\) et traite séparément \(3^{13}\) et \(3^{14}\). La démonstration ci-dessous utilise les bornes de Rosser et Schoenfeld sur \(\theta\) et deux programmes indépendants pour le calcul fini. Voir le [journal de vérification Lean](verification_lean.txt).
 
 ## 1. Réductions
 

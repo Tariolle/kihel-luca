@@ -17,10 +17,13 @@ up=$work/upstream
 cert=$work/certificate9.bin
 cover=$work/cover
 echo "Replay working directory (retained for logs and resume): $work"
-if [[ ! -d "$up/.git" ]]; then
+if [[ ! -e "$up/.git" ]]; then
   git init -q "$up"
+fi
+# A failed first fetch leaves a repository without a checked-out commit.
+if ! git -C "$up" rev-parse --verify --quiet 'HEAD^{commit}' >/dev/null; then
   git -C "$up" fetch --quiet --depth=1 https://github.com/Tariolle/brocard-ramanujan.git "$pin"
-  git -C "$up" checkout --quiet --detach FETCH_HEAD
+  git -C "$up" checkout --quiet --detach "$pin"
 fi
 test "$(git -C "$up" rev-parse HEAD)" = "$pin"
 test -z "$(git -C "$up" status --porcelain --untracked-files=no)"
@@ -29,7 +32,8 @@ python3 - "$up/lake-manifest.json" "$mathlib" <<'PY'
 import json, sys
 with open(sys.argv[1]) as f:
     pkg = next(p for p in json.load(f)['packages'] if p['name'] == 'mathlib')
-assert pkg['rev'] == sys.argv[2], pkg['rev']
+if pkg['rev'] != sys.argv[2]:
+    raise SystemExit(f"Unexpected Mathlib revision {pkg['rev']}")
 PY
 if [[ -f "$here/certificate9.bin" ]]; then
   cp "$here/certificate9.bin" "$cert"
@@ -39,8 +43,10 @@ import sys
 from pathlib import Path
 from certificate9 import generate, verify
 data = generate()
-assert verify(data) == 999997
-assert data.itemsize == 4
+if verify(data) != 999997:
+    raise SystemExit("Unexpected number of certificate exclusions")
+if data.itemsize != 4:
+    raise SystemExit("Expected 32-bit certificate words")
 if sys.byteorder != 'little': data.byteswap()
 Path(sys.argv[1]).write_bytes(data.tobytes())
 PY
