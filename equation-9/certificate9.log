@@ -1,0 +1,4 @@
+exclusions: 999997
+solutions: (4,2), (5,5)
+sha256: 7bc51abc42ab766f62066090889ff3f1c40548082c1bfa47e07da293604eb727
+negative control: bad witness for 9
