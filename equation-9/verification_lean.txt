@@ -1,0 +1,12 @@
+Equation (9) Lean kernel replay and separate statement import — 2026-12-19 UTC
+Mathlib v4.36.0 pin: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Palomar base: 064826230832ae3fdbad50cc0b242df1a528839b
+Certificate raw SHA-256: 7bc51abc42ab766f62066090889ff3f1c40548082c1bfa47e07da293604eb727
+All 245 replay chunks and the final join exited successfully.
+Joined interval: 8 ≤ n < 1000000. Small indices checked in KihelLuca9Statement.lean.
+Joined generated Lean module SHA-256: 3b5c43c22dae9851e2b76df3b6509ec0c1f49752645cff0d6c7b6ae1108e0739
+Public Lean source SHA-256: ff4563e7af91cafd56ae6f289532df743cb2defb39585087b68ab3b127a54fec
+Separate process imported KihelLuca9, re-stated the literal Finset product and applied KihelLuca9.eq9. Exit 0.
+@KihelLuca9.eq9 : ∀ {n y : ℕ}, 0 < n → (∏ d ∈ Finset.Icc 1 n with ¬d ∣ n, d + 1 = y ^ 2 ↔ n = 4 ∧ y = 2 ∨ n = 5 ∧ y = 5)
+'KihelLuca9.eq9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KihelLuca9.Replay.completeCover' depends on axioms: [propext]

@@ -1,0 +1,26 @@
+q[0]=1000003 témoins=499291
+q[1]=1000039 témoins=250340
+q[2]=1000099 témoins=125275
+q[3]=1000151 témoins=62554
+q[4]=1000159 témoins=31369
+q[5]=1000171 témoins=15643
+q[6]=1000183 témoins=7815
+q[7]=1000187 témoins=3828
+q[8]=1000199 témoins=1956
+q[9]=1000211 témoins=952
+q[10]=1000231 témoins=470
+q[11]=1000291 témoins=257
+q[12]=1000303 témoins=106
+q[13]=1000367 témoins=70
+q[14]=1000403 témoins=36
+q[15]=1000423 témoins=21
+q[16]=1000427 témoins=7
+q[17]=1000507 témoins=4
+q[18]=1000547 témoins=1
+q[20]=1000619 témoins=1
+q[22]=1000651 témoins=1
+Couverture intégrale: 999997 exclusions, exactement (4,2) et (5,5).
+
+real	0m1.579s
+user	0m1.544s
+sys	0m0.034s
