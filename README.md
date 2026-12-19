@@ -41,3 +41,7 @@ Use `sha256sum -c SHA256SUMS` to check the checked-in source files and logs. See
 ## Contributions
 
 Florent Tariolle selected the two equations, initiated the project, and directed the proof and verification work. Multiple AI agents assisted with the arguments, Lean formalization, and cross-checks. The source and method attributions are listed in [NOTICE.md](NOTICE.md).
+
+## License
+
+The original work in this repository is licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE.md](NOTICE.md) for third-party attributions and license terms.
