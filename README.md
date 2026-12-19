@@ -1,5 +1,7 @@
 # Two product-square equations of Kihel and Luca
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25425632.svg)](https://doi.org/10.5281/zenodo.25425632)
+
 Lean formalizations for equations (9) and (10) of O. Kihel and F. Luca, [*Variants of the Brocard-Ramanujan equation* (2008), p. 362](https://www.numdam.org/item/10.5802/jtnb.631.pdf#page=11). Both ask when a product of positive integers, plus one, is a square. The two products are different.
 
 | Equation | Product P(n) | Lean theorem |
