@@ -1,0 +1,2 @@
+'KihelDivisors.finite_farey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KihelDivisors.classification' depends on axioms: [propext, Classical.choice, Quot.sound]

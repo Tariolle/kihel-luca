@@ -1,0 +1,5 @@
+checked n even 2 <= n < 250000000; dyadic rows=13183594; accepted survivors n=4,6; rejected=13183592; blocks=30518; largest prime index=24; interval complete externally
+
+real	0m11.631s
+user	0m9.023s
+sys	0m0.362s

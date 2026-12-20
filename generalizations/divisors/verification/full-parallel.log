@@ -1,0 +1,677 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Coverage 10/800 batches through n=108, elapsed 0.0s, fresh=0, reused=10
+Coverage 20/800 batches through n=208, elapsed 0.0s, fresh=0, reused=20
+Coverage 30/800 batches through n=308, elapsed 0.0s, fresh=0, reused=30
+Coverage 40/800 batches through n=408, elapsed 0.0s, fresh=0, reused=40
+Coverage 50/800 batches through n=508, elapsed 0.0s, fresh=0, reused=50
+Coverage 60/800 batches through n=608, elapsed 0.0s, fresh=0, reused=60
+Coverage 70/800 batches through n=708, elapsed 0.0s, fresh=0, reused=70
+Coverage 80/800 batches through n=808, elapsed 0.0s, fresh=0, reused=80
+Coverage 90/800 batches through n=908, elapsed 0.0s, fresh=0, reused=90
+Coverage 100/800 batches through n=1008, elapsed 0.0s, fresh=0, reused=100
+Coverage 110/800 batches through n=1108, elapsed 0.0s, fresh=0, reused=110
+Coverage 120/800 batches through n=1208, elapsed 0.0s, fresh=0, reused=120
+Coverage 130/800 batches through n=1308, elapsed 0.0s, fresh=0, reused=130
+Coverage 140/800 batches through n=1408, elapsed 0.0s, fresh=0, reused=140
+Coverage 150/800 batches through n=1508, elapsed 0.0s, fresh=0, reused=150
+Coverage 160/800 batches through n=1608, elapsed 0.0s, fresh=0, reused=160
+Coverage 170/800 batches through n=1708, elapsed 0.1s, fresh=0, reused=170
+Coverage 180/800 batches through n=1808, elapsed 0.1s, fresh=0, reused=180
+Coverage 190/800 batches through n=1908, elapsed 0.1s, fresh=0, reused=190
+Coverage 200/800 batches through n=2008, elapsed 0.1s, fresh=0, reused=200
+Coverage 210/800 batches through n=2108, elapsed 0.1s, fresh=0, reused=210
+Coverage 220/800 batches through n=2208, elapsed 0.1s, fresh=0, reused=220
+Verified KihelFareyCases_2269_2279 in 3.477s
+Verified KihelFareyCases_2279_2289 in 3.576s
+Verified KihelFareyCases_2289_2299 in 3.635s
+Verified KihelFareyCases_2299_2309 in 3.632s
+Coverage 230/800 batches through n=2308, elapsed 7.3s, fresh=4, reused=226
+Verified KihelFareyCases_2309_2319 in 3.937s
+Verified KihelFareyCases_2319_2329 in 3.887s
+Verified KihelFareyCases_2339_2349 in 3.744s
+Verified KihelFareyCases_2329_2339 in 3.883s
+Verified KihelFareyCases_2359_2369 in 3.681s
+Verified KihelFareyCases_2349_2359 in 3.846s
+Verified KihelFareyCases_2369_2379 in 3.538s
+Verified KihelFareyCases_2379_2389 in 3.544s
+Verified KihelFareyCases_2389_2399 in 3.634s
+Verified KihelFareyCases_2399_2409 in 3.579s
+Coverage 240/800 batches through n=2408, elapsed 25.9s, fresh=14, reused=226
+Verified KihelFareyCases_2419_2429 in 4.344s
+Verified KihelFareyCases_2409_2419 in 4.445s
+Verified KihelFareyCases_2429_2439 in 4.614s
+Verified KihelFareyCases_2439_2449 in 4.566s
+Verified KihelFareyCases_2449_2459 in 3.681s
+Verified KihelFareyCases_2459_2469 in 3.885s
+Verified KihelFareyCases_2469_2479 in 4.037s
+Verified KihelFareyCases_2479_2489 in 4.034s
+Verified KihelFareyCases_2489_2499 in 4.095s
+Verified KihelFareyCases_2499_2509 in 4.191s
+Coverage 250/800 batches through n=2508, elapsed 47.0s, fresh=24, reused=226
+Verified KihelFareyCases_2509_2519 in 4.197s
+Verified KihelFareyCases_2519_2529 in 4.287s
+Verified KihelFareyCases_2529_2539 in 4.349s
+Verified KihelFareyCases_2539_2549 in 4.192s
+Verified KihelFareyCases_2549_2559 in 3.931s
+Verified KihelFareyCases_2559_2569 in 3.890s
+Verified KihelFareyCases_2569_2579 in 3.837s
+Verified KihelFareyCases_2579_2589 in 3.981s
+Verified KihelFareyCases_2589_2599 in 4.048s
+Verified KihelFareyCases_2599_2609 in 4.087s
+Coverage 260/800 batches through n=2608, elapsed 67.5s, fresh=34, reused=226
+Verified KihelFareyCases_2619_2629 in 4.534s
+Verified KihelFareyCases_2609_2619 in 4.536s
+Verified KihelFareyCases_2639_2649 in 4.649s
+Verified KihelFareyCases_2629_2639 in 4.697s
+Verified KihelFareyCases_2649_2659 in 4.689s
+Verified KihelFareyCases_2659_2669 in 4.757s
+Verified KihelFareyCases_2669_2679 in 4.344s
+Verified KihelFareyCases_2679_2689 in 4.433s
+Verified KihelFareyCases_2689_2699 in 4.508s
+Verified KihelFareyCases_2699_2709 in 4.450s
+Coverage 270/800 batches through n=2708, elapsed 90.4s, fresh=44, reused=226
+Verified KihelFareyCases_2709_2719 in 4.792s
+Verified KihelFareyCases_2719_2729 in 4.794s
+Verified KihelFareyCases_2729_2739 in 4.990s
+Verified KihelFareyCases_2739_2749 in 4.895s
+Verified KihelFareyCases_2749_2759 in 4.747s
+Verified KihelFareyCases_2759_2769 in 4.950s
+Verified KihelFareyCases_2769_2779 in 4.890s
+Verified KihelFareyCases_2779_2789 in 4.941s
+Verified KihelFareyCases_2789_2799 in 5.354s
+Verified KihelFareyCases_2799_2809 in 5.365s
+Coverage 280/800 batches through n=2808, elapsed 115.3s, fresh=54, reused=226
+Verified KihelFareyCases_2809_2819 in 4.199s
+Verified KihelFareyCases_2819_2829 in 4.298s
+Verified KihelFareyCases_2829_2839 in 4.536s
+Verified KihelFareyCases_2839_2849 in 4.442s
+Verified KihelFareyCases_2859_2869 in 4.743s
+Verified KihelFareyCases_2849_2859 in 5.056s
+Verified KihelFareyCases_2869_2879 in 4.339s
+Verified KihelFareyCases_2879_2889 in 4.233s
+Verified KihelFareyCases_2889_2899 in 4.551s
+Verified KihelFareyCases_2899_2909 in 4.599s
+Coverage 290/800 batches through n=2908, elapsed 137.9s, fresh=64, reused=226
+Verified KihelFareyCases_2909_2919 in 4.635s
+Verified KihelFareyCases_2919_2929 in 4.882s
+Verified KihelFareyCases_2929_2939 in 4.643s
+Verified KihelFareyCases_2939_2949 in 4.794s
+Verified KihelFareyCases_2949_2959 in 4.981s
+Verified KihelFareyCases_2959_2969 in 4.889s
+Verified KihelFareyCases_2969_2979 in 4.940s
+Verified KihelFareyCases_2979_2989 in 4.786s
+Verified KihelFareyCases_2989_2999 in 4.486s
+Verified KihelFareyCases_2999_3009 in 4.433s
+Coverage 300/800 batches through n=3008, elapsed 161.7s, fresh=74, reused=226
+Verified KihelFareyCases_3019_3029 in 4.364s
+Verified KihelFareyCases_3009_3019 in 4.602s
+Verified KihelFareyCases_3029_3039 in 4.551s
+Verified KihelFareyCases_3039_3049 in 4.485s
+Verified KihelFareyCases_3049_3059 in 4.456s
+Verified KihelFareyCases_3059_3069 in 4.584s
+Verified KihelFareyCases_3069_3079 in 4.596s
+Verified KihelFareyCases_3079_3089 in 4.542s
+Verified KihelFareyCases_3089_3099 in 4.388s
+Verified KihelFareyCases_3099_3109 in 4.456s
+Coverage 310/800 batches through n=3108, elapsed 184.4s, fresh=84, reused=226
+Verified KihelFareyCases_3109_3119 in 4.637s
+Verified KihelFareyCases_3119_3129 in 4.585s
+Verified KihelFareyCases_3129_3139 in 4.380s
+Verified KihelFareyCases_3139_3149 in 4.439s
+Verified KihelFareyCases_3149_3159 in 4.996s
+Verified KihelFareyCases_3159_3169 in 4.994s
+Verified KihelFareyCases_3169_3179 in 4.581s
+Verified KihelFareyCases_3179_3189 in 4.535s
+Verified KihelFareyCases_3189_3199 in 4.532s
+Verified KihelFareyCases_3199_3209 in 4.336s
+Coverage 320/800 batches through n=3208, elapsed 207.3s, fresh=94, reused=226
+Verified KihelFareyCases_3209_3219 in 4.486s
+Verified KihelFareyCases_3219_3229 in 4.589s
+Verified KihelFareyCases_3229_3239 in 4.588s
+Verified KihelFareyCases_3239_3249 in 4.649s
+Verified KihelFareyCases_3249_3259 in 4.690s
+Verified KihelFareyCases_3259_3269 in 4.588s
+Verified KihelFareyCases_3269_3279 in 4.638s
+Verified KihelFareyCases_3279_3289 in 4.651s
+Verified KihelFareyCases_3299_3309 in 5.142s
+Verified KihelFareyCases_3289_3299 in 5.400s
+Coverage 330/800 batches through n=3308, elapsed 231.1s, fresh=104, reused=226
+Verified KihelFareyCases_3309_3319 in 5.391s
+Verified KihelFareyCases_3319_3329 in 5.236s
+Verified KihelFareyCases_3339_3349 in 4.999s
+Verified KihelFareyCases_3329_3339 in 5.193s
+Verified KihelFareyCases_3349_3359 in 5.088s
+Verified KihelFareyCases_3359_3369 in 5.152s
+Verified KihelFareyCases_3369_3379 in 5.242s
+Verified KihelFareyCases_3379_3389 in 5.141s
+Verified KihelFareyCases_3389_3399 in 5.106s
+Verified KihelFareyCases_3399_3409 in 5.507s
+Coverage 340/800 batches through n=3408, elapsed 257.3s, fresh=114, reused=226
+Verified KihelFareyCases_3409_3419 in 5.135s
+Verified KihelFareyCases_3419_3429 in 5.186s
+Verified KihelFareyCases_3439_3449 in 4.986s
+Verified KihelFareyCases_3429_3439 in 5.035s
+Verified KihelFareyCases_3459_3469 in 4.791s
+Verified KihelFareyCases_3449_3459 in 4.841s
+Verified KihelFareyCases_3469_3479 in 4.790s
+Verified KihelFareyCases_3479_3489 in 4.943s
+Verified KihelFareyCases_3489_3499 in 5.091s
+Verified KihelFareyCases_3499_3509 in 4.990s
+Coverage 350/800 batches through n=3508, elapsed 282.3s, fresh=124, reused=226
+Verified KihelFareyCases_3509_3519 in 5.098s
+Verified KihelFareyCases_3519_3529 in 5.146s
+Verified KihelFareyCases_3529_3539 in 5.180s
+Verified KihelFareyCases_3539_3549 in 5.392s
+Verified KihelFareyCases_3549_3559 in 5.652s
+Verified KihelFareyCases_3559_3569 in 5.449s
+Verified KihelFareyCases_3569_3579 in 5.240s
+Verified KihelFareyCases_3579_3589 in 5.349s
+Verified KihelFareyCases_3589_3599 in 5.241s
+Verified KihelFareyCases_3599_3609 in 5.192s
+Coverage 360/800 batches through n=3608, elapsed 308.8s, fresh=134, reused=226
+Verified KihelFareyCases_3619_3629 in 5.290s
+Verified KihelFareyCases_3609_3619 in 5.344s
+Verified KihelFareyCases_3629_3639 in 5.195s
+Verified KihelFareyCases_3639_3649 in 5.245s
+Verified KihelFareyCases_3649_3659 in 5.388s
+Verified KihelFareyCases_3659_3669 in 5.539s
+Verified KihelFareyCases_3669_3679 in 5.236s
+Verified KihelFareyCases_3679_3689 in 5.267s
+Verified KihelFareyCases_3689_3699 in 5.384s
+Verified KihelFareyCases_3699_3709 in 5.546s
+Coverage 370/800 batches through n=3708, elapsed 335.8s, fresh=144, reused=226
+Verified KihelFareyCases_3709_3719 in 5.786s
+Verified KihelFareyCases_3719_3729 in 5.898s
+Verified KihelFareyCases_3729_3739 in 6.151s
+Verified KihelFareyCases_3739_3749 in 6.103s
+Verified KihelFareyCases_3749_3759 in 5.794s
+Verified KihelFareyCases_3759_3769 in 5.793s
+Verified KihelFareyCases_3769_3779 in 6.048s
+Verified KihelFareyCases_3779_3789 in 5.998s
+Verified KihelFareyCases_3789_3799 in 6.039s
+Verified KihelFareyCases_3799_3809 in 5.994s
+Coverage 380/800 batches through n=3808, elapsed 365.5s, fresh=154, reused=226
+Verified KihelFareyCases_3819_3829 in 6.091s
+Verified KihelFareyCases_3809_3819 in 6.190s
+Verified KihelFareyCases_3829_3839 in 6.489s
+Verified KihelFareyCases_3839_3849 in 6.489s
+Verified KihelFareyCases_3849_3859 in 6.544s
+Verified KihelFareyCases_3859_3869 in 6.494s
+Verified KihelFareyCases_3869_3879 in 6.099s
+Verified KihelFareyCases_3879_3889 in 6.095s
+Verified KihelFareyCases_3889_3899 in 6.143s
+Verified KihelFareyCases_3899_3909 in 6.251s
+Coverage 390/800 batches through n=3908, elapsed 397.1s, fresh=164, reused=226
+Verified KihelFareyCases_3909_3919 in 6.197s
+Verified KihelFareyCases_3919_3929 in 6.349s
+Verified KihelFareyCases_3929_3939 in 6.295s
+Verified KihelFareyCases_3939_3949 in 6.446s
+Verified KihelFareyCases_3949_3959 in 6.047s
+Verified KihelFareyCases_3959_3969 in 6.034s
+Verified KihelFareyCases_3969_3979 in 6.205s
+Verified KihelFareyCases_3979_3989 in 6.037s
+Verified KihelFareyCases_3989_3999 in 6.439s
+Verified KihelFareyCases_3999_4009 in 6.450s
+Coverage 400/800 batches through n=4008, elapsed 428.4s, fresh=174, reused=226
+Verified KihelFareyCases_4019_4029 in 6.341s
+Verified KihelFareyCases_4009_4019 in 6.390s
+Verified KihelFareyCases_4029_4039 in 6.395s
+Verified KihelFareyCases_4039_4049 in 6.497s
+Verified KihelFareyCases_4049_4059 in 6.392s
+Verified KihelFareyCases_4059_4069 in 6.545s
+Verified KihelFareyCases_4069_4079 in 6.452s
+Verified KihelFareyCases_4079_4089 in 6.664s
+Verified KihelFareyCases_4089_4099 in 6.600s
+Verified KihelFareyCases_4099_4109 in 6.297s
+Coverage 410/800 batches through n=4108, elapsed 460.8s, fresh=184, reused=226
+Verified KihelFareyCases_4109_4119 in 6.604s
+Verified KihelFareyCases_4119_4129 in 6.654s
+Verified KihelFareyCases_4129_4139 in 6.709s
+Verified KihelFareyCases_4139_4149 in 6.855s
+Verified KihelFareyCases_4149_4159 in 6.645s
+Verified KihelFareyCases_4159_4169 in 6.649s
+Verified KihelFareyCases_4169_4179 in 6.202s
+Verified KihelFareyCases_4179_4189 in 6.309s
+Verified KihelFareyCases_4189_4199 in 5.939s
+Verified KihelFareyCases_4199_4209 in 5.990s
+Coverage 420/800 batches through n=4208, elapsed 493.3s, fresh=194, reused=226
+Verified KihelFareyCases_4219_4229 in 6.809s
+Verified KihelFareyCases_4209_4219 in 6.813s
+Verified KihelFareyCases_4229_4239 in 6.645s
+Verified KihelFareyCases_4239_4249 in 6.646s
+Verified KihelFareyCases_4249_4259 in 6.319s
+Verified KihelFareyCases_4259_4269 in 6.415s
+Verified KihelFareyCases_4279_4289 in 6.142s
+Verified KihelFareyCases_4269_4279 in 6.461s
+Verified KihelFareyCases_4289_4299 in 6.858s
+Verified KihelFareyCases_4299_4309 in 6.649s
+Coverage 430/800 batches through n=4308, elapsed 526.2s, fresh=204, reused=226
+Verified KihelFareyCases_4309_4319 in 6.557s
+Verified KihelFareyCases_4319_4329 in 6.695s
+Verified KihelFareyCases_4329_4339 in 6.731s
+Verified KihelFareyCases_4339_4349 in 6.837s
+Verified KihelFareyCases_4349_4359 in 6.919s
+Verified KihelFareyCases_4359_4369 in 6.776s
+Verified KihelFareyCases_4369_4379 in 6.403s
+Verified KihelFareyCases_4379_4389 in 6.604s
+Verified KihelFareyCases_4389_4399 in 6.502s
+Verified KihelFareyCases_4399_4409 in 6.307s
+Coverage 440/800 batches through n=4408, elapsed 559.4s, fresh=214, reused=226
+Verified KihelFareyCases_4409_4419 in 6.653s
+Verified KihelFareyCases_4419_4429 in 6.853s
+Verified KihelFareyCases_4439_4449 in 6.259s
+Verified KihelFareyCases_4429_4439 in 6.459s
+Verified KihelFareyCases_4449_4459 in 6.491s
+Verified KihelFareyCases_4459_4469 in 6.690s
+Verified KihelFareyCases_4469_4479 in 6.302s
+Verified KihelFareyCases_4479_4489 in 6.655s
+Verified KihelFareyCases_4489_4499 in 6.552s
+Verified KihelFareyCases_4499_4509 in 6.501s
+Coverage 450/800 batches through n=4508, elapsed 592.4s, fresh=224, reused=226
+Verified KihelFareyCases_4509_4519 in 6.863s
+Verified KihelFareyCases_4519_4529 in 7.303s
+Verified KihelFareyCases_4529_4539 in 6.645s
+Verified KihelFareyCases_4539_4549 in 6.645s
+Verified KihelFareyCases_4549_4559 in 6.751s
+Verified KihelFareyCases_4559_4569 in 6.644s
+Verified KihelFareyCases_4569_4579 in 8.340s
+Verified KihelFareyCases_4579_4589 in 8.390s
+Verified KihelFareyCases_4589_4599 in 7.572s
+Verified KihelFareyCases_4599_4609 in 7.517s
+Coverage 460/800 batches through n=4608, elapsed 628.9s, fresh=234, reused=226
+Verified KihelFareyCases_4609_4619 in 8.343s
+Verified KihelFareyCases_4619_4629 in 8.809s
+Verified KihelFareyCases_4629_4639 in 8.228s
+Verified KihelFareyCases_4639_4649 in 8.711s
+Verified KihelFareyCases_4649_4659 in 10.857s
+Verified KihelFareyCases_4659_4669 in 10.368s
+Verified KihelFareyCases_4669_4679 in 8.967s
+Verified KihelFareyCases_4679_4689 in 8.714s
+Verified KihelFareyCases_4689_4699 in 7.507s
+Verified KihelFareyCases_4699_4709 in 7.463s
+Coverage 470/800 batches through n=4708, elapsed 672.9s, fresh=244, reused=226
+Verified KihelFareyCases_4709_4719 in 7.661s
+Verified KihelFareyCases_4719_4729 in 7.605s
+Verified KihelFareyCases_4729_4739 in 7.401s
+Verified KihelFareyCases_4739_4749 in 7.761s
+Verified KihelFareyCases_4749_4759 in 7.958s
+Verified KihelFareyCases_4759_4769 in 7.750s
+Verified KihelFareyCases_4769_4779 in 7.197s
+Verified KihelFareyCases_4779_4789 in 6.996s
+Verified KihelFareyCases_4799_4809 in 7.359s
+Verified KihelFareyCases_4789_4799 in 7.609s
+Coverage 480/800 batches through n=4808, elapsed 710.6s, fresh=254, reused=226
+Verified KihelFareyCases_4809_4819 in 9.052s
+Verified KihelFareyCases_4819_4829 in 9.102s
+Verified KihelFareyCases_4839_4849 in 8.161s
+Verified KihelFareyCases_4829_4839 in 8.363s
+Verified KihelFareyCases_4849_4859 in 7.872s
+Verified KihelFareyCases_4859_4869 in 7.980s
+Verified KihelFareyCases_4879_4889 in 8.371s
+Verified KihelFareyCases_4869_4879 in 8.684s
+Verified KihelFareyCases_4889_4899 in 9.475s
+Verified KihelFareyCases_4899_4909 in 9.519s
+Coverage 490/800 batches through n=4908, elapsed 754.0s, fresh=264, reused=226
+Verified KihelFareyCases_4919_4929 in 8.150s
+Verified KihelFareyCases_4909_4919 in 8.822s
+Verified KihelFareyCases_4929_4939 in 8.198s
+Verified KihelFareyCases_4939_4949 in 8.082s
+Verified KihelFareyCases_4949_4959 in 8.174s
+Verified KihelFareyCases_4959_4969 in 8.052s
+Verified KihelFareyCases_4969_4979 in 9.171s
+Verified KihelFareyCases_4979_4989 in 9.179s
+Verified KihelFareyCases_4989_4999 in 8.258s
+Verified KihelFareyCases_4999_5009 in 8.161s
+Coverage 500/800 batches through n=5008, elapsed 796.2s, fresh=274, reused=226
+Verified KihelFareyCases_5019_5029 in 7.707s
+Verified KihelFareyCases_5009_5019 in 8.012s
+Verified KihelFareyCases_5029_5039 in 8.010s
+Verified KihelFareyCases_5039_5049 in 7.815s
+Verified KihelFareyCases_5049_5059 in 7.800s
+Verified KihelFareyCases_5059_5069 in 7.810s
+Verified KihelFareyCases_5069_5079 in 8.001s
+Verified KihelFareyCases_5079_5089 in 8.116s
+Verified KihelFareyCases_5089_5099 in 8.115s
+Verified KihelFareyCases_5099_5109 in 8.031s
+Coverage 510/800 batches through n=5108, elapsed 836.0s, fresh=284, reused=226
+Verified KihelFareyCases_5109_5119 in 8.218s
+Verified KihelFareyCases_5119_5129 in 8.237s
+Verified KihelFareyCases_5139_5149 in 8.695s
+Verified KihelFareyCases_5129_5139 in 8.922s
+Verified KihelFareyCases_5149_5159 in 8.323s
+Verified KihelFareyCases_5159_5169 in 8.661s
+Verified KihelFareyCases_5169_5179 in 8.048s
+Verified KihelFareyCases_5179_5189 in 8.275s
+Verified KihelFareyCases_5189_5199 in 8.781s
+Verified KihelFareyCases_5199_5209 in 8.864s
+Coverage 520/800 batches through n=5208, elapsed 878.8s, fresh=294, reused=226
+Verified KihelFareyCases_5209_5219 in 9.037s
+Verified KihelFareyCases_5219_5229 in 9.375s
+Verified KihelFareyCases_5229_5239 in 8.967s
+Verified KihelFareyCases_5239_5249 in 8.779s
+Verified KihelFareyCases_5249_5259 in 9.386s
+Verified KihelFareyCases_5259_5269 in 10.199s
+Verified KihelFareyCases_5269_5279 in 9.571s
+Verified KihelFareyCases_5279_5289 in 9.822s
+Verified KihelFareyCases_5289_5299 in 10.530s
+Verified KihelFareyCases_5299_5309 in 9.885s
+Coverage 530/800 batches through n=5308, elapsed 926.9s, fresh=304, reused=226
+Verified KihelFareyCases_5309_5319 in 10.856s
+Verified KihelFareyCases_5319_5329 in 11.220s
+Verified KihelFareyCases_5339_5349 in 9.462s
+Verified KihelFareyCases_5329_5339 in 10.472s
+Verified KihelFareyCases_5359_5369 in 9.851s
+Verified KihelFareyCases_5349_5359 in 10.583s
+Verified KihelFareyCases_5369_5379 in 10.073s
+Verified KihelFareyCases_5379_5389 in 9.852s
+Verified KihelFareyCases_5389_5399 in 10.253s
+Verified KihelFareyCases_5399_5409 in 10.133s
+Coverage 540/800 batches through n=5408, elapsed 978.1s, fresh=314, reused=226
+Verified KihelFareyCases_5419_5429 in 9.284s
+Verified KihelFareyCases_5409_5419 in 9.284s
+Verified KihelFareyCases_5439_5449 in 9.381s
+Verified KihelFareyCases_5429_5439 in 9.539s
+Verified KihelFareyCases_5449_5459 in 9.552s
+Verified KihelFareyCases_5459_5469 in 10.044s
+Verified KihelFareyCases_5469_5479 in 9.514s
+Verified KihelFareyCases_5479_5489 in 9.571s
+Verified KihelFareyCases_5489_5499 in 9.419s
+Verified KihelFareyCases_5499_5509 in 9.465s
+Coverage 550/800 batches through n=5508, elapsed 1026.0s, fresh=324, reused=226
+Verified KihelFareyCases_5519_5529 in 9.626s
+Verified KihelFareyCases_5509_5519 in 10.413s
+Verified KihelFareyCases_5539_5549 in 9.768s
+Verified KihelFareyCases_5529_5539 in 9.916s
+Verified KihelFareyCases_5549_5559 in 8.822s
+Verified KihelFareyCases_5559_5569 in 8.927s
+Verified KihelFareyCases_5569_5579 in 9.013s
+Verified KihelFareyCases_5579_5589 in 9.162s
+Verified KihelFareyCases_5589_5599 in 9.754s
+Verified KihelFareyCases_5599_5609 in 9.406s
+Coverage 560/800 batches through n=5608, elapsed 1073.1s, fresh=334, reused=226
+Verified KihelFareyCases_5619_5629 in 9.411s
+Verified KihelFareyCases_5609_5619 in 9.513s
+Verified KihelFareyCases_5629_5639 in 9.000s
+Verified KihelFareyCases_5639_5649 in 8.901s
+Verified KihelFareyCases_5649_5659 in 9.365s
+Verified KihelFareyCases_5659_5669 in 9.615s
+Verified KihelFareyCases_5669_5679 in 9.306s
+Verified KihelFareyCases_5679_5689 in 9.460s
+Verified KihelFareyCases_5699_5709 in 9.200s
+Verified KihelFareyCases_5689_5699 in 9.913s
+Coverage 570/800 batches through n=5708, elapsed 1120.1s, fresh=344, reused=226
+Verified KihelFareyCases_5709_5719 in 8.929s
+Verified KihelFareyCases_5719_5729 in 9.277s
+Verified KihelFareyCases_5729_5739 in 9.320s
+Verified KihelFareyCases_5739_5749 in 9.365s
+Verified KihelFareyCases_5749_5759 in 9.707s
+Verified KihelFareyCases_5759_5769 in 9.857s
+Verified KihelFareyCases_5769_5779 in 10.689s
+Verified KihelFareyCases_5779_5789 in 10.319s
+Verified KihelFareyCases_5789_5799 in 9.611s
+Verified KihelFareyCases_5799_5809 in 9.625s
+Coverage 580/800 batches through n=5808, elapsed 1168.5s, fresh=354, reused=226
+Verified KihelFareyCases_5809_5819 in 10.631s
+Verified KihelFareyCases_5819_5829 in 11.069s
+Verified KihelFareyCases_5829_5839 in 10.114s
+Verified KihelFareyCases_5839_5849 in 10.931s
+Verified KihelFareyCases_5849_5859 in 9.265s
+Verified KihelFareyCases_5859_5869 in 9.426s
+Verified KihelFareyCases_5869_5879 in 9.425s
+Verified KihelFareyCases_5879_5889 in 9.373s
+Verified KihelFareyCases_5889_5899 in 10.575s
+Verified KihelFareyCases_5899_5909 in 11.227s
+Coverage 590/800 batches through n=5908, elapsed 1220.6s, fresh=364, reused=226
+Verified KihelFareyCases_5909_5919 in 11.791s
+Verified KihelFareyCases_5919_5929 in 11.623s
+Verified KihelFareyCases_5929_5939 in 11.304s
+Verified KihelFareyCases_5939_5949 in 11.216s
+Verified KihelFareyCases_5949_5959 in 11.426s
+Verified KihelFareyCases_5959_5969 in 11.674s
+Verified KihelFareyCases_5969_5979 in 12.039s
+Verified KihelFareyCases_5979_5989 in 11.212s
+Verified KihelFareyCases_5989_5999 in 11.589s
+Verified KihelFareyCases_5999_6009 in 11.196s
+Coverage 600/800 batches through n=6008, elapsed 1277.5s, fresh=374, reused=226
+Verified KihelFareyCases_6019_6029 in 10.475s
+Verified KihelFareyCases_6009_6019 in 10.630s
+Verified KihelFareyCases_6029_6039 in 10.826s
+Verified KihelFareyCases_6039_6049 in 11.076s
+Verified KihelFareyCases_6049_6059 in 12.299s
+Verified KihelFareyCases_6059_6069 in 13.457s
+Verified KihelFareyCases_6069_6079 in 12.775s
+Verified KihelFareyCases_6079_6089 in 12.867s
+Verified KihelFareyCases_6089_6099 in 12.456s
+Verified KihelFareyCases_6099_6109 in 11.405s
+Coverage 610/800 batches through n=6108, elapsed 1336.9s, fresh=384, reused=226
+Verified KihelFareyCases_6109_6119 in 12.400s
+Verified KihelFareyCases_6119_6129 in 12.553s
+Verified KihelFareyCases_6129_6139 in 12.466s
+Verified KihelFareyCases_6139_6149 in 12.718s
+Verified KihelFareyCases_6149_6159 in 12.402s
+Verified KihelFareyCases_6159_6169 in 12.008s
+Verified KihelFareyCases_6169_6179 in 12.390s
+Verified KihelFareyCases_6179_6189 in 12.202s
+Verified KihelFareyCases_6189_6199 in 13.060s
+Verified KihelFareyCases_6199_6209 in 12.993s
+Coverage 620/800 batches through n=6208, elapsed 1399.4s, fresh=394, reused=226
+Verified KihelFareyCases_6209_6219 in 11.642s
+Verified KihelFareyCases_6219_6229 in 11.643s
+Verified KihelFareyCases_6239_6249 in 11.350s
+Verified KihelFareyCases_6229_6239 in 11.480s
+Verified KihelFareyCases_6249_6259 in 11.700s
+Verified KihelFareyCases_6259_6269 in 11.657s
+Verified KihelFareyCases_6269_6279 in 11.641s
+Verified KihelFareyCases_6279_6289 in 11.752s
+Verified KihelFareyCases_6289_6299 in 11.282s
+Verified KihelFareyCases_6299_6309 in 11.136s
+Coverage 630/800 batches through n=6308, elapsed 1457.1s, fresh=404, reused=226
+Verified KihelFareyCases_6309_6319 in 10.921s
+Verified KihelFareyCases_6319_6329 in 11.826s
+Verified KihelFareyCases_6329_6339 in 11.425s
+Verified KihelFareyCases_6339_6349 in 11.931s
+Verified KihelFareyCases_6349_6359 in 12.650s
+Verified KihelFareyCases_6359_6369 in 11.946s
+Verified KihelFareyCases_6369_6379 in 13.199s
+Verified KihelFareyCases_6379_6389 in 13.296s
+Verified KihelFareyCases_6389_6399 in 12.996s
+Verified KihelFareyCases_6399_6409 in 12.843s
+Coverage 640/800 batches through n=6408, elapsed 1519.0s, fresh=414, reused=226
+Verified KihelFareyCases_6409_6419 in 13.620s
+Verified KihelFareyCases_6419_6429 in 13.856s
+Verified KihelFareyCases_6429_6439 in 10.814s
+Verified KihelFareyCases_6439_6449 in 10.812s
+Verified KihelFareyCases_6449_6459 in 11.764s
+Verified KihelFareyCases_6459_6469 in 12.010s
+Verified KihelFareyCases_6469_6479 in 13.525s
+Verified KihelFareyCases_6479_6489 in 13.322s
+Verified KihelFareyCases_6489_6499 in 12.789s
+Verified KihelFareyCases_6499_6509 in 12.711s
+Coverage 650/800 batches through n=6508, elapsed 1581.7s, fresh=424, reused=226
+Verified KihelFareyCases_6509_6519 in 12.935s
+Verified KihelFareyCases_6519_6529 in 13.105s
+Verified KihelFareyCases_6529_6539 in 12.703s
+Verified KihelFareyCases_6539_6549 in 13.111s
+Verified KihelFareyCases_6549_6559 in 12.444s
+Verified KihelFareyCases_6559_6569 in 12.387s
+Verified KihelFareyCases_6569_6579 in 12.387s
+Verified KihelFareyCases_6579_6589 in 12.301s
+Verified KihelFareyCases_6589_6599 in 11.695s
+Verified KihelFareyCases_6599_6609 in 11.376s
+Coverage 660/800 batches through n=6608, elapsed 1644.0s, fresh=434, reused=226
+Verified KihelFareyCases_6609_6619 in 12.918s
+Verified KihelFareyCases_6619_6629 in 12.919s
+Verified KihelFareyCases_6639_6649 in 12.955s
+Verified KihelFareyCases_6629_6639 in 13.007s
+Verified KihelFareyCases_6649_6659 in 11.893s
+Verified KihelFareyCases_6659_6669 in 11.989s
+Verified KihelFareyCases_6679_6689 in 11.076s
+Verified KihelFareyCases_6669_6679 in 11.869s
+Verified KihelFareyCases_6689_6699 in 10.917s
+Verified KihelFareyCases_6699_6709 in 11.128s
+Coverage 670/800 batches through n=6708, elapsed 1704.8s, fresh=444, reused=226
+Verified KihelFareyCases_6709_6719 in 12.139s
+Verified KihelFareyCases_6719_6729 in 12.973s
+Verified KihelFareyCases_6729_6739 in 12.359s
+Verified KihelFareyCases_6739_6749 in 12.784s
+Verified KihelFareyCases_6749_6759 in 11.581s
+Verified KihelFareyCases_6759_6769 in 11.778s
+Verified KihelFareyCases_6769_6779 in 10.875s
+Verified KihelFareyCases_6779_6789 in 11.031s
+Verified KihelFareyCases_6789_6799 in 11.224s
+Verified KihelFareyCases_6799_6809 in 10.818s
+Coverage 680/800 batches through n=6808, elapsed 1764.2s, fresh=454, reused=226
+Verified KihelFareyCases_6819_6829 in 11.636s
+Verified KihelFareyCases_6809_6819 in 11.636s
+Verified KihelFareyCases_6829_6839 in 11.487s
+Verified KihelFareyCases_6839_6849 in 11.488s
+Verified KihelFareyCases_6859_6869 in 10.806s
+Verified KihelFareyCases_6849_6859 in 11.483s
+Verified KihelFareyCases_6869_6879 in 11.525s
+Verified KihelFareyCases_6879_6889 in 11.479s
+Verified KihelFareyCases_6889_6899 in 12.774s
+Verified KihelFareyCases_6899_6909 in 12.996s
+Coverage 690/800 batches through n=6908, elapsed 1823.3s, fresh=464, reused=226
+Verified KihelFareyCases_6909_6919 in 12.961s
+Verified KihelFareyCases_6919_6929 in 13.382s
+Verified KihelFareyCases_6929_6939 in 14.047s
+Verified KihelFareyCases_6939_6949 in 12.982s
+Verified KihelFareyCases_6949_6959 in 12.562s
+Verified KihelFareyCases_6959_6969 in 12.851s
+Verified KihelFareyCases_6969_6979 in 13.746s
+Verified KihelFareyCases_6979_6989 in 14.523s
+Verified KihelFareyCases_6989_6999 in 13.565s
+Verified KihelFareyCases_6999_7009 in 12.840s
+Coverage 700/800 batches through n=7008, elapsed 1889.9s, fresh=474, reused=226
+Verified KihelFareyCases_7019_7029 in 13.156s
+Verified KihelFareyCases_7009_7019 in 13.661s
+Verified KihelFareyCases_7029_7039 in 14.364s
+Verified KihelFareyCases_7039_7049 in 14.060s
+Verified KihelFareyCases_7049_7059 in 13.528s
+Verified KihelFareyCases_7059_7069 in 14.260s
+Verified KihelFareyCases_7069_7079 in 14.402s
+Verified KihelFareyCases_7079_7089 in 13.852s
+Verified KihelFareyCases_7089_7099 in 14.664s
+Verified KihelFareyCases_7099_7109 in 14.327s
+Coverage 710/800 batches through n=7108, elapsed 1960.0s, fresh=484, reused=226
+Verified KihelFareyCases_7119_7129 in 14.275s
+Verified KihelFareyCases_7109_7119 in 14.381s
+Verified KihelFareyCases_7129_7139 in 13.441s
+Verified KihelFareyCases_7139_7149 in 13.649s
+Verified KihelFareyCases_7159_7169 in 12.526s
+Verified KihelFareyCases_7149_7159 in 12.848s
+Verified KihelFareyCases_7179_7189 in 13.432s
+Verified KihelFareyCases_7169_7179 in 13.812s
+Verified KihelFareyCases_7189_7199 in 14.317s
+Verified KihelFareyCases_7199_7209 in 14.490s
+Coverage 720/800 batches through n=7208, elapsed 2028.9s, fresh=494, reused=226
+Verified KihelFareyCases_7209_7219 in 13.496s
+Verified KihelFareyCases_7219_7229 in 14.054s
+Verified KihelFareyCases_7229_7239 in 12.640s
+Verified KihelFareyCases_7239_7249 in 13.040s
+Verified KihelFareyCases_7249_7259 in 12.973s
+Verified KihelFareyCases_7259_7269 in 13.253s
+Verified KihelFareyCases_7269_7279 in 13.155s
+Verified KihelFareyCases_7279_7289 in 12.883s
+Verified KihelFareyCases_7289_7299 in 12.940s
+Verified KihelFareyCases_7299_7309 in 13.754s
+Coverage 730/800 batches through n=7308, elapsed 2095.9s, fresh=504, reused=226
+Verified KihelFareyCases_7309_7319 in 12.945s
+Verified KihelFareyCases_7319_7329 in 13.033s
+Verified KihelFareyCases_7329_7339 in 13.272s
+Verified KihelFareyCases_7339_7349 in 13.086s
+Verified KihelFareyCases_7349_7359 in 13.772s
+Verified KihelFareyCases_7359_7369 in 13.703s
+Verified KihelFareyCases_7369_7379 in 13.077s
+Verified KihelFareyCases_7379_7389 in 12.838s
+Verified KihelFareyCases_7389_7399 in 12.137s
+Verified KihelFareyCases_7399_7409 in 12.122s
+Coverage 740/800 batches through n=7408, elapsed 2160.6s, fresh=514, reused=226
+Verified KihelFareyCases_7409_7419 in 11.822s
+Verified KihelFareyCases_7419_7429 in 12.277s
+Verified KihelFareyCases_7429_7439 in 12.484s
+Verified KihelFareyCases_7439_7449 in 12.446s
+Verified KihelFareyCases_7449_7459 in 12.277s
+Verified KihelFareyCases_7459_7469 in 12.456s
+Verified KihelFareyCases_7469_7479 in 12.735s
+Verified KihelFareyCases_7479_7489 in 13.010s
+Verified KihelFareyCases_7489_7499 in 12.435s
+Verified KihelFareyCases_7499_7509 in 12.164s
+Coverage 750/800 batches through n=7508, elapsed 2223.0s, fresh=524, reused=226
+Verified KihelFareyCases_7509_7519 in 13.026s
+Verified KihelFareyCases_7519_7529 in 12.627s
+Verified KihelFareyCases_7529_7539 in 13.583s
+Verified KihelFareyCases_7539_7549 in 14.357s
+Verified KihelFareyCases_7549_7559 in 13.564s
+Verified KihelFareyCases_7559_7569 in 14.109s
+Verified KihelFareyCases_7569_7579 in 14.057s
+Verified KihelFareyCases_7579_7589 in 14.149s
+Verified KihelFareyCases_7589_7599 in 13.032s
+Verified KihelFareyCases_7599_7609 in 12.848s
+Coverage 760/800 batches through n=7608, elapsed 2291.1s, fresh=534, reused=226
+Verified KihelFareyCases_7609_7619 in 12.226s
+Verified KihelFareyCases_7619_7629 in 12.289s
+Verified KihelFareyCases_7639_7649 in 12.370s
+Verified KihelFareyCases_7629_7639 in 12.534s
+Verified KihelFareyCases_7649_7659 in 12.268s
+Verified KihelFareyCases_7659_7669 in 12.325s
+Verified KihelFareyCases_7669_7679 in 13.333s
+Verified KihelFareyCases_7679_7689 in 13.227s
+Verified KihelFareyCases_7699_7709 in 12.180s
+Verified KihelFareyCases_7689_7699 in 12.478s
+Coverage 770/800 batches through n=7708, elapsed 2353.9s, fresh=544, reused=226
+Verified KihelFareyCases_7709_7719 in 12.943s
+Verified KihelFareyCases_7719_7729 in 12.753s
+Verified KihelFareyCases_7739_7749 in 13.089s
+Verified KihelFareyCases_7729_7739 in 14.211s
+Verified KihelFareyCases_7749_7759 in 12.986s
+Verified KihelFareyCases_7759_7769 in 13.077s
+Verified KihelFareyCases_7769_7779 in 13.011s
+Verified KihelFareyCases_7779_7789 in 12.973s
+Verified KihelFareyCases_7789_7799 in 12.483s
+Verified KihelFareyCases_7799_7809 in 12.486s
+Coverage 780/800 batches through n=7808, elapsed 2419.3s, fresh=554, reused=226
+Verified KihelFareyCases_7809_7819 in 12.622s
+Verified KihelFareyCases_7819_7829 in 12.672s
+Verified KihelFareyCases_7829_7839 in 12.344s
+Verified KihelFareyCases_7839_7849 in 12.634s
+Verified KihelFareyCases_7859_7869 in 12.641s
+Verified KihelFareyCases_7849_7859 in 13.143s
+Verified KihelFareyCases_7879_7889 in 12.451s
+Verified KihelFareyCases_7869_7879 in 12.865s
+Verified KihelFareyCases_7889_7899 in 12.272s
+Verified KihelFareyCases_7899_7909 in 12.620s
+Coverage 790/800 batches through n=7908, elapsed 2482.7s, fresh=564, reused=226
+Verified KihelFareyCases_7909_7919 in 13.490s
+Verified KihelFareyCases_7919_7929 in 13.642s
+Verified KihelFareyCases_7929_7939 in 13.031s
+Verified KihelFareyCases_7939_7949 in 12.796s
+Verified KihelFareyCases_7949_7959 in 14.390s
+Verified KihelFareyCases_7959_7969 in 14.187s
+Verified KihelFareyCases_7969_7979 in 13.458s
+Verified KihelFareyCases_7979_7989 in 13.948s
+Verified KihelFareyCases_7999_8000 in 1.477s
+Verified KihelFareyCases_7989_7999 in 12.940s
+Coverage 800/800 batches through n=7999, elapsed 2549.5s, fresh=574, reused=226
+Verified KihelFareyAggregate_6009_6129 in 0.365s
+Verified KihelFareyAggregate_6129_6249 in 0.365s
+Verified KihelFareyAggregate_6249_6369 in 0.365s
+Verified KihelFareyAggregate_6369_6489 in 0.423s
+Verified KihelFareyAggregate_6489_6609 in 0.365s
+Verified KihelFareyAggregate_6609_6729 in 0.365s
+Verified KihelFareyAggregate_6729_6849 in 0.371s
+Verified KihelFareyAggregate_6849_6969 in 0.365s
+Verified KihelFareyAggregate_6969_7089 in 0.365s
+Verified KihelFareyAggregate_7089_7209 in 0.365s
+Verified KihelFareyAggregate_7209_7329 in 0.365s
+Verified KihelFareyAggregate_7329_7449 in 0.365s
+Verified KihelFareyAggregate_7449_7569 in 0.368s
+Verified KihelFareyAggregate_7569_7689 in 0.315s
+Verified KihelFareyAggregate_7689_7809 in 0.418s
+Verified KihelFareyAggregate_7809_7929 in 0.315s
+Verified KihelFareyAggregate_7929_8000 in 0.315s
+Verified KihelFareyAggregate_5769_7209 in 0.365s
+Verified KihelFareyAggregate_7209_8000 in 0.265s
+Verified KihelFareyAggregate_9_8000 in 1.017s
+Top exact range {'name': 'KihelFareyAggregate_9_8000', 'lo': 9, 'hi': 8000}
+Verified KihelFareyFinite in 0.265s

@@ -1,0 +1,195 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+GaussDoubleGenerated.lean: cached
+GaussDoubleGenerated/B00000.lean: cached
+GaussDoubleGenerated/B00064.lean: cached
+GaussDoubleGenerated/B00128.lean: cached
+GaussDoubleGenerated/B00256.lean: cached
+GaussDoubleGenerated/B00320.lean: cached
+GaussDoubleGenerated/B00192.lean: cached
+GaussDoubleGenerated/B00384.lean: cached
+GaussDoubleGenerated/B00512.lean: cached
+GaussDoubleGenerated/B00448.lean: cached
+GaussDoubleGenerated/B00576.lean: cached
+GaussDoubleGenerated/B00704.lean: cached
+GaussDoubleGenerated/B00640.lean: cached
+GaussDoubleGenerated/B00832.lean: cached
+GaussDoubleGenerated/B00768.lean: cached
+GaussDoubleGenerated/B00896.lean: cached
+GaussDoubleGenerated/B00960.lean: cached
+GaussDoubleGenerated/B01024.lean: cached
+GaussDoubleGenerated/B01088.lean: cached
+GaussDoubleGenerated/B01152.lean: cached
+GaussDoubleGenerated/B01216.lean: cached
+GaussDoubleGenerated/B01280.lean: cached
+GaussDoubleGenerated/B01344.lean: cached
+GaussDoubleGenerated/B01408.lean: cached
+GaussDoubleGenerated/B01536.lean: cached
+GaussDoubleGenerated/B01472.lean: cached
+GaussDoubleGenerated/B01600.lean: cached
+GaussDoubleGenerated/B01664.lean: cached
+GaussDoubleGenerated/B01728.lean: cached
+GaussDoubleGenerated/B01856.lean: cached
+GaussDoubleGenerated/B01920.lean: cached
+GaussDoubleGenerated/B01792.lean: cached
+GaussDoubleGenerated/B01984.lean: cached
+GaussDoubleGenerated/B02048.lean: cached
+GaussDoubleGenerated/B02112.lean: cached
+GaussDoubleGenerated/B02240.lean: cached
+GaussDoubleGenerated/B02176.lean: cached
+GaussDoubleGenerated/B02304.lean: cached
+GaussDoubleGenerated/B02432.lean: cached
+GaussDoubleGenerated/B02496.lean: cached
+GaussDoubleGenerated/B02368.lean: cached
+GaussDoubleGenerated/B02560.lean: cached
+GaussDoubleGenerated/B02624.lean: cached
+GaussDoubleGenerated/B02688.lean: cached
+GaussDoubleGenerated/B02752.lean: cached
+GaussDoubleGenerated/B02816.lean: cached
+GaussDoubleGenerated/B02880.lean: cached
+GaussDoubleGenerated/B03008.lean: cached
+GaussDoubleGenerated/B02944.lean: cached
+GaussDoubleGenerated/B03072.lean: cached
+GaussDoubleGenerated/B03136.lean: cached
+GaussDoubleGenerated/B03200.lean: cached
+GaussDoubleGenerated/B03264.lean: cached
+GaussDoubleGenerated/B03328.lean: cached
+GaussDoubleGenerated/B03392.lean: cached
+GaussDoubleGenerated/B03456.lean: cached
+GaussDoubleGenerated/B03520.lean: cached
+GaussDoubleGenerated/B03584.lean: cached
+GaussDoubleGenerated/B03648.lean: cached
+GaussDoubleGenerated/B03712.lean: cached
+GaussDoubleGenerated/B03776.lean: cached
+GaussDoubleGenerated/B03840.lean: cached
+GaussDoubleGenerated/B03904.lean: cached
+GaussDoubleGenerated/B03968.lean: cached
+GaussDoubleGenerated/B04032.lean: cached
+GaussDoubleGenerated/B04096.lean: cached
+GaussDoubleGenerated/B04160.lean: cached
+GaussDoubleGenerated/B04224.lean: cached
+GaussDoubleGenerated/B04288.lean: cached
+GaussDoubleGenerated/B04352.lean: cached
+GaussDoubleGenerated/B04416.lean: cached
+GaussDoubleGenerated/B04480.lean: cached
+GaussDoubleGenerated/B04544.lean: cached
+GaussDoubleGenerated/B04608.lean: cached
+GaussDoubleGenerated/B04672.lean: cached
+GaussDoubleGenerated/B04736.lean: cached
+GaussDoubleGenerated/B04800.lean: cached
+GaussDoubleGenerated/B04864.lean: cached
+GaussDoubleGenerated/B04928.lean: cached
+GaussDoubleGenerated/B04992.lean: cached
+GaussDoubleGenerated/B05056.lean: cached
+GaussDoubleGenerated/B05120.lean: cached
+GaussDoubleGenerated/B05184.lean: cached
+GaussDoubleGenerated/B05248.lean: cached
+GaussDoubleGenerated/B05312.lean: cached
+GaussDoubleGenerated/B05376.lean: cached
+GaussDoubleGenerated/B05440.lean: cached
+GaussDoubleGenerated/B05504.lean: cached
+GaussDoubleGenerated/B05568.lean: cached
+GaussDoubleGenerated/B05696.lean: cached
+GaussDoubleGenerated/B05632.lean: cached
+GaussDoubleGenerated/B05760.lean: cached
+GaussDoubleGenerated/B05824.lean: cached
+GaussDoubleGenerated/B05888.lean: cached
+GaussDoubleGenerated/B05952.lean: cached
+GaussDoubleGenerated/B06016.lean: cached
+GaussDoubleGenerated/B06080.lean: cached
+GaussDoubleGenerated/B06144.lean: cached
+GaussDoubleGenerated/B06208.lean: cached
+GaussDoubleGenerated/B06272.lean: cached
+GaussDoubleGenerated/B06336.lean: cached
+GaussDoubleGenerated/B06400.lean: cached
+GaussDoubleGenerated/B06464.lean: cached
+GaussDoubleGenerated/B06528.lean: cached
+GaussDoubleGenerated/B06592.lean: cached
+GaussDoubleGenerated/B06656.lean: cached
+GaussDoubleGenerated/B06720.lean: cached
+GaussDoubleGenerated/B06784.lean: cached
+GaussDoubleGenerated/B06848.lean: cached
+GaussDoubleGenerated/B06912.lean: cached
+GaussDoubleGenerated/B07040.lean: cached
+GaussDoubleGenerated/B06976.lean: cached
+GaussDoubleGenerated/B07104.lean: cached
+GaussDoubleGenerated/B07168.lean: cached
+GaussDoubleGenerated/B07296.lean: cached
+GaussDoubleGenerated/B07232.lean: cached
+GaussDoubleGenerated/B07360.lean: cached
+GaussDoubleGenerated/B07424.lean: cached
+GaussDoubleGenerated/B07488.lean: cached
+GaussDoubleGenerated/B07552.lean: cached
+GaussDoubleGenerated/B07616.lean: cached
+GaussDoubleGenerated/B07680.lean: cached
+GaussDoubleGenerated/B07744.lean: cached
+GaussDoubleGenerated/B07872.lean: cached
+GaussDoubleGenerated/B07936.lean: cached
+GaussDoubleGenerated/B07808.lean: cached
+GaussDoubleGenerated/B08000.lean: cached
+GaussDoubleGenerated/B08064.lean: cached
+GaussDoubleGenerated/B08192.lean: cached
+GaussDoubleGenerated/B08256.lean: cached
+GaussDoubleGenerated/B08128.lean: cached
+GaussDoubleGenerated/B08320.lean: cached
+GaussDoubleGenerated/B08384.lean: cached
+GaussDoubleGenerated/B08448.lean: cached
+GaussDoubleGenerated/B08576.lean: cached
+GaussDoubleGenerated/B08512.lean: cached
+GaussDoubleGenerated/B08640.lean: cached
+GaussDoubleGenerated/B08704.lean: cached
+GaussDoubleGenerated/B08832.lean: cached
+GaussDoubleGenerated/B08768.lean: cached
+GaussDoubleGenerated/B08896.lean: cached
+GaussDoubleGenerated/B09024.lean: cached
+GaussDoubleGenerated/B08960.lean: cached
+GaussDoubleGenerated/B09152.lean: cached
+GaussDoubleGenerated/B09088.lean: cached
+GaussDoubleGenerated/B09216.lean: cached
+GaussDoubleGenerated/B09344.lean: cached
+GaussDoubleGenerated/B09280.lean: cached
+GaussDoubleGenerated/B09472.lean: cached
+GaussDoubleGenerated/B09408.lean: cached
+GaussDoubleGenerated/B09536.lean: cached
+GaussDoubleGenerated/B09600.lean: cached
+GaussDoubleGenerated/B09664.lean: cached
+GaussDoubleGenerated/B09728.lean: cached
+GaussDoubleGenerated/B09792.lean: cached
+GaussDoubleGenerated/B09856.lean: cached
+GaussDoubleGenerated/B09920.lean: cached
+GaussDoubleGenerated/B09984.lean: cached
+GaussDoubleGenerated/B10048.lean: cached
+GaussDoubleGenerated/B10112.lean: cached
+GaussDoubleGenerated/B10240.lean: cached
+GaussDoubleGenerated/B10176.lean: cached
+GaussDoubleGenerated/B10304.lean: cached
+GaussDoubleGenerated/B10432.lean: cached
+GaussDoubleGenerated/B10368.lean: cached
+GaussDoubleGenerated/B10496.lean: cached
+GaussDoubleGenerated/B10624.lean: cached
+GaussDoubleGenerated/B10560.lean: cached
+GaussDoubleGenerated/B10688.lean: cached
+GaussDoubleGenerated/B10752.lean: cached
+GaussDoubleGenerated/B10816.lean: cached
+GaussDoubleGenerated/B10944.lean: 40.17s peak~1531MB
+GaussDoubleGenerated/B10880.lean: 42.78s peak~1532MB
+GaussDoubleGenerated/B11008.lean: 49.25s peak~1454MB
+GaussDoubleGenerated/B11072.lean: 48.04s peak~1512MB
+GaussDoubleGenerated/B11136.lean: 46.69s peak~1614MB
+GaussDoubleGenerated/B11200.lean: 46.07s peak~1624MB
+GaussDoubleGenerated/B11328.lean: 44.50s peak~1495MB
+GaussDoubleGenerated/B11264.lean: 45.90s peak~1490MB
+GaussDoubleGenerated/B11456.lean: 45.38s peak~1581MB
+GaussDoubleGenerated/B11392.lean: 47.22s peak~1583MB
+GaussDoubleGenerated/B11584.lean: 42.97s peak~1708MB
+GaussDoubleGenerated/B11520.lean: 44.51s peak~1699MB
+GaussDoubleGenerated/B11712.lean: 42.04s peak~1706MB
+GaussDoubleGenerated/B11648.lean: 42.62s peak~1710MB
+GaussDoubleGenerated/B11776.lean: 44.64s peak~1664MB
+GaussDoubleGenerated/B11840.lean: 46.25s peak~1655MB
+GaussDoubleGenerated/B11968.lean: 39.55s peak~1597MB
+GaussDoubleGenerated/B11904.lean: 41.58s peak~1595MB
+GaussDoubleGenerated/B12096.lean: 42.49s peak~1673MB
+GaussDoubleGenerated/B12032.lean: 43.59s peak~1674MB
+GaussDoubleGenerated/B12160.lean: 38.35s peak~1688MB
+GaussDoubleGenerated/B12224.lean: 37.45s peak~1687MB
+successful shard verification 192/477 in 481.8s

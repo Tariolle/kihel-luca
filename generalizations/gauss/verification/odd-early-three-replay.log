@@ -1,0 +1,45 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+GaussOddGenerated.lean: cached
+GaussOddGenerated/E000001.lean: 4.63s peak~1853MB
+GaussOddGenerated/E008193.lean: 5.08s peak~1819MB
+GaussOddGenerated/E016385.lean: 4.22s peak~1829MB
+GaussOddGenerated/E024577.lean: 5.04s peak~1835MB
+GaussOddGenerated/E032769.lean: 4.82s peak~1835MB
+GaussOddGenerated/E040961.lean: 6.38s peak~1759MB
+GaussOddGenerated/E049153.lean: 4.83s peak~1847MB
+GaussOddGenerated/E057345.lean: 5.25s peak~1847MB
+GaussOddGenerated/E065537.lean: 5.27s peak~1850MB
+GaussOddGenerated/E073729.lean: 5.47s peak~1784MB
+GaussOddGenerated/E081921.lean: 5.66s peak~1850MB
+GaussOddGenerated/E090113.lean: 5.48s peak~1832MB
+GaussOddGenerated/E098305.lean: 4.02s peak~1861MB
+GaussOddGenerated/E106497.lean: 4.44s peak~1846MB
+GaussOddGenerated/E114689.lean: 6.08s peak~1793MB
+GaussOddGenerated/E122881.lean: 4.04s peak~1866MB
+GaussOddGenerated/E131073.lean: 4.23s peak~1869MB
+GaussOddGenerated/E139265.lean: 4.82s peak~1864MB
+GaussOddGenerated/E147457.lean: 4.02s peak~1872MB
+GaussOddGenerated/E155649.lean: 4.63s peak~1854MB
+GaussOddGenerated/E163841.lean: 4.24s peak~1842MB
+GaussOddGenerated/E172033.lean: 4.46s peak~1855MB
+GaussOddGenerated/E180225.lean: 4.03s peak~1862MB
+GaussOddGenerated/E188417.lean: 5.43s peak~1810MB
+GaussOddGenerated/E196609.lean: 5.24s peak~1849MB
+GaussOddGenerated/E204801.lean: 5.45s peak~1846MB
+GaussOddGenerated/E212993.lean: 4.64s peak~1826MB
+GaussOddGenerated/E221185.lean: 4.85s peak~1839MB
+GaussOddGenerated/E229377.lean: 4.43s peak~1844MB
+GaussOddGenerated/E237569.lean: 4.44s peak~1836MB
+GaussOddGenerated/E245761.lean: 5.09s peak~1840MB
+GaussOddGenerated/E253953.lean: 4.42s peak~1863MB
+GaussOddGenerated/E262145.lean: 4.02s peak~1867MB
+GaussOddGenerated/E270337.lean: 4.67s peak~1863MB
+GaussOddGenerated/E278529.lean: 4.01s peak~1854MB
+GaussOddGenerated/E286721.lean: 3.82s peak~1865MB
+GaussOddGenerated/E294913.lean: 4.45s peak~1863MB
+GaussOddGenerated/E303105.lean: 4.02s peak~1861MB
+GaussOddGenerated/E311297.lean: 4.23s peak~1862MB
+GaussOddGenerated/E319489.lean: 5.46s peak~1862MB
+GaussOddGenerated/E327681.lean: 4.46s peak~1800MB
+successful shard verification 41/41 in 194.4s
+GaussOddGenerated/EarlyAll.lean: 3.23s peak~1756MB

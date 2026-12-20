@@ -1,0 +1,2 @@
+'KihelGauss.KernelOdd.Kept.to_math' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KihelGauss.KernelOdd.readAt_eq' depends on axioms: [propext]

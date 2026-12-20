@@ -1,0 +1,2 @@
+'KihelFarey.factorial_eq_nat' depends on axioms: [propext]
+'KihelFarey.divProd_eq_T' depends on axioms: [propext, Classical.choice, Quot.sound]

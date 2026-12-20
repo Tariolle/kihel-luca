@@ -1,0 +1,1148 @@
+\pdfoutput=1
+% Compile in the directory containing brocard-generalizations.tex and brocard-generalizations.bib:
+% pdflatex brocard-generalizations && bibtex brocard-generalizations && pdflatex brocard-generalizations && pdflatex brocard-generalizations
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hmargin=29mm,vmargin=26.5mm]{geometry}
+\usepackage{xurl}
+\definecolor{linkblue}{HTML}{1A3C6E}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,pdfencoding=auto]{hyperref}
+\hypersetup{
+  pdftitle={Lean Proofs of Two Generalizations of the Brocard--Ramanujan Conjecture},
+  pdfauthor={Florent Tariolle},
+  pdfsubject={Brocard--Ramanujan generalizations, factorial divisor quotients, Gauss factorials},
+  pdfkeywords={Brocard--Ramanujan problem, Kihel--Luca equations, Gauss factorials, odd double factorials, Farey intervals, spectral height inequality, Lean 4, formal verification}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\fpath}[1]{\nolinkurl{#1}}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2194}{\ensuremath{\leftrightarrow}}
+\DeclareUnicodeCharacter{2228}{\ensuremath{\vee}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{220F}{\ensuremath{\prod}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{203C}{\ensuremath{!!}}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\Qpbar}{\overline{\mathbb Q}_p}
+\newcommand{\Cp}{\mathbb C_p}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\oai}[2]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/Beal/#1}{#2}}
+
+\hyphenation{equiv-a-lent OpenAI fac-to-ri-als}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.015}
+
+% Keep the title in mixed case and the byline visually quiet.
+\DeclareRobustCommand{\papertitle}{%
+  \LARGE Lean Proofs of Two Generalizations of the\\[.34em] Brocard--Ramanujan Conjecture}
+\DeclareRobustCommand{\paperbyline}{%
+  \normalsize\scshape\href{https://orcid.org/0009-0007-4877-3845}{\color{black}Florent Tariolle}}
+\title{\papertitle}
+\author{\paperbyline}
+\email{florent.tariolle@gmail.com}
+\urladdr{https://tariolle.com/}
+\subjclass[2020]{11D61, 11Y50, 68V20}
+\keywords{Brocard--Ramanujan problem, Kihel--Luca equations, Gauss factorials, odd double factorials, Farey intervals, spectral height inequality, Lean~4, formal verification}
+
+\begin{document}
+
+\begin{abstract}
+We give unconditional, machine-checked proofs in Lean~4 of two
+classifications that generalize the Brocard--Ramanujan conjecture and
+resolve equations~(9) and~(10) of Kihel and Luca~(2008) as well as the
+odd double-factorial equation \((2m-1)!!+1=y^2\). First, setting
+\(T(n)=\prod_{d\mid n}d\), we show that for all positive integers
+\(n,Q\) with \(Q\mid T(n)\) and all \(y\in\mathbb N\), the equation
+\(n!/Q+1=y^2\) holds if and only if \((n,Q,y)\) is one of nine explicit
+triples. Second, for Gauss factorials
+\(G(n,d)=\prod_{1\le k\le n,\,\gcd(k,d)=1}k\), we show that for all
+positive integers \(n,d\) with \(d\mid n\) and all \(y\in\mathbb N\),
+the equation \(G(n,d)+1=y^2\) holds if and only if \((n,d,y)\) is one of
+seven explicit triples. Analytically, we combine weighted spectral height inequalities at
+gaps~\(1\) and~\(2\) with self-contained Chebyshev and
+least-common-multiple estimates to reduce both families to explicit
+finite ranges. The remaining cases are discharged inside the Lean kernel
+via exact Farey-interval certificates over squarefree divisor cores and
+modular non-residue sieves. Both classifications depend solely on Lean's
+three standard axioms, with no additional hypotheses.
+\end{abstract}
+
+\maketitle
+\pagestyle{plain}
+
+\section{Introduction}
+
+The classical Brocard--Ramanujan problem asks for all integer solutions
+of \(n!+1=m^2\)~\cite{brocard1876,brocard1885,ramanujan1913}; an
+unconditional Lean~4 proof showing that \(n\in\{4,5,7\}\) are the only
+solutions was recently given in~\cite{tariolle2026}. A natural question
+is how far the spectral height method behind that resolution extends
+once factors are removed from \(n!\).
+
+In 2008, Kihel and Luca introduced two variants of Brocard's
+equation~\cite[p.~362]{kihel-luca2008}, obtained by omitting either
+the divisors of \(n\) or all integers sharing a nontrivial factor with
+\(n\):
+\[
+  F(n) = \prod_{\substack{1\le k\le n\\ k\nmid n}} k,
+  \qquad
+  R(n) = \prod_{\substack{1\le k\le n\\ \gcd(k,n)=1}} k.
+\]
+For the nondivisor product \(F(n)\), Kihel and Luca proved that
+\(F(n)+A=y^2\) has only finitely many solutions when \(A\) is \emph{not}
+a square~\cite[Theorem~3]{kihel-luca2008}. Under a weak form of Hall's
+conjecture, they obtained finiteness also for square
+\(A\)~\cite[Theorem~5]{kihel-luca2008}. For \(A=1\), their
+equation~(9), a search through \(n\le 10^5\) found only
+\(n\in\{4,5\}\). Kihel, Luca and Togb\'e later recalled this computation
+and studied the distribution of the distinct values of
+\(|F(n)-y^2|\)~\cite[p.~3 and Theorem~4.1]{kihel-luca-togbe2010}. For
+the reduced-residue product \(R(n)\), their equation~(10) asks for all
+solutions of \(R(n)+1=y^2\); here \cite[Theorem~6]{kihel-luca2008}
+establishes congruence restrictions on the prime factors of \(n\), and
+the ensuing remark notes that the candidate indices have asymptotic
+density zero. We use these congruence restrictions as a key ingredient
+in the composite-radical branch below.
+
+Each of \(F(n)\) and \(R(n)\) sits inside a broader two-parameter family
+containing \(n!\) at the opposite extreme. Writing
+\(T(n)=\prod_{d\mid n}d\), the partition \(n!=T(n)F(n)\) suggests
+allowing division by an arbitrary positive divisor \(Q\mid T(n)\),
+interpolating between \(n!\) (\(Q=1\)) and \(F(n)\) (\(Q=T(n)\)).
+Likewise, for any positive divisor \(d\mid n\), the \emph{Gauss
+factorial}~\cite{cosgrave-dilcher2011}
+\[
+  G(n,d) = \prod_{\substack{1\le k\le n\\ \gcd(k,d)=1}} k
+\]
+interpolates between \(n!=G(n,1)\) and \(R(n)=G(n,n)\), and at \(d=2\)
+with \(n=2m\) even specializes to the \emph{odd double factorial}
+\[
+  G(2m,2) = (2m-1)!! = 1\cdot 3\cdot 5\cdots(2m-1).
+\]
+The double-factorial equation \(x!!+A=y^2\) was studied by
+Ulas~\cite[Theorem~3.1 and Table~3]{ulas2012}, who established
+finiteness conditionally under Hall's conjecture and recorded, for
+\(A=1\) and \(x\le 50\), the four solutions \(x\in\{3,4,5,6\}\) (of
+which \(3!!+1=2^2\) and \(5!!+1=4^2\) are the odd cases).
+
+Table~\ref{tab:small} displays the initial values of these products. At
+\(n=6\), for example, \(6!=720\), \(T(6)=36\), \(F(6)=4\cdot 5=20\),
+\(R(6)=1\cdot 5=5\) (because \(4\nmid 6\) yet \(\gcd(4,6)=2\)), and
+\(G(6,2)=1\cdot 3\cdot 5=15\), recovering the odd double-factorial
+solution \(5!!+1=4^2\). Moreover, for every prime \(p\) one has \(F(p)=R(p)=(p-1)!\), so the
+Brocard--Ramanujan classification immediately singles out \(p=5\) as the
+unique prime solution of both Kihel--Luca equations; all remaining
+difficulty lies at composite parameters.
+
+\begin{table}[ht]
+\centering
+\caption{Small values of \(n!\), \(T(n)\), \(F(n)\), \(R(n)\), and \(G(n,2)\) (the column \(G(n,2)\) is shown for all \(n\) for illustration; Theorem~\ref{thm:gauss} requires \(d\mid n\), hence \(2\mid n\) when \(d=2\)).}
+\label{tab:small}
+\small
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+\(n\) & \(n!\) & \(T(n)\) & \(F(n)\) & \(R(n)\) & \(G(n,2)\) & Solutions in the two families \\
+\midrule
+\(1\) & \(1\) & \(1\) & \(1\) & \(1\) & \(1\) & --- \\
+\(2\) & \(2\) & \(2\) & \(1\) & \(1\) & \(1\) & --- \\
+\(3\) & \(6\) & \(3\) & \(2\) & \(2\) & \(3\) & --- \\
+\(4\) & \(24\) & \(8\) & \(3\) & \(3\) & \(3\) & \(n!\,(5^2)\), \(F,R,G(4,2)\,(2^2)\) \\
+\(5\) & \(120\) & \(5\) & \(24\) & \(24\) & \(15\) & \(n!\,(11^2)\), \(F,R\,(5^2)\) \\
+\(6\) & \(720\) & \(36\) & \(20\) & \(5\) & \(15\) & \(6!/Q\) for \(Q\in\{2,6,9\}\), \(G(6,2)\,(4^2)\) \\
+\(7\) & \(5040\) & \(7\) & \(720\) & \(720\) & \(105\) & \(n!\,(71^2)\) \\
+\(8\) & \(40320\) & \(64\) & \(630\) & \(105\) & \(105\) & \(8!/8=7!\,(71^2)\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Throughout, we write \(\mathbb N=\{0,1,\ldots\}\); the classifications
+below list the nonnegative square roots \(y\in\mathbb N\), and all
+integer solutions in \(y\) follow by sign change. Our two main results
+give complete, unconditional classifications of both two-parameter
+families.
+
+\begin{theorem}[Factorial divisor quotients]\label{thm:divisors}
+Let \(n,Q\) be positive integers, set \(T(n)=\prod_{d\mid n}d\), and
+suppose \(Q\mid T(n)\). Then for all \(y\in\mathbb N\),
+\[
+  \frac{n!}{Q} + 1 = y^2
+\]
+holds if and only if \((n,Q,y)\) is one of the nine triples
+\[
+  (4,1,5),\ (4,8,2),\ (5,1,11),\ (5,5,5),\ (6,2,19),\ (6,6,11),\ (6,9,9),\ (7,1,71),\ (8,8,71).
+\]
+\end{theorem}
+
+Note that the solution \((6,9,9)\) arises because \(9\mid T(6)=36\),
+even though \(9\) is not the product of a subset of distinct divisors of
+\(6\); likewise \((8,8,71)\) reflects the identity \(8!/8=7!\).
+
+\begin{theorem}[Gauss factorials]\label{thm:gauss}
+For all positive integers \(n\) and \(d\) with \(d\mid n\) and all
+\(y\in\mathbb N\),
+\[
+  \prod_{\substack{1\le k\le n\\ \gcd(k,d)=1}} k + 1 = y^2
+\]
+holds if and only if \((n,d,y)\) is one of the seven triples
+\[
+  (4,1,5),\ (4,2,2),\ (4,4,2),\ (5,1,11),\ (5,5,5),\ (6,2,4),\ (7,1,71).
+\]
+\end{theorem}
+
+Specializing Theorems~\ref{thm:divisors} and~\ref{thm:gauss} to
+\(Q=1\), \(Q=T(n)\), \(d=1\), \(d=n\), and \(d=2\) yields four
+classifications as immediate corollaries.
+
+\begin{corollary}\label{cor:specializations}
+For \(n\ge 1\) and \(y\in\mathbb N\):
+\begin{enumerate}
+\item \textup{(Brocard--Ramanujan)} \(n!+1=y^2\) if and only if
+  \((n,y)\in\{(4,5),(5,11),(7,71)\}\).
+\item \textup{(Kihel--Luca equation~(9))} \(F(n)+1=y^2\) if and only if
+  \((n,y)\in\{(4,2),(5,5)\}\).
+\item \textup{(Kihel--Luca equation~(10))} \(R(n)+1=y^2\) if and only if
+  \((n,y)\in\{(4,2),(5,5)\}\).
+\item \textup{(Odd double factorials)} For even \(n\ge 2\),
+  \((n-1)!!+1=y^2\) if and only if \((n,y)\in\{(4,2),(6,4)\}\).
+\end{enumerate}
+\end{corollary}
+
+\subsection*{Strategy and new ingredients}
+In~\cite{tariolle2026}, a solution \(n!+1=m^2\) with \(m>0\) splits into
+consecutive coprime integers \(X=(m-1)/2\) and \(Y=(m+1)/2\) satisfying
+\(XY=n!/4\), and summing the degree-six cyclic spectral height
+inequality~\cite{openai-spectral,openai-math} in both orientations at
+parameter \(q=4\) yields \(n<10^6\). Extending this framework to
+Theorems~\ref{thm:divisors} and~\ref{thm:gauss} confronts four
+obstructions that do not arise for \(n!\) alone:
+
+\begin{enumerate}
+\item \emph{Vanishing \(3\)-adic multiplicity and sharper spectral
+  weights.} The \(q=4\) specialization of~\cite{tariolle2026} requires
+  \(v_3(XY)\ge 5\), which fails whenever \(3\mid d\) in \(G(n,d)\). We
+  instead use the \(q=13/4\) weighted profile of
+  Hotta~\cite[Lemma~4.1 and Proposition~4.2]{hotta2026}, which tolerates
+  \(v_3=0\) at the fixed cost \(3\log 3\) and tracks multiplicities up
+  to \(10\) through an explicit loss function \(E(m)\).
+\item \emph{A Lean-formalized gap-\(2\) spectral inequality for odd
+  double factorials.} When \(d=2\) and \(n=2m\), the product
+  \(G(2m,2)=(2m-1)!!\) is \emph{odd}. Any solution \((2m-1)!!+1=y^2\)
+  therefore forces \(y\) to be \emph{even} and splits as \(G(2m,2)=AB\)
+  with odd coprime factors \(A=y-1\) and \(B=y+1\) satisfying \(B-A=2\)
+  rather than~\(1\). Hotta's general-displacement estimate~\cite[Proposition~4.2]{hotta2026}
+  already gives the required bound at gap~\(2\). Its direct
+  formalization presents a local difficulty at \(p=2\), where
+  \(y_0\pm x\) have product~\(2\) and are no longer units. The identity
+  \(z=t+xy_0\) resolves this difficulty, giving a \(2\)-adic unit with
+  derivative valuation at least~\(-2\) and a normalization cap
+  of~\(1/3\).
+\item \emph{Self-contained analytic cutoffs without external prime
+  constants.} No external explicit prime-counting estimates are needed.
+  For Theorem~\ref{thm:divisors}, elementary Chebyshev
+  bounds~\cite{tchebichef1852} cut off \(n\ge 40{,}000\), and \(800\)
+  kernel-checked bit-length inequalities for \(\lcm(1,\dots,i)\) descend
+  to \(n<8000\). For Theorem~\ref{thm:gauss}, writing \(r=\rad(d)\), we
+  apply balanced Chebyshev-type periodic integer weight
+  profiles~\cite{tchebichef1852,diamond-erdos1980} on periods
+  \(P=360{,}360\) (\(188\) weights) and \(P=2520\) (\(48\) weights),
+  convolved against~\(\Lambda\) via exact factorial identities adapted
+  from~\cite{cobos2026}; together with Kihel and Luca's congruence
+  obstructions for odd composite radicals, these give
+  \(n<2.5\times 10^8\) for \(r=2\) and \(n<350{,}000\) for odd
+  \(r\ge 5\).
+\item \emph{Farey-interval core compression and dyadic jump sieves.}
+  Below \(n=8000\), Theorem~\ref{thm:divisors} covers
+  \(259{,}727{,}825\) pairs \((n,Q)\), with \(n=4620\) and \(n=5460\)
+  each contributing \(19{,}140{,}625\) divisors \(Q\). Writing
+  \(U=T(n)/Q=rs^2\) with \(r\) squarefree, a single determinant-one
+  Farey interval \(a/b<c/d\) with \(b+d>\lfloor\sqrt{T(n)}\rfloor\)
+  excludes an entire squarefree core \(r\) for all \(s\) simultaneously,
+  collapsing all \(19{,}140{,}625\) cases at \(n=4620\) to \(32\) exact
+  integer checks; across all \(7{,}988\) non-exceptional indices,
+  \(49{,}978\) core checks exclude \(259{,}727{,}755\) pairs, while the
+  remaining \(70\) pairs are checked directly. For \(d=2\), periodicity
+  modulo~\(4096\) reduces the \(1.25\times 10^8\) indices to
+  \(13{,}183{,}594\) dyadic candidates, discharged by kernel-checked
+  jump blocks.
+\end{enumerate}
+
+Section~\ref{sec:spectral} sets up the weighted spectral height
+inequalities at gaps~\(1\) and~\(2\). Section~\ref{sec:divisors} proves
+Theorem~\ref{thm:divisors}. Section~\ref{sec:gauss} proves
+Theorem~\ref{thm:gauss} and Corollary~\ref{cor:specializations}.
+Section~\ref{sec:formal} documents the Lean~4 statements, paper-to-Lean
+correspondence, and verification evidence.
+
+\section{Weighted spectral height bounds at gaps one and two}\label{sec:spectral}
+
+Our analytic engine is the formalized hexagonal (\(n=3\)) degree-six
+cyclic spectral height inequality in OpenAI's Lean
+library~\cite{openai-spectral,openai-math}, summarized in the exact
+form used here in~\cite[Proposition~2]{tariolle2026}. Briefly, given
+coprime positive integers \(A,B\) with \(B-A=\delta\in\{1,2\}\), we fix
+an orientation \((X,Y)\in\{(A,B),(-B,-A)\}\) (so \(Y-X=\delta\)),
+choose square roots \(x,y_0\in\Qbar\) with \(x^2=X\) and \(y_0^2=Y\),
+put \(\alpha=y_0+x\), \(\beta=y_0-x\), and \(z=\alpha/\beta\), and apply
+the cyclic bound to the inverse-stable two-element set
+\(\{z,z^{-1}\}\) at spectral parameter \(q=13/4\). Recall
+from~\cite[Section~2]{tariolle2026} that at each prime \(p\),
+\(\mathrm{JBound}_p(u;c,d)\) means \(v_p(u)\ge c\) and \(v_p(Du)\ge d\)
+for every approximate derivation \(D:\Qpbar\to\Cp\) (and
+\(\mathrm{JExact}_p(u;c,d)\) strengthens this to \(v_p(u)=c\)), while
+\(\mu_p=\tfrac23\min\{v_p(\alpha),v_p(\beta)\}\) is the local
+normalization padding. Both analytic cutoffs in this paper invoke the
+cyclic spectral inequality directly and do \emph{not} assume Beal's
+conjecture.
+
+\subsection*{Weighted local profile at \texorpdfstring{\(q=13/4\)}{q = 13/4} and gap~\texorpdfstring{\(1\)}{1}}
+Write \(r_+=q(3/4)^{1/4}\) and \(r_-=q(1/12)^{1/4}\) for the two
+hexagonal flag orbits \(s\in\{+,-\}\). In a fixed orientation \((X,Y)\),
+a prime \(p\mid AB\) dividing \(X\) enters the short-flag orbit
+\(s=+\) (via \(z-1=2x/\beta\)), whereas a prime dividing \(Y\) enters
+the long-flag orbit \(s=-\) (via \(z+1=2y_0/\beta\)); reversing
+\((A,B)\leftrightarrow(-B,-A)\) swaps these two orbits, while primes
+\(p\nmid 6AB\) receive zero gain. At \(p\ne 3\) with multiplicity
+\(m=v_p(AB)\ge 1\), the active clause of the hexagonal local
+condition~\cite[Section~2]{tariolle2026} admits any \(0\le d\le c\le m/2\)
+with \(d\le m/2-1\) and awards the local score
+\[
+  S_s(c,d) = \frac{2}{q-1}\bigl(\sqrt{r_s\,d(2c-d)}-c\bigr).
+\]
+Following Hotta~\cite[Lemma~4.1 and Proposition~4.2]{hotta2026}, we fix
+\(q=13/4\) and rational lower approximations \(\rho_+=3.02446579<r_+\)
+and \(\rho_-=1.74617613<r_-\) (verified by fourth powers). Setting
+\(G_\pm(0)=0\), for \(m=1\) and \(m=2\) the light clause gives \(-1/2\)
+and \(0\), respectively; for \(3\le m\le 10\), setting \(d=m/2-1\) and
+\(c=\min\{m/2,(1+\rho_s)d/2\}\) produces the rational lower bounds
+\(G_+(m),G_-(m)\) in Table~\ref{tab:weights}. For \(m>10\), shifting
+both coordinates at \(m=10\) by \(h=(m-10)/2\) and applying the
+elementary inequality \(\sqrt{(u+h)(v+h)}\ge \sqrt{uv}+h\) (\(u,v,h\ge 0\),
+with \(u=d\), \(v=2c-d\)) gives continuation slopes at least
+\(0.328488\) and \(0.142857\), whose average exceeds \(0.23567\). Define
+the loss function \(E:\mathbb N\to\mathbb R\) by \(E(0)=0\), the values
+in Table~\ref{tab:weights} for \(1\le m\le 10\), and \(E(m)=0.138\) for
+\(m>10\). Note that \(E\) is nonincreasing on \(m\ge 1\).
+
+\begin{table}[ht]
+\centering
+\caption{Rational gain bounds \(G_+,G_-\) and loss profile \(E(m)\) at \(q=13/4\) (from Hotta~\cite[Lemma~4.1]{hotta2026}).}
+\label{tab:weights}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}r*{10}{r}@{}}
+\toprule
+\(m\) & \(1\) & \(2\) & \(3\) & \(4\) & \(5\) & \(6\) & \(7\) & \(8\) & \(9\) & \(10\) \\
+\midrule
+\(10^6 G_+\) & \(-500000\) & \(0\) & \(449881\) & \(899740\) & \(1319801\) & \(1705702\) & \(2073880\) & \(2431557\) & \(2782459\) & \(3128720\) \\
+\(10^6 G_-\) & \(-500000\) & \(0\) & \(165816\) & \(331633\) & \(497450\) & \(663267\) & \(829084\) & \(993666\) & \(1153554\) & \(1309916\) \\
+\(10^3 E\)   & \(736\) & \(472\) & \(400\) & \(328\) & \(270\) & \(230\) & \(199\) & \(173\) & \(154\) & \(138\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At every prime \(p\ne 3\), Table~\ref{tab:weights} satisfies
+\(\tfrac12(G_+(m)+G_-(m))\ge 0.23567\,m - E(m)\). At \(p=3\), the
+inactive clause with unit jet \(\mathrm{JExact}_3(z;0,-1)\) gives
+\(-3/2\) when \(m<5\), while the active clause with \(c=d=(m-5)/2\)
+gives slopes \(0.328488\) and \(0.142857\) on \(m-5\) when \(m\ge 5\);
+in both ranges, the average gain is at least \(0.23567\,m - E(m) - 3\),
+requiring \emph{no} lower bound on \(v_3\). For any positive integer
+\(M\), define the total weighted prime loss
+\[
+  W_E(M) = \sum_{p\mid M} E\bigl(v_p(M)\bigr)\log p.
+\]
+Using the archimedean bound
+\(\log(|\alpha|^{2/3}+|\beta|^{2/3})\le \log 2 + \tfrac13\log\max\{A,B\}\)
+with global archimedean allocation \(\log 2 + L_\infty\)
+(\(L_\infty=\tfrac13\log\max\{A,B\}+10\)) and
+\(\log 2+\tfrac12\log 3+\max\{0,\log 3+\mathrm{budget}(13/4)\}<4\),
+averaging the two orientations \((A,B)\) and \((-B,-A)\) gives the
+weighted gap-\(1\) bound formalized in \code{KihelSpectral.lean}
+(compare~\cite[Proposition~4.2]{hotta2026} at displacement~\(1\)).
+
+\begin{proposition}[Weighted gap-\(1\) spectral bound]\label{prop:gap1}
+Let \(A,B\) be coprime positive integers with \(B=A+1\) and \(2\mid AB\).
+Then
+\begin{equation}\label{eq:gap1-raw}
+  0.23567\,(\log A+\log B)
+  \le \tfrac13\log B + 14 + W_E(AB) + 3\log 3.
+\end{equation}
+In particular, for \(M=4AB\),
+\begin{equation}\label{eq:gap1}
+  0.069\log M < W_E(AB) + 21.
+\end{equation}
+\end{proposition}
+
+Indeed, \(B\le 2A\) yields \(B^2\le 2AB\), so
+\(\tfrac13\log B \le \tfrac16(\log A+\log B+\log 2)\). Since
+\(0.23567-\tfrac16 > 0.069\) and
+\(14+3\log 3+\tfrac16\log 2+0.069\log 4 < 21\),~\eqref{eq:gap1-raw}
+immediately implies~\eqref{eq:gap1}.
+
+\subsection*{Gap-\texorpdfstring{\(2\)}{2} local analysis and Lean formalization}
+For odd double factorials, the factors \(A=y-1\) and \(B=y+1\) are odd
+and satisfy \(B-A=2\). The final inequality~\eqref{eq:gap2} below also
+follows from Hotta~\cite[Proposition~4.2]{hotta2026} by specializing
+the displacement to~\(2\) (since \(20+\tfrac23\log 2<21\)). Here we give
+a direct Lean formalization (\code{GaussGapTwo.lean} and
+\code{GaussSpectral.lean}) using an integral expression for \(z\) and an
+explicit \(2\)-adic normalization cap of~\(1/3\).
+
+\begin{proposition}[Weighted gap-\(2\) spectral bound]\label{prop:gap2}
+Let \(A,B\) be odd coprime positive integers with \(B=A+2\). Then
+\begin{equation}\label{eq:gap2-raw}
+  0.23567\,(\log A+\log B)
+  \le \tfrac13\log B + 14 + W_E(AB) + 3\log 3 + 2\log 2.
+\end{equation}
+In particular, for \(G=AB\),
+\begin{equation}\label{eq:gap2}
+  0.069\log G < W_E(G) + 21.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix signed integers \((X,Y)\in\{(A,B),(-B,-A)\}\), so \(Y-X=2\), and
+choose \(x,y_0\in\Qbar\) with \(x^2=X\) and \(y_0^2=Y\). Put
+\(\alpha=y_0+x\), \(\beta=y_0-x\), and \(z=\alpha/\beta\). Then
+\(\alpha\beta = y_0^2-x^2 = Y-X = 2\), and
+\(z-1=2x/\beta\), \(z+1=2y_0/\beta\). Because \(X\) and \(Y\) have the
+same sign, the archimedean estimate
+\(\log(|\alpha|^{2/3}+|\beta|^{2/3})\le \log 2 + \tfrac13\log B\) holds
+exactly as at gap~\(1\).
+
+At every odd prime \(p\), the integer \(2\) is a \(p\)-adic unit,
+so \(\alpha\beta=2\) forces \(v_p(\alpha)=v_p(\beta)=0\). The
+normalization padding vanishes (\(\mu_p=0\)) and the marked jets
+\(z\mp 1 = 2x/\beta,\ 2y_0/\beta\) satisfy the same local bounds as in
+Proposition~\ref{prop:gap1}.
+
+At \(p=2\), both \(A\) and \(B\) are odd, so \(v_2(X)=v_2(Y)=0\), and
+the coarse square-root jet bound (\code{coarseRoot} in
+\code{LowJets.lean}) gives \(\mathrm{JBound}_2(x;0,-2)\) and
+\(\mathrm{JBound}_2(y_0;0,-2)\), hence
+\(\mathrm{JBound}_2(xy_0;0,-2)\). Put \(t=(X+Y)/2=Y-1\in\mathbb Z\).
+Multiplying numerator and denominator by \(y_0+x\) and using
+\(y_0^2-x^2=2\), we obtain the integral expressions
+\[
+  z = \frac{(y_0+x)^2}{y_0^2-x^2} = \frac{X+Y+2xy_0}{2} = t + xy_0,
+  \qquad
+  z^{-1} = t - xy_0.
+\]
+Thus both \(z\) and \(z^{-1}\) satisfy \(\mathrm{JBound}_2(\cdot;0,-2)\).
+Since \(z\cdot z^{-1}=1\), we have \(v_2(z)=0\), yielding
+\(\mathrm{JExact}_2(z;0,-2)\). The inactive local clause at \(p=2\)
+(where \(\mathrm{vd}(2)=\mathrm{wild}(2)=0\)) therefore admits the
+score \(-2\). Meanwhile, \(v_2(\alpha),v_2(\beta)\ge 0\) and
+\(v_2(\alpha)+v_2(\beta)=v_2(2)=1\), so
+\[
+  \mu_2 = \tfrac23\min\{v_2(\alpha),v_2(\beta)\} \le \tfrac13.
+\]
+Hence taking \(\mathrm{cap}(2)=1/3\) (and \(\mathrm{cap}(p)=0\) for
+\(p\ne 2\)) satisfies the global threshold
+\(9+\tfrac13\log 2 \le 10 \le \tfrac13\log B+10\) (within the global
+archimedean allocation \(\log 2 + \tfrac13\log B + 10\)), while
+subtracting \(2\log 2\) from the left-hand side of each orientation.
+Averaging the two orientations gives~\eqref{eq:gap2-raw}.
+
+Finally, \(B=A+2\le 3A\) implies \(B^2\le 3AB\), so
+\(\tfrac13\log B \le \tfrac16(\log G+\log 3)\). Because
+\(0.23567-\tfrac16 > 0.069\) and
+\(14+3\log 3+2\log 2+\tfrac16\log 3 < 21\), we obtain~\eqref{eq:gap2}.
+\end{proof}
+
+\section{Factorial divisor quotients}\label{sec:divisors}
+
+We now prove Theorem~\ref{thm:divisors}. Throughout this section,
+\(n\ge 1\), \(T(n)=\prod_{d\mid n}d\), \(F(n)=n!/T(n)\) is the product
+of nondivisors of \(n\) in \([1,n]\), and \(Q\) is a positive divisor
+of \(T(n)\).
+
+\subsection*{Analytic cutoff \texorpdfstring{\(n<8000\)}{n < 8000}}
+Pairing each divisor \(d\mid n\) with \(n/d\) gives
+\(T(n)^2=n^{\tau(n)}\), where \(\tau(n)\le 2\sqrt{n}\) (each divisor
+pair has one member \(\le\sqrt{n}\)). Since \(Q\mid T(n)\), we obtain
+\(\log Q\le \log T(n)\le \sqrt{n}\log n\), and hence by the elementary
+bound \(\log(n!)\ge n(\log n-1)\),
+\begin{equation}\label{eq:div-log-lower}
+  \log(n!/Q) \ge n(\log n - 1) - \sqrt{n}\log n.
+\end{equation}
+For every \(n\ge 10\), the even integer \(d_0=2(\lfloor n/2\rfloor -1)\)
+satisfies \(n/2 < d_0 < n\), so \(d_0\nmid n\) and therefore
+\(2\mid d_0\mid F(n)\mid n!/Q\). Any solution \(n!/Q+1=y^2\) with
+\(n\ge 10\) thus forces \(y\) to be odd and \(n!/Q = 4X(X+1)\) with
+\(X=(y-1)/2>0\).
+
+\begin{lemma}\label{lem:div-mass}
+Suppose \(n\ge 10\), \(Q\mid T(n)\), and \(n!/Q=4X(X+1)\) with \(X>0\).
+Let \(\Delta_2,\dots,\Delta_{10}\) be the successive drops of the loss
+profile \(E\), namely
+\[
+  1000\,(\Delta_2,\dots,\Delta_{10}) = (264,72,72,58,40,31,26,19,16),
+\]
+and set
+\[
+  \mathcal G(n) = 0.736\,\psi(n) - \sum_{j=2}^{10}\Delta_j\,\psi(n/j),
+\]
+where \(\psi(x)=\sum_{k\le x}\Lambda(k)\) is the second Chebyshev
+function. Then
+\begin{equation}\label{eq:div-mass}
+  W_E\bigl(X(X+1)\bigr) \le \mathcal G(n) + 0.736\log(2n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every prime \(p\mid Q\) divides \(T(n)\) and therefore divides \(n\).
+Hence for every prime \(p\nmid 2n\), the identity
+\(n!=4Q\cdot X(X+1)\) gives
+\(v_p(X(X+1))=v_p(n!)\ge \lfloor n/p\rfloor\). By monotonicity of
+\(E\) on positive integers and the telescoping identity
+\(E(k) = 0.736 - \sum_{j=2}^{10}\Delta_j\,\ind_{k\ge j}\) for \(k\ge 1\),
+every prime \(p\le n\) with \(p\nmid 2n\) satisfies
+\[
+  E\bigl(v_p(X(X+1))\bigr)
+  \le \Phi_n(p) := 0.736 - \sum_{j=2}^{10}\Delta_j\,\ind_{jp\le n},
+\]
+while primes \(p>n\) do not divide \(n!\). For the finitely many bad
+primes \(p\mid 2n\), we bound \(E(v_p(X(X+1)))\le 0.736\), which adds at
+most \(0.736\sum_{p\mid 2n}\log p \le 0.736\log(2n)\) independently of
+the exponents of \(Q\). Because
+\(\sum_{j=2}^{10}\Delta_j = 0.598 < 0.736\), we have \(\Phi_n(m)\ge 0\)
+for every integer \(m\ge 1\); we may therefore replace \(\sum_{p\le n}\)
+by \(\sum_{m\le n}\Phi_n(m)\Lambda(m)\), which evaluates directly to
+\(\mathcal G(n)\).
+\end{proof}
+
+\begin{lemma}\label{lem:div-cutoff}
+If \(n,Q\ge 1\) satisfy \(Q\mid T(n)\) and \(n!/Q+1=y^2\) for some
+\(y\in\mathbb N\), then \(n<8000\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(n\ge 8000\). Combining Proposition~\ref{prop:gap1}
+(\eqref{eq:gap1}), the lower bound~\eqref{eq:div-log-lower}, and
+Lemma~\ref{lem:div-mass} yields \(L(n)\,n < \mathcal G(n)\), where
+\[
+  L(x) = 0.069\left(\log x - 1 - \frac{\log x}{\sqrt{x}}\right)
+         - \frac{0.736\log(2x)+21}{x}.
+\]
+The elementary Chebyshev inequalities~\cite{tchebichef1852} formalized in
+\code{KihelDivisorsCheby.lean} use
+\(C(x)=\ell(x)-\ell(x/2)-\ell(x/3)-\ell(x/5)+\ell(x/30)\) with
+\(\ell(x)=\log(\lfloor x\rfloor!)\), which satisfies
+\(\psi(x)-\psi(x/6)\le C(x)\le\psi(x)\); this yields \(\psi(x)>0.90x\)
+for \(x\ge 4000\) and (after four iterations at step \(x/6\))
+\(\psi(x)<1.12x\) for \(x\ge 40{,}000\). For \(n\ge 40{,}000\), this
+gives \(\mathcal G(n) < 0.64103\,n\), whereas \(L(n) > 0.6512\)
+(verified in \code{KihelLcmEndpoint.lean}), a contradiction. Thus
+\(n<40{,}000\).
+
+For \(8000\le n<40{,}000\), we have \(L(n) > 0.5406\). Partition the
+interval into \(800\) blocks \([a,a+40)\) with \(a=8000+40k\)
+(\(0\le k<800\)), and put \(b_i=\lfloor\log_2\lcm(1,\dots,i)\rfloor\).
+Since \(\psi(i)=\log\lcm(1,\dots,i)\) and \(0.6931<\log 2<0.6932\),
+monotonicity of \(\psi\) implies \(\mathcal G(n) < 0.540\,a \le 0.540\,n\)
+whenever the integer inequality
+\[
+  736\cdot 6932\,(b_{a+40}+1)
+  < 5{,}400{,}000\,a + 6931\sum_{j=2}^{10}(1000\Delta_j)\,b_{\lfloor a/j\rfloor}
+\]
+holds. All \(800\) inequalities are checked in the Lean kernel in
+\code{KihelLcmDispatch.lean}, contradicting \(0.5406\,n < L(n)\,n < \mathcal G(n)\).
+Hence \(n<8000\).
+\end{proof}
+
+\subsection*{Exact Farey-interval certificates for \texorpdfstring{\(1\le n<8000\)}{1 <= n < 8000}}
+As \(n\) ranges over \(1\le n<8000\), there are \(259{,}727{,}825\)
+admissible pairs \((n,Q)\) with \(Q\mid T(n)\). At \(n=4620 =
+2^2\cdot 3\cdot 5\cdot 7\cdot 11\), for instance, \(\tau(4620)=48\) and
+\(T(4620)=2^{48}\cdot 3^{24}\cdot 5^{24}\cdot 7^{24}\cdot 11^{24}\) has
+\(49\cdot 25^4 = 19{,}140{,}625\) divisors \(Q\) (and \(n=5460\) has the
+same count). Testing each \(Q\) individually would be expensive; instead,
+we factor out squares from the complementary divisor \(U=T(n)/Q\) and
+exclude an entire squarefree core at once by a single Farey interval.
+Geometrically, a solution of \(Ds^2+1=y^2\) with \(1\le s\le S\) would
+place the rational \(y/s\) in \((\sqrt{D},\sqrt{D+1}]\). If this
+interval lies strictly between two Farey neighbors \(a/b<c/d\) with
+\(b+d>S\), no such rational can exist.
+
+\begin{lemma}[Farey-interval core exclusion]\label{lem:farey}
+Let \(D,S\in\mathbb N\) with \(S\ge 1\). Suppose positive integers
+\(a,b,c,d\) satisfy
+\begin{equation}\label{eq:farey-cond}
+  cb - ad = 1, \qquad b+d > S, \qquad a^2 \le D b^2, \qquad (D+1)d^2 < c^2.
+\end{equation}
+Then \(D s^2 + 1 \ne y^2\) for every integer \(1\le s\le S\) and every
+\(y\in\mathbb N\).
+\end{lemma}
+
+\begin{proof}
+Suppose \(D s^2 + 1 = y^2\) with \(1\le s\le S\). Then
+\[
+  (as)^2 = a^2 s^2 \le D b^2 s^2 < (D s^2 + 1) b^2 = (yb)^2,
+\]
+so \(as < yb\), i.e., \(as+1\le yb\). Likewise \(y^2 = Ds^2+1 \le (D+1)s^2\)
+gives
+\[
+  (yd)^2 \le (D+1)d^2 s^2 < c^2 s^2,
+\]
+so \(yd+1\le cs\). Multiplying the first inequality by \(d\) and the
+second by \(b\) and adding yields
+\[
+  (as)d + (yd)b + (b+d) \le (yb)d + (cs)b.
+\]
+Using \(cb = ad+1\), the right-hand side equals \((as)d + (yd)b + s\),
+whence \(b+d\le s\le S\), contradicting \(b+d>S\).
+\end{proof}
+
+To apply Lemma~\ref{lem:farey} at a fixed index \(n\), write
+\(T(n)=\prod_{i=1}^t p_i^{e_i}\) and \(S=\lfloor\sqrt{T(n)}\rfloor\).
+For any \(Q\mid T(n)\), the complementary divisor \(U=T(n)/Q\) factors
+as \(U=r s^2\) where \(r\) is one of the \(2^t\) squarefree products of
+a subset of \(\{p_1,\dots,p_t\}\) and \(1\le s\le S\) (since
+\(s^2\le U\le T(n)\)). Then \(n!/Q = F(n)U = (F(n)r)s^2\), so one Farey
+witness~\eqref{eq:farey-cond} for \(D=F(n)r\) simultaneously rules out
+\emph{every} \(Q\mid T(n)\) sharing the squarefree core \(r\). At
+\(n=4620\) (and \(n=5460\)), all \(19{,}140{,}625\) divisors \(Q\)
+collapse to just \(2^5=32\) Farey witnesses.
+
+As a concrete illustration, consider \(n=14\), where \(T(14)=196\),
+\(S=14\), \(F(14)=14!/196=444{,}787{,}200\), and the four squarefree
+cores are \(r\in\{1,2,7,14\}\). For \(r=2\), we have
+\(D=889{,}574{,}400\) and \(\lfloor\sqrt{D}\rfloor=29{,}825\). The Farey
+neighbors
+\[
+  \frac{a}{b} = 29{,}825 + \frac{8}{11} = \frac{328{,}083}{11},
+  \qquad
+  \frac{c}{d} = 29{,}825 + \frac{3}{4} = \frac{119{,}303}{4}
+\]
+satisfy \(119{,}303\cdot 11 - 328{,}083\cdot 4 = 1\), \(b+d=15>14=S\),
+\(328{,}083^2 = 107{,}638{,}454{,}889 \le 107{,}638{,}502{,}400 = D\cdot 11^2\),
+and
+\((D+1)\cdot 4^2 = 14{,}233{,}190{,}416 < 14{,}233{,}205{,}809 = 119{,}303^2\),
+simultaneously excluding both \(Q=98\) (\(s=1\)) and \(Q=2\) (\(s=7\)).
+The Lean kernel verifies~\eqref{eq:farey-cond} using only exact
+natural-number arithmetic.
+
+\begin{proof}[Proof of Theorem~\ref{thm:divisors}]
+By Lemma~\ref{lem:div-cutoff}, it remains to consider \(1\le n<8000\).
+Besides the small indices \(1\le n\le 8\), three indices require direct
+checks, namely \(9,10,12\). At each of these, some core admits a
+rational of denominator at most \(S\) whose square lies in \((D,D+1)\).
+For instance, at \(n=9,r=3\) we have \(D=40{,}320\), \(S=5\), and
+\((1004/5)^2=40{,}320+\tfrac{16}{25}\). The other exceptional cores are
+\((10,2),(12,2),(12,3)\). Exact square checks on the \(70\)
+corresponding pairs \((n,Q)\) (\code{KihelFareySmall.lean}) yield
+precisely the nine triples of Theorem~\ref{thm:divisors}. For the
+remaining \(7{,}988\) indices \(n\in[11,7999]\setminus\{12\}\)
+(\(259{,}727{,}755\) pairs), \(800\) kernel-checked batch modules verify
+the prime factorization of \(T(n)\) and \(49{,}978\) Farey
+witnesses~\eqref{eq:farey-cond} covering every squarefree core \(r\) of
+\(T(n)\) (\code{KihelFarey.exclude}), ruling out all solutions.
+Conversely, direct arithmetic checks all nine listed triples.
+\end{proof}
+
+\section{Gauss factorials and odd double factorials}\label{sec:gauss}
+
+We now prove Theorem~\ref{thm:gauss} and
+Corollary~\ref{cor:specializations}. Throughout, \(n,d\ge 1\) with
+\(d\mid n\), and \(r=\rad(d)=\prod_{p\mid d}p\).
+
+\subsection*{Radical reduction and congruence obstructions}
+Since \(\gcd(k,d)=1\) depends only on the prime divisors of \(d\), we
+have \(G(n,d)=G(n,r)\) with \(r\mid n\) squarefree. Partitioning
+\(\{1,\dots,n\}\) into \(n/r\) consecutive blocks of length \(r\) shows
+that \(G(n,r)\) is a product of \((n/r)\varphi(r)\) distinct positive
+integers, whence
+\begin{equation}\label{eq:gauss-fact-lower}
+  G(n,r) \ge \bigl((n/r)\varphi(r)\bigr)!.
+\end{equation}
+The same block decomposition rules out all even composite radicals and
+restricts the prime factors of odd composite radicals.
+
+\begin{lemma}[Congruence obstructions]\label{lem:gauss-cong}
+Suppose \(r\ge 1\) is squarefree, \(r\mid n\), and \(G(n,r)+1=y^2\).
+\begin{enumerate}
+\item If \(r\) is even, then \(r=2\).
+\item If \(r>1\) is odd and either \(r\) is composite or \(n/r\) is
+  even, then every prime \(p\mid r\) satisfies \(p\equiv \pm 1\pmod 8\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Suppose \(r\) is even and \(r>2\), and write \(r=2s\) with \(s>1\)
+odd, so \(r\equiv 2\pmod 4\) and \(\varphi(r)\) is even. Pairing \(k\)
+with \(r-k\) on the first block (which has no fixed point
+\(k=r/2=s\), since \(\gcd(s,2s)=s>1\)) gives
+\(\prod_{1\le k\le r,\,\gcd(k,r)=1} k \equiv 1\pmod 4\) (since
+\(k(r-k)\equiv 2k-k^2\equiv 1\pmod 4\) for every odd \(k\)). Shifting a
+block by \(a r\) multiplies each odd factor by \((-1)^a\pmod 4\);
+because the number of factors \(\varphi(r)\) is even, every block has
+product \(\equiv 1\pmod 4\). Thus \(G(n,r)+1\equiv 2\pmod 4\),
+contradicting \(y^2\in\{0,1\}\pmod 4\).
+
+(2) Suppose \(r>1\) is odd and composite, and let \(p\mid r\) be prime.
+By the Chinese remainder theorem, the product of the units modulo \(r\)
+reduces modulo \(p\) to \(((p-1)!)^{\varphi(r/p)}\equiv (-1)^{\varphi(r/p)}\equiv 1\pmod p\)
+by Wilson's theorem, since \(r/p>1\) is odd and \(\varphi(r/p)\) is
+even. Hence every block of length \(r\) has product \(\equiv 1\pmod p\),
+so \(G(n,r)\equiv 1\pmod p\). The same conclusion holds when \(r=p\) is
+prime and \(n/p\) is even, since \((-1)^{n/p}=1\). Therefore
+\(y^2 = G(n,r)+1 \equiv 2\pmod p\), forcing \(\bigl(\frac{2}{p}\bigr)=1\)
+and hence \(p\equiv\pm 1\pmod 8\).
+\end{proof}
+
+Lemma~\ref{lem:gauss-cong} generalizes
+\cite[Theorem~6]{kihel-luca2008} from \(G(n,n)\) to \(G(n,r)\). By
+Lemma~\ref{lem:gauss-cong}, every solution falls into one of three
+branches: \(r=1\) (where \(G(n,1)=n!\), imported directly from the
+pinned Brocard--Ramanujan proof~\cite{tariolle2026}), \(r=2\) (odd
+double factorials), or odd squarefree \(r\ge 3\).
+
+\subsection*{Self-contained Chebyshev-type periodic factorial profiles}
+Estimating the terms \(\psi(n/j)\) separately, as in
+Lemma~\ref{lem:div-cutoff}, gives too large a coefficient of \(n\) for
+the Gauss-factorial branches. Instead, we majorize the entire loss
+profile by a periodic linear combination of floor functions. The key is
+to balance the coefficients so that the \(N\log N\) terms cancel after
+convolution with the von Mangoldt
+function~\cite{tchebichef1852,diamond-erdos1980}.
+
+The two profiles are formalized in \code{GaussProfile.lean} and
+\code{GaussOddProfile.lean}, using factorial-sum identities and packed
+checks adapted from~\cite{cobos2026} in \code{GaussFactorialSums.lean}
+and \code{GaussPackedCheck.lean}.
+
+Fix a period \(P\), integers \(N\ge P\) and \(1\le J\le P\), and integer
+weights \(a_d\) supported on divisors \(d\mid P\) satisfying the balance
+condition \(\sum_{d\mid P} a_d/d = 0\). Define the \(P\)-periodic step
+function
+\[
+  E_L(j) = \sum_{d\mid P} a_d\lfloor j/d\rfloor.
+\]
+Let \(\nu:\mathbb N\to\mathbb N\) satisfy \(\nu(j)\ge 10\) for
+\(j\ge J\). In our applications, \(\nu\) is chosen so that
+\(E(\nu(\lfloor N/p\rfloor))\) bounds the loss at each prime \(p\le N\)
+from above; primes absent from the product contribute zero, since
+\(E(0)=0\). Suppose \(E_L(j)\ge 0\) for all \(j\ge 0\),
+\(E_L(j)\ge 138{,}000\) for all \(1\le j<P\), and
+\(E_L(j)\ge 10^6 E(\nu(j))\) for all \(1\le j<J\). Since \(E(m)=0.138\)
+for \(m\ge 10\), we obtain
+\[
+  10^6 E(\nu(j)) \le E_L(j) + 138{,}000\,\ind_{j\ge P}
+\]
+for every \(j\ge 1\), with nonnegative right-hand side. Summing over
+prime powers \(q\le N\) weighted by \(\Lambda(q)\) and applying both
+the exact identity
+\(\sum_{q\le N}\Lambda(q)\lfloor N/(dq)\rfloor = \log(\lfloor N/d\rfloor!)\)
+and the elementary bound
+\(\bigl|\log(\lfloor N/d\rfloor!)-\bigl(\tfrac{N}{d}\log\tfrac{N}{d}-\tfrac{N}{d}\bigr)\bigr|\le \log N+1\)
+for \(1\le d\le N\) (\code{GaussFactorialSums.lean}) gives
+\begin{equation}\label{eq:periodic-profile}
+\begin{aligned}
+  10^6 \sum_{p\le N} E\bigl(\nu(\lfloor N/p\rfloor)\bigr)\log p
+  &\le \sum_{d\mid P} a_d \log(\lfloor N/d\rfloor!)
+       + 138{,}000\,\psi(N/P) \\
+  &\le \Bigl(-\sum_{d\mid P}\frac{a_d\log d}{d}\Bigr) N
+       + \Bigl(\sum_{d\mid P}|a_d|\Bigr)(\log N+1) \\
+  &\qquad + 138{,}000\,\psi(N/P),
+\end{aligned}
+\end{equation}
+where the leading \(N\log N\) term cancels by the balance condition
+\(\sum a_d/d=0\), and the tail \(\psi(N/P)\) is bounded by the
+elementary estimate \(\psi(x)\le (\log 4+4)x < 5.4\,x\). Every finite
+check on \(0\le j<P\) is discharged inside the Lean kernel via binary
+packed checking (\code{GaussPackedCheck.lean}). We instantiate this
+schema twice: with \((P,\nu(j),J)=(360{,}360,\lceil j/2\rceil,19)\) for
+\(r=2\), and \((P,\nu(j),J)=(2520,j-\lfloor j/5\rfloor,12)\) for odd
+\(r\ne 3\).
+
+\subsection*{The odd double-factorial branch (\texorpdfstring{\(r=2\)}{r = 2})}
+For \(m\in\mathbb N\), define \(P_m=\prod_{0\le i<m}(2i+1)\) (so
+\(P_0=1\) and \(P_m=G(2m,2)=(2m-1)!!\) for \(m\ge 1\)). Every odd prime
+\(p\le 2m\) divides \(P_m\) at least \(\lceil\lfloor 2m/p\rfloor/2\rceil\)
+times (counting odd multiples of \(p\) up to \(2m\)).
+
+\begin{lemma}\label{lem:double-cutoff}
+If \(m,y\in\mathbb N\) satisfy \(P_m+1=y^2\), then
+\(n=2m < 2.5\times 10^8\).
+\end{lemma}
+
+\begin{proof}
+Assume \(n=2m\ge 2.5\times 10^8\). Since \(P_m=(2m-1)!!\) is odd, \(y\)
+is even and \(A=y-1\), \(B=y+1\) are odd coprime positive integers with
+\(B=A+2\) and \(AB=P_m\), so Proposition~\ref{prop:gap2} yields
+\(0.069\log P_m < W_E(P_m) + 21\).
+
+In \code{GaussProfile.lean}, we instantiate~\eqref{eq:periodic-profile}
+with \(P=360{,}360 = 2^3\cdot 3^2\cdot 5\cdot 7\cdot 11\cdot 13\),
+\(J=19\), \(\nu(j)=\lceil j/2\rceil = \lfloor(j+1)/2\rfloor\), and
+\(188\) integer weights \(a_d\). Kernel evaluation confirms the balance
+condition, \(E_L(j)\ge 138{,}000\) on \(1\le j<P\), the required
+pointwise lower bounds on \(1\le j<19\), the main slope bound
+\(-\sum (a_d\log d)/d \le 631{,}880\), and
+\(\sum |a_d| \le 526\times 10^6\). For \(n\ge 2.5\times 10^8\), we have
+\(\log n + 1 \le 21\,n/(2.5\times 10^8)\) (so the error term contributes
+at most \(44.2\,n\)) and \(138{,}000\cdot 5.4/360{,}360 < 2.1\),
+giving a scaled slope below \(631{,}880 + 44.2 + 2.1 < 632{,}000\) and
+hence \(W_E(P_m) < 0.632\,n\).
+
+On the other hand, comparing even and odd factors term by term gives
+\((2m)!/P_m^2 = \prod_{i=1}^m \frac{2i}{2i-1} \le \prod_{i=1}^m\frac{2i+1}{2i-1} = 2m+1\),
+so \(2\log P_m \ge \log((2m)!)-\log(2m+1) \ge n(\log n-1)-\log(n+1)\).
+Using \(\log(2.5\times 10^8)>19.3369\), this yields
+\(0.069\log P_m > 0.6326\,n - 1\) for \(n\ge 2.5\times 10^8\),
+contradicting \(W_E + 21 < 0.632\,n + 21\).
+\end{proof}
+
+To check the remaining \(1.25\times 10^8\) indices \(0\le m<1.25\times 10^8\),
+we exploit a \(2\)-adic filter (\code{GaussDoubleSieve.lean}). Because
+the product of the \(2048\) odd residues modulo~\(4096\) is
+\(\equiv 1\pmod{4096}\) and the factors repeat modulo~\(4096\), the
+sequence \(P_m\bmod 4096\) is periodic in \(m\) with period \(2048\),
+and only \(216\) of the \(2048\) residue classes (\(\approx 10.55\%\))
+make \(P_m+1\) a square modulo~\(4096\). Across
+\(0\le m<1.25\times 10^8\), this filter leaves exactly
+\(13{,}183{,}594\) candidate rows: the two solutions \(m\in\{2,3\}\)
+(\(n\in\{4,6\}\)) and \(13{,}183{,}592\) excluded indices. The
+certificate generator searches the \(32\) smallest primes
+\(q\equiv 3\pmod 4\) exceeding \(2.5\times 10^8\); for each excluded
+candidate, a witness prime \(q\) and \(0<a<q\) certify
+\(P_m+1+a^2\equiv 0\pmod q\) (if \(P_m+1=y^2\), then
+\((y/a)^2\equiv -1\pmod q\), impossible because \(q\equiv 3\pmod 4\)).
+Only the first \(25\) of these primes occur as witnesses, so the Lean
+checker maintains a shared residue modulo their product, advancing
+directly from one accepted dyadic slot to the next across \(30{,}518\)
+blocks grouped into \(477\) kernel-checked shards
+(\code{GaussDoubleAssembled.lean}), leaving only \(n\in\{4,6\}\).
+
+\subsection*{The odd radical branch (\texorpdfstring{\(r\ge 3\)}{r >= 3})}
+Now suppose \(r\ge 3\) is odd and squarefree, \(r\mid n\), and
+\(G(n,r)+1=y^2\). For \(n\ge 32\), the factors
+\(2\cdot 4\cdot 8\cdot 16\cdot 32 = 2^{15}\) are all coprime to \(r\)
+and therefore divide \(G(n,r)\). Hence \(y\) is odd, and setting
+\(A=(y-1)/2\) gives \(G(n,r)=4A(A+1)\) with \(v_2(A(A+1))\ge 13\),
+while no prime dividing \(r\) divides \(A(A+1)\).
+
+\begin{lemma}\label{lem:odd-cutoff}
+If \(r\ge 3\) is odd and squarefree, \(r\mid n\), and \(G(n,r)+1=y^2\),
+then one of the following holds:
+\begin{enumerate}
+\item \(r=3\) and \(n < 6\times 10^6\);
+\item \(r=5\) and \(n < 150{,}000\);
+\item \(r\ge 7\) is prime and \(n < 80{,}000\);
+\item \(r\) is composite (with every prime \(p\mid r\) satisfying
+  \(p\equiv\pm 1\pmod 8\)) and \(n < 350{,}000\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For \(r=3\), the first ten positive integers coprime to~\(3\) are
+\(1,2,4,5,7,8,10,11,13,14\), so the argument of Lemma~\ref{lem:div-mass}
+applies with thresholds \(k_2,\dots,k_{10}\) given by
+\(2,4,5,7,8,10,11,13,14\) in place of \(2,\dots,10\)
+(\code{KihelMass.lean}). Using the sharper Chebyshev
+bounds \(\psi(x)<1.108x\) for \(x\ge 10^6\) and \(\psi(x)>0.92x\) for
+\(x\ge 70{,}000\) (\code{KihelCheby.lean}), we obtain
+\(0.736(1.108)-0.92\sum_{j=2}^{10}\Delta_j/k_j < 0.6446\), whence
+Proposition~\ref{prop:gap1} gives
+\(0.069\log G(n,3) < 0.6446\,n + 21\) for \(n\ge 10^6\). On the other
+hand,~\eqref{eq:gauss-fact-lower} with \(\varphi(3)/3=2/3\) gives
+\(G(n,3)\ge (2n/3)!\), so for \(n\ge 6\times 10^6\) we get
+\(0.069\log G(n,3) > 0.645\,n\), a contradiction (\code{odd_bound}).
+
+Now assume \(r\ne 3\) and \(n\ge 80{,}000\). By
+Lemma~\ref{lem:gauss-cong}(2), if \(r\) is composite then every prime
+\(p\mid r\) satisfies \(p\equiv\pm 1\pmod 8\), so the smallest prime
+dividing \(r\) is at least \(7\) (and the next admissible prime after
+\(7\) is \(17>14\)); if \(r\) is prime then \(r\ge 5\). In
+either case, there is an integer \(b\ge 5\) (\(b=r\) when \(r\) is
+prime, \(b=7\) when \(r\) is composite) such that every \(1\le k\le 14\)
+with \(b\nmid k\) is coprime to \(r\). Consequently, for every prime
+\(p\nmid 2r\) with \(j=\min(\lfloor n/p\rfloor,12)\), at least
+\(\nu(j)=j-\lfloor j/5\rfloor\) multiples of \(p\) appear in \(G(n,r)\),
+so \(E(v_p(A(A+1)))\le E(\nu(j))\); primes dividing \(r\) contribute
+nothing to \(W_E(A(A+1))\), while \(p=2\) satisfies
+\(v_2(A(A+1))\ge 13\) (covered by \(E(13)=0.138\)). Instantiating the
+periodic convolution~\eqref{eq:periodic-profile} at \(P=2520\),
+\(J=12\), with \(48\) integer weights verifying the required pointwise
+lower bounds on \(1\le j<12\) (\code{GaussOddProfile.lean}, slope
+\(\le 580{,}507\), \(\sum |a_d|\le 38{,}786{,}500\)) gives
+\(W_E(A(A+1)) < 0.588\,n\) for \(n\ge 80{,}000\), whence
+Proposition~\ref{prop:gap1} yields
+\[
+  0.069\log G(n,r) < 0.588\,n + 21.
+\]
+Comparing against~\eqref{eq:gauss-fact-lower} produces
+\(0.069\log G(n,r) > 0.589\,n\) in each complementary range
+(\code{odd_tight_bound}): for prime \(r\ge 7\) (\(\varphi(r)/r\ge 6/7\))
+from \(n\ge 80{,}000\); for \(r=5\) (\(\varphi(5)/5=4/5\)) from
+\(n\ge 150{,}000\); and for composite admissible \(r\) from
+\(n\ge 350{,}000\). In the composite case, every prime \(p\mid r\)
+satisfies \(p\equiv\pm 1\pmod 8\), so when \(\omega(r)\le 4\) we have
+\(\varphi(r)/r \ge \tfrac{6}{7}\cdot\tfrac{16}{17}\cdot\tfrac{22}{23}\cdot\tfrac{30}{31} > 0.7467\),
+while when \(\omega(r)\ge 5\), writing \(\rho(r)=\varphi(r)/r\) and
+\(Q_r=\prod_{p\mid r}(p-1)\le\varphi(r)\), the totient estimate of
+\code{KihelTotient.lean} gives
+\(\rho(r)(\log Q_r - 1) > 0.72\cdot 13 = 9.36\), whence
+\(0.069\cdot 9.36 = 0.64584 > 0.589\).
+\end{proof}
+
+For the finite check remaining after Lemma~\ref{lem:odd-cutoff}, the certificate
+generator searches the \(32\) smallest primes \(q\equiv 3\pmod 4\)
+exceeding \(6\times 10^6\); only the first \(23\) occur as witnesses, so
+the Lean checker works modulo their product. For \(r=3\), \(G(3m,3)\) obeys the recurrence
+\(G(3(k+1),3) = G(3k,3)(3k+1)(3k+2)\), and two contiguous
+kernel-checked chains generated during replay---\(41\) early shards on
+\([1,333{,}334)\) (\fpath{GaussOddGenerated/EarlyAll.lean}) and \(204\)
+subsequent shards on \([333{,}334,2\times 10^6)\)
+(\fpath{GaussOddGenerated/ThreeAll.lean}), \(245\) shards in total---rule
+out every \(1\le m<2\times 10^6\). Of the \(5{,}217{,}435\) initial
+odd-radical pairs \((n,r)\) below \(10^6\), \(4{,}884{,}102\) have
+\(r\ne 3\); filtering by the bounds of Lemma~\ref{lem:odd-cutoff} and
+the congruence conditions of Lemma~\ref{lem:gauss-cong}(2) retains
+\(188{,}386\) pairs across \(342\) generated shards
+(\fpath{GaussOddKernelGenerated/KeptAll.lean}), comprising \(188{,}385\)
+modular obstructions and the exceptional pair \((5,5)\). For each
+excluded pair, the inclusion-exclusion factorization
+\[
+  G(n,r) = \prod_{t\mid r}\bigl(t^{n/t}(n/t)!\bigr)^{\mu(t)} = \frac{N}{D}
+\]
+is checked modulo a witness prime \(q\equiv 3\pmod 4\) with
+\(D\not\equiv 0\), \(a\not\equiv 0\), and
+\(N + D(1+a^2)\equiv 0\pmod q\); since \(D\not\equiv 0\pmod q\),
+dividing by \(D\) gives \(G(n,r)+1\equiv -a^2\pmod q\), so
+\(G(n,r)+1=y^2\) would force \((y/a)^2\equiv -1\pmod q\), impossible
+for \(q\equiv 3\pmod 4\). Only \((n,r)=(5,5)\) survives.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gauss} and Corollary~\ref{cor:specializations}]
+Suppose \(G(n,d)+1=y^2\) with \(d\mid n\), and put \(r=\rad(d)\). If
+\(r=1\), then \(d=1\) and the pinned Brocard--Ramanujan theorem
+gives \((n,d,y)\in\{(4,1,5),(5,1,11),(7,1,71)\}\). If \(r\) is even,
+Lemma~\ref{lem:gauss-cong}(1) forces \(r=2\); Lemma~\ref{lem:double-cutoff}
+and the \(r=2\) finite cover force \(n\in\{4,6\}\), lifting back to
+\((n,d,y)\in\{(4,2,2),(4,4,2),(6,2,4)\}\) (since \(d\mid n\) with
+\(\rad(d)=2\) allows \(d\in\{2,4\}\) at \(n=4\) and only \(d=2\) at
+\(n=6\)). If \(r\ge 3\) is odd, Lemma~\ref{lem:odd-cutoff} and the odd
+finite covers force \((n,r)=(5,5)\), hence \((n,d,y)=(5,5,5)\). Direct
+evaluation confirms all seven triples, establishing
+Theorem~\ref{thm:gauss}.
+
+Finally, Corollary~\ref{cor:specializations} follows directly: setting
+\(Q=1\) in Theorem~\ref{thm:divisors} (or \(d=1\) in
+Theorem~\ref{thm:gauss}) yields~(1); setting \(Q=T(n)\) in
+Theorem~\ref{thm:divisors} uses \(n!/T(n)=F(n)\) and eliminates the
+seven triples where \(Q\ne T(n)\), yielding~(2); setting \(d=n\) in
+Theorem~\ref{thm:gauss} yields~(3); and setting \(d=2\) for even
+\(n\ge 2\) uses \(G(n,2)=(n-1)!!\), yielding~(4).
+\end{proof}
+
+\section{Formalization and verification}\label{sec:formal}
+
+\subsection*{Formal statements}
+Both main classifications and the three Gauss corollaries are archived
+in~\cite{tariolle-zenodo-v2} and integrated in the
+repository~\cite{tariolle-kihel-repo} under
+\fpath{generalizations/divisors/} and \fpath{generalizations/gauss/}.
+The Lean statement corresponding to Theorem~\ref{thm:divisors} is proved
+in \code{KihelFareyLiteral.lean} (checked independently in
+\code{CheckKihelFareyLiteral.lean}):
+\begin{quote}\footnotesize\microtypesetup{expansion=false}
+\begin{verbatim}
+theorem KihelDivisors.classification (n Q y : ℕ) (hn : 0 < n) (hQ : 0 < Q)
+    (hd : Q ∣ ∏ d ∈ n.divisors, d) :
+    n.factorial / Q + 1 = y ^ 2 ↔
+      (n = 4 ∧ Q = 1 ∧ y = 5) ∨ (n = 4 ∧ Q = 8 ∧ y = 2) ∨
+      (n = 5 ∧ Q = 1 ∧ y = 11) ∨ (n = 5 ∧ Q = 5 ∧ y = 5) ∨
+      (n = 6 ∧ Q = 2 ∧ y = 19) ∨ (n = 6 ∧ Q = 6 ∧ y = 11) ∨
+      (n = 6 ∧ Q = 9 ∧ y = 9) ∨ (n = 7 ∧ Q = 1 ∧ y = 71) ∨
+      (n = 8 ∧ Q = 8 ∧ y = 71)
+\end{verbatim}
+\end{quote}
+The repository~\cite{tariolle-kihel-repo} also provides the two
+specializations \code{KihelDivisors.brocard} (\(Q=1\)) and
+\code{KihelDivisors.kihel_luca_9} (\(Q=T(n)\)), derived via reduction
+lemmas in \code{KihelDivisorsCorollariesCore.lean} and instantiated
+separately in the file \code{KihelDivisorsCorollaries.lean}.
+
+The Lean statement corresponding to Theorem~\ref{thm:gauss} and its
+three corollaries are proved in \code{KihelGauss.lean} (checked
+independently in \code{CheckKihelGauss.lean}):
+\begin{quote}\footnotesize\microtypesetup{expansion=false}
+\begin{verbatim}
+theorem KihelGauss.classification (n d y : ℕ) (hn : 0 < n) (hd : 0 < d)
+    (hdn : d ∣ n) :
+    (∏ k ∈ Finset.Icc 1 n with k.Coprime d, k) + 1 = y ^ 2 ↔
+      (n = 4 ∧ d = 1 ∧ y = 5) ∨ (n = 4 ∧ d = 2 ∧ y = 2) ∨
+      (n = 4 ∧ d = 4 ∧ y = 2) ∨ (n = 5 ∧ d = 1 ∧ y = 11) ∨
+      (n = 5 ∧ d = 5 ∧ y = 5) ∨ (n = 6 ∧ d = 2 ∧ y = 4) ∨
+      (n = 7 ∧ d = 1 ∧ y = 71)
+theorem KihelGauss.brocard (n y : ℕ) (hn : 0 < n) :
+    n ! + 1 = y ^ 2 ↔ (n = 4 ∧ y = 5) ∨ (n = 5 ∧ y = 11) ∨ (n = 7 ∧ y = 71)
+theorem KihelGauss.kihel_luca_10 (n y : ℕ) (hn : 0 < n) :
+    (∏ k ∈ Finset.Icc 1 n with k.Coprime n, k) + 1 = y ^ 2 ↔
+      (n = 4 ∧ y = 2) ∨ (n = 5 ∧ y = 5)
+theorem KihelGauss.odd_double_factorial (n y : ℕ) (hn : 0 < n) (he : Even n) :
+    (n - 1)‼ + 1 = y ^ 2 ↔ (n = 4 ∧ y = 2) ∨ (n = 6 ∧ y = 4)
+\end{verbatim}
+\end{quote}
+Every statement uses only standard Lean~4 and Mathlib primitives
+(\code{Nat.factorial}, \code{Nat.divisors}, \code{Finset.Icc},
+\code{Nat.Coprime}, and \code{Nat.doubleFactorial}), so auditing the
+statements requires trusting no custom definitions.
+
+\subsection*{Paper-to-Lean correspondence}
+Tables~\ref{tab:blueprint-div} and~\ref{tab:blueprint-gauss} map each
+main step of the paper to its Lean~4 declaration and axiom footprint,
+where \(\mathcal A\) denotes Lean's three standard axioms
+\code{propext}, \code{Classical.choice}, and \code{Quot.sound}, and
+\(\mathcal A'\) denotes the subset \code{propext}, \code{Quot.sound}.
+The Axioms column gives exact \texttt{\#print axioms} footprints for
+every logged declaration (including both main classifications, all five
+corollaries/reductions, and the \(\mathcal A'\) kernel steps); entries
+marked \(\subseteq\mathcal A\) in Table~\ref{tab:blueprint-gauss} are
+intermediate declarations whose dependencies are bounded above by
+\(\mathcal A\) via the logged final theorems. The
+repository~\cite{tariolle-kihel-repo} also preserves the earlier
+standalone formalizations of equations~(9) and~(10) in
+\fpath{equation-9/} and \fpath{equation-10/}~\cite{tariolle-zenodo-eq910}.
+
+\begin{table}[ht]
+\centering
+\caption{Paper-to-Lean correspondence for Theorem~\ref{thm:divisors} (\code{generalizations/divisors/}).}
+\label{tab:blueprint-div}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Paper result & Module & Declaration & Axioms \\
+\midrule
+Proposition~\ref{prop:gap1} (general) & \code{KihelSpectral.lean} & \code{Kihel.pair_bound} & \(\mathcal A\) \\
+Proposition~\ref{prop:gap1} (quotients) & \code{KihelDivisorsSpectral.lean} & \code{spectral_quotient_upper} & \(\mathcal A\) \\
+Log lower bound~\eqref{eq:div-log-lower} & \code{KihelDivisorsLog.lean} & \code{quotient_log_lower} & \(\mathcal A\) \\
+Lemma~\ref{lem:div-mass} & \code{KihelDivisorsMass.lean} & \code{upper_mass} & \(\mathcal A\) \\
+Chebyshev bounds & \code{KihelDivisorsCheby.lean} & \code{psi_lower_4000}, \code{psi_upper_40000} & \(\mathcal A\) \\
+\(800\) \(\lcm\) rows & \code{KihelLcmDispatch.lean} & \code{all_rows} & \(\mathcal A'\) \\
+Lemma~\ref{lem:div-cutoff} & \code{KihelLcmDispatch.lean} & \code{bound_8000} & \(\mathcal A\) \\
+Lemma~\ref{lem:farey} & \code{KihelFareyKernel.lean} & \code{KihelFarey.Gap.sound} & \(\mathcal A'\) \\
+Core cover soundness & \code{KihelFareyExact.lean} & \code{KihelFarey.exclude} & \(\mathcal A\) \\
+Small \(n\) (\(n\le 10\) or \(n=12\)) & \code{KihelFareySmall.lean} & \code{finite_small}, \code{exclude_9/10/12} & \(\mathcal A\) \\
+Theorem~\ref{thm:divisors} & \code{KihelFareyLiteral.lean} & \code{KihelDivisors.classification} & \(\mathcal A\) \\
+Corollary~\ref{cor:specializations}(1) & \code{KihelDivisorsCorollariesCore.lean} & \code{brocard_of_classification} & \(\mathcal A\) \\
+Corollary~\ref{cor:specializations}(2) & \code{KihelDivisorsCorollariesCore.lean} & \code{kihel_luca_9_of_classification} & \(\mathcal A\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Paper-to-Lean correspondence for Theorem~\ref{thm:gauss} (\code{generalizations/gauss/}).}
+\label{tab:blueprint-gauss}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Paper result & Module & Declaration & Axioms \\
+\midrule
+Gap-\(2\) local analysis & \code{GaussGapTwo.lean} & \code{GapTwo.oriented_local} & \(\subseteq\mathcal A\) \\
+Proposition~\ref{prop:gap2} & \code{GaussSpectral.lean} & \code{GapTwo.pair_bound} & \(\mathcal A\) \\
+Lemma~\ref{lem:gauss-cong}(1) & \code{GaussEven.lean} & \code{even_rad_composite_impossible} & \(\subseteq\mathcal A\) \\
+Lemma~\ref{lem:gauss-cong}(2) (composite) & \code{GaussCore.lean} & \code{odd_admissible} & \(\subseteq\mathcal A\) \\
+Lemma~\ref{lem:gauss-cong}(2) (prime) & \code{GaussOddKept.lean} & \code{prime_even_admissible} (private) & \(\subseteq\mathcal A\) \\
+Period-\(360{,}360\) profile & \code{GaussProfile.lean} & \code{Profile.upper} & \(\mathcal A\) \\
+Lemma~\ref{lem:double-cutoff} & \code{GaussDoubleLarge.lean} & \code{double_bound} & \(\mathcal A\) \\
+Period-\(2520\) profile & \code{GaussOddProfile.lean} & \code{OddProfile.upper} & \(\subseteq\mathcal A\) \\
+Lemma~\ref{lem:odd-cutoff} (\(r=3\)) & \code{GaussOddLarge.lean} & \code{odd_bound} & \(\subseteq\mathcal A\) \\
+Lemma~\ref{lem:odd-cutoff} (\(r\ne 3\)) & \code{GaussOddTight.lean} & \code{odd_tight_bound} & \(\mathcal A\) \\
+\(r=2\) cover (\(477\) shards) & \code{GaussDoubleAssembled.lean} & \code{GaussDoubleAssembled.allBlocks} & \(\mathcal A\) \\
+Reduced cover assembly & \code{GaussReducedAssembly.lean} & \code{finiteInputs_of_reduced_covers} & \(\mathcal A\) \\
+Odd \(r\) classification & \code{GaussOddSolved.lean} & \code{odd_divisor_classification} & \(\mathcal A\) \\
+Theorem~\ref{thm:gauss} & \code{KihelGauss.lean} & \code{KihelGauss.classification} & \(\mathcal A\) \\
+Corollary~\ref{cor:specializations}(1,3) & \code{KihelGauss.lean} & \code{brocard}, \code{kihel_luca_10} & \(\mathcal A\) \\
+Corollary~\ref{cor:specializations}(4) & \code{KihelGauss.lean} & \code{odd_double_factorial} & \(\mathcal A\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Trusted computing base and checks}
+Both main classifications and the three Gauss corollaries report
+exactly \(\mathcal A\) under \texttt{\#print axioms} (some intermediate
+kernel theorems use strictly fewer axioms), with no \code{sorry}, no
+\code{native_decide}, and no extra number-theoretic hypothesis. Using
+\code{decide +kernel} avoids trusting Lean's compiler pipeline (unlike
+\code{native_decide}) and keeps all Python and C++ certificate
+generators outside the trusted computing base, while still relying on
+Lean's kernel and its GMP-backed natural-number arithmetic.
+
+All proofs were checked in Lean~\code{4.36.0}
+(\code{611c117bfaf7})~\cite{demoura-ullrich} against pinned
+\code{mathlib4} (\code{fc4f59e577fe})~\cite{mathlib-paper} and the
+pinned Brocard--Ramanujan snapshot
+\code{064826230832}~\cite{tariolle-brocard-repo} (carrying the pinned
+\code{openai/math} spectral sources at revision
+\code{d8a83e95f278}~\cite{openai-math}); the Gauss factorial-sum and
+packed-check utilities adapt~\cite{cobos2026} (commit
+\code{3bb563d2a1dc}, Apache-2.0). The Zenodo~2.0.0 archive~\cite{tariolle-zenodo-v2} records kernel checks
+for every component of both classifications and the three Gauss
+corollaries. Separate import files verify the literal types of both
+classifications and report the types and axioms of the three
+corollaries. In addition, \code{leanchecker} replayed the proof bodies
+of the final \(77\) double-factorial shards (lots~\(400\)--\(476\)) with
+the same Lean~\code{4.36.0} kernel. The repository~\cite{tariolle-kihel-repo} also includes the two
+separately verified divisor-specialization lemmas and their
+instantiations, together with certificate generators, component-wise
+replay scripts, dependency pins, and SHA-256 manifests.
+
+\section*{Contributions}
+
+Florent Tariolle initiated and directed the project. In his previous
+work~\cite{tariolle2026}, he noticed a similarity between Brocard's
+equation and the one studied in the Beal preprint~\cite{beal}; this
+observation ultimately led to the resolution of the Brocard--Ramanujan
+problem, a century and a half after Brocard first posed it. He then
+wondered whether an AI model could itself recognize similar
+opportunities for extending the method. At his request, GPT-6.3 Astra
+identified equations~(9) and~(10) of Kihel and
+Luca~\cite{kihel-luca2008}, and subsequently proposed the two broader
+families of factorial divisor quotients and Gauss factorials studied
+here. GPT-6.3 Astra agents developed the arguments for both
+classifications and formalized the complete proofs in Lean.
+
+Both proofs rely on the formalized spectral height
+inequality~\cite{openai-spectral,openai-math} and build on
+Tariolle~\cite{tariolle2026} and Hotta's weighted estimates for coprime
+pairs at arbitrary displacement~\cite{hotta2026}. The divisor-quotient
+proof combines a self-contained Chebyshev and least-common-multiple
+cutoff~\cite{tchebichef1852} with exact Farey-interval certificates
+covering all squarefree divisor cores simultaneously. The
+Gauss-factorial proof formalizes the gap-\(2\) specialization in Lean,
+applies Chebyshev-type periodic factorial
+profiles~\cite{tchebichef1852,diamond-erdos1980,cobos2026}, and combines
+them with the congruence restrictions originating in Kihel and Luca's
+work~\cite{kihel-luca2008}, discharging the remaining finite cases
+inside the Lean kernel.
+
+\begingroup
+\sloppy
+\bibliographystyle{unsrt}
+\bibliography{brocard-generalizations}
+\endgroup
+\end{document}

@@ -1,0 +1,62 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+KernelSound
+'_private.KernelSound.0.BrocardKernel.checked' does not depend on any axioms
+'BrocardKernel.Cert.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m4.993s
+user	0m3.745s
+sys	0m1.077s
+KernelSmall
+'_private.KernelSmall.0.BrocardKernel.early' depends on axioms: [propext]
+'BrocardKernel.complete' does not depend on any axioms
+'BrocardKernel.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+@finite : ∀ {n m : ℕ}, n < 1000000 → n.factorial + 1 = m ^ 2 → n = 4 ∨ n = 5 ∨ n = 7
+
+real	0m12.219s
+user	0m1.853s
+sys	0m2.887s
+LargeReduce
+'OAI.NumberTheory.Beal.Cyclic.Brocard.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Cyclic.Brocard.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m2.333s
+user	0m1.743s
+sys	0m0.464s
+BrocardEndpoint
+'brocard_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m3.180s
+user	0m2.460s
+sys	0m0.388s
+Conditional
+'brocard_bound_of_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'brocard_iff_of_global_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m2.160s
+user	0m1.479s
+sys	0m0.523s
+BrocardBound
+'OAI.NumberTheory.Beal.Spectral.inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'brocard_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'brocard_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'brocard_iff_of_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@brocard_bound : ∀ {n m : ℕ}, n.factorial + 1 = m ^ 2 → n < 1000000
+brocard_global : Global Shape.Local
+
+real	0m7.849s
+user	0m2.578s
+sys	0m1.884s
+Erdos398Pure
+'brocard_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BrocardKernel.complete' does not depend on any axioms
+'BrocardKernel.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos_398' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos_398_isSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos_398_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+erdos_398 : ∀ (n : ℕ), (∃ m, n.factorial + 1 = m ^ 2) ↔ n = 4 ∨ n = 5 ∨ n = 7
+erdos_398_isSquare : ∀ (n : ℕ), IsSquare (n.factorial + 1) ↔ n = 4 ∨ n = 5 ∨ n = 7
+erdos_398_set : {n | IsSquare (n.factorial + 1)} = {4, 5, 7}
+
+real	0m3.736s
+user	0m1.723s
+sys	0m0.800s

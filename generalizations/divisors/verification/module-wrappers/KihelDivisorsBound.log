@@ -1,0 +1,2 @@
+'KihelDivisors.bound_40000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KihelDivisors.bound_8000_of_rows' depends on axioms: [propext, Classical.choice, Quot.sound]

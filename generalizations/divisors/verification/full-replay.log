@@ -1,0 +1,262 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Verified KihelFareyKernel in 0.515s
+Verified KihelFareyExact in 0.566s
+Verified KihelFareyAnchors in 7.640s
+Verified KihelFareySmall in 0.618s
+Generated 100 batches through 1008
+Generated 200 batches through 2008
+Generated 300 batches through 3008
+Generated 400 batches through 4008
+Generated 500 batches through 5008
+Generated 600 batches through 6008
+Generated 700 batches through 7008
+Generated 800 batches through 7999
+Generated 800 batches, 49978 cores in 48.2s
+Verified KihelFareyCases_9_19 in 0.666s
+Verified KihelFareyCases_19_29 in 0.819s
+Verified KihelFareyCases_29_39 in 0.866s
+Verified KihelFareyCases_39_49 in 0.866s
+Verified KihelFareyCases_49_59 in 0.872s
+Verified KihelFareyCases_59_69 in 0.968s
+Verified KihelFareyCases_69_79 in 0.916s
+Verified KihelFareyCases_79_89 in 0.973s
+Verified KihelFareyCases_89_99 in 1.068s
+Verified KihelFareyCases_99_109 in 0.969s
+Coverage 10/800 batches through n=108, elapsed 9.0s, fresh=10, reused=0
+Verified KihelFareyCases_109_119 in 0.970s
+Verified KihelFareyCases_119_129 in 1.154s
+Verified KihelFareyCases_129_139 in 1.172s
+Verified KihelFareyCases_139_149 in 1.026s
+Verified KihelFareyCases_149_159 in 0.969s
+Verified KihelFareyCases_159_169 in 1.071s
+Verified KihelFareyCases_169_179 in 1.069s
+Verified KihelFareyCases_179_189 in 1.018s
+Verified KihelFareyCases_189_199 in 1.123s
+Verified KihelFareyCases_199_209 in 1.017s
+Coverage 20/800 batches through n=208, elapsed 19.6s, fresh=20, reused=0
+Verified KihelFareyCases_209_219 in 1.275s
+Verified KihelFareyCases_219_229 in 1.118s
+Verified KihelFareyCases_229_239 in 1.120s
+Verified KihelFareyCases_239_249 in 1.068s
+Verified KihelFareyCases_249_259 in 1.067s
+Verified KihelFareyCases_259_269 in 1.270s
+Verified KihelFareyCases_269_279 in 1.071s
+Verified KihelFareyCases_279_289 in 1.119s
+Verified KihelFareyCases_289_299 in 1.169s
+Verified KihelFareyCases_299_309 in 1.275s
+Coverage 30/800 batches through n=308, elapsed 31.1s, fresh=30, reused=0
+Verified KihelFareyCases_309_319 in 1.320s
+Verified KihelFareyCases_319_329 in 1.123s
+Verified KihelFareyCases_329_339 in 1.318s
+Verified KihelFareyCases_339_349 in 1.117s
+Verified KihelFareyCases_349_359 in 1.224s
+Verified KihelFareyCases_359_369 in 1.121s
+Verified KihelFareyCases_369_379 in 1.219s
+Verified KihelFareyCases_379_389 in 1.117s
+Verified KihelFareyCases_389_399 in 1.692s
+Verified KihelFareyCases_399_409 in 1.323s
+Coverage 40/800 batches through n=408, elapsed 43.7s, fresh=40, reused=0
+Verified KihelFareyCases_409_419 in 1.218s
+Verified KihelFareyCases_419_429 in 1.168s
+Verified KihelFareyCases_429_439 in 1.571s
+Verified KihelFareyCases_439_449 in 1.368s
+Verified KihelFareyCases_449_459 in 1.430s
+Verified KihelFareyCases_459_469 in 1.370s
+Verified KihelFareyCases_469_479 in 1.268s
+Verified KihelFareyCases_479_489 in 1.319s
+Verified KihelFareyCases_489_499 in 1.374s
+Verified KihelFareyCases_499_509 in 1.370s
+Coverage 50/800 batches through n=508, elapsed 57.2s, fresh=50, reused=0
+Verified KihelFareyCases_509_519 in 1.375s
+Verified KihelFareyCases_519_529 in 1.419s
+Verified KihelFareyCases_529_539 in 1.369s
+Verified KihelFareyCases_539_549 in 1.674s
+Verified KihelFareyCases_549_559 in 1.519s
+Verified KihelFareyCases_559_569 in 1.418s
+Verified KihelFareyCases_569_579 in 1.419s
+Verified KihelFareyCases_579_589 in 1.375s
+Verified KihelFareyCases_589_599 in 1.421s
+Verified KihelFareyCases_599_609 in 1.424s
+Coverage 60/800 batches through n=608, elapsed 71.6s, fresh=60, reused=0
+Verified KihelFareyCases_609_619 in 1.825s
+Verified KihelFareyCases_619_629 in 1.630s
+Verified KihelFareyCases_629_639 in 1.749s
+Verified KihelFareyCases_639_649 in 1.825s
+Verified KihelFareyCases_649_659 in 1.822s
+Verified KihelFareyCases_659_669 in 1.770s
+Verified KihelFareyCases_669_679 in 1.469s
+Verified KihelFareyCases_679_689 in 1.873s
+Verified KihelFareyCases_689_699 in 1.720s
+Verified KihelFareyCases_699_709 in 1.676s
+Coverage 70/800 batches through n=708, elapsed 89.0s, fresh=70, reused=0
+Verified KihelFareyCases_709_719 in 1.672s
+Verified KihelFareyCases_719_729 in 1.580s
+Verified KihelFareyCases_729_739 in 1.732s
+Verified KihelFareyCases_739_749 in 1.823s
+Verified KihelFareyCases_749_759 in 1.997s
+Verified KihelFareyCases_759_769 in 2.273s
+Verified KihelFareyCases_769_779 in 1.934s
+Verified KihelFareyCases_779_789 in 1.772s
+Verified KihelFareyCases_789_799 in 2.139s
+Verified KihelFareyCases_799_809 in 2.131s
+Coverage 80/800 batches through n=808, elapsed 108.0s, fresh=80, reused=0
+Verified KihelFareyCases_809_819 in 2.073s
+Verified KihelFareyCases_819_829 in 1.871s
+Verified KihelFareyCases_829_839 in 1.673s
+Verified KihelFareyCases_839_849 in 1.973s
+Verified KihelFareyCases_849_859 in 2.020s
+Verified KihelFareyCases_859_869 in 1.671s
+Verified KihelFareyCases_869_879 in 1.823s
+Verified KihelFareyCases_879_889 in 1.773s
+Verified KihelFareyCases_889_899 in 1.668s
+Verified KihelFareyCases_899_909 in 1.772s
+Coverage 90/800 batches through n=908, elapsed 126.4s, fresh=90, reused=0
+Verified KihelFareyCases_909_919 in 1.876s
+Verified KihelFareyCases_919_929 in 1.822s
+Verified KihelFareyCases_929_939 in 1.934s
+Verified KihelFareyCases_939_949 in 1.777s
+Verified KihelFareyCases_949_959 in 1.826s
+Verified KihelFareyCases_959_969 in 2.025s
+Verified KihelFareyCases_969_979 in 1.973s
+Verified KihelFareyCases_979_989 in 2.078s
+Verified KihelFareyCases_989_999 in 1.971s
+Verified KihelFareyCases_999_1009 in 1.971s
+Coverage 100/800 batches through n=1008, elapsed 145.6s, fresh=100, reused=0
+Verified KihelFareyCases_1009_1019 in 2.074s
+Verified KihelFareyCases_1019_1029 in 2.333s
+Verified KihelFareyCases_1029_1039 in 1.976s
+Verified KihelFareyCases_1039_1049 in 1.985s
+Verified KihelFareyCases_1049_1059 in 1.923s
+Verified KihelFareyCases_1059_1069 in 2.124s
+Verified KihelFareyCases_1069_1079 in 1.920s
+Verified KihelFareyCases_1079_1089 in 2.134s
+Verified KihelFareyCases_1089_1099 in 1.972s
+Verified KihelFareyCases_1099_1109 in 2.020s
+Coverage 110/800 batches through n=1108, elapsed 166.1s, fresh=110, reused=0
+Verified KihelFareyCases_1109_1119 in 2.177s
+Verified KihelFareyCases_1119_1129 in 2.378s
+Verified KihelFareyCases_1129_1139 in 1.927s
+Verified KihelFareyCases_1139_1149 in 2.121s
+Verified KihelFareyCases_1149_1159 in 2.326s
+Verified KihelFareyCases_1159_1169 in 2.125s
+Verified KihelFareyCases_1169_1179 in 2.426s
+Verified KihelFareyCases_1179_1189 in 2.679s
+Verified KihelFareyCases_1189_1199 in 2.481s
+Verified KihelFareyCases_1199_1209 in 2.171s
+Coverage 120/800 batches through n=1208, elapsed 188.9s, fresh=120, reused=0
+Verified KihelFareyCases_1209_1219 in 2.121s
+Verified KihelFareyCases_1219_1229 in 2.426s
+Verified KihelFareyCases_1229_1239 in 2.535s
+Verified KihelFareyCases_1239_1249 in 2.130s
+Verified KihelFareyCases_1249_1259 in 2.077s
+Verified KihelFareyCases_1259_1269 in 2.024s
+Verified KihelFareyCases_1269_1279 in 2.122s
+Verified KihelFareyCases_1279_1289 in 2.122s
+Verified KihelFareyCases_1289_1299 in 2.280s
+Verified KihelFareyCases_1299_1309 in 2.177s
+Coverage 130/800 batches through n=1308, elapsed 211.0s, fresh=130, reused=0
+Verified KihelFareyCases_1309_1319 in 2.025s
+Verified KihelFareyCases_1319_1329 in 2.029s
+Verified KihelFareyCases_1329_1339 in 2.076s
+Verified KihelFareyCases_1339_1349 in 2.273s
+Verified KihelFareyCases_1349_1359 in 2.325s
+Verified KihelFareyCases_1359_1369 in 2.630s
+Verified KihelFareyCases_1369_1379 in 2.627s
+Verified KihelFareyCases_1379_1389 in 2.374s
+Verified KihelFareyCases_1389_1399 in 2.322s
+Verified KihelFareyCases_1399_1409 in 2.326s
+Coverage 140/800 batches through n=1408, elapsed 234.0s, fresh=140, reused=0
+Verified KihelFareyCases_1409_1419 in 2.478s
+Verified KihelFareyCases_1419_1429 in 2.731s
+Verified KihelFareyCases_1429_1439 in 2.522s
+Verified KihelFareyCases_1439_1449 in 2.329s
+Verified KihelFareyCases_1449_1459 in 2.374s
+Verified KihelFareyCases_1459_1469 in 2.223s
+Verified KihelFareyCases_1469_1479 in 2.324s
+Verified KihelFareyCases_1479_1489 in 2.694s
+Verified KihelFareyCases_1489_1499 in 2.522s
+Verified KihelFareyCases_1499_1509 in 2.536s
+Coverage 150/800 batches through n=1508, elapsed 258.7s, fresh=150, reused=0
+Verified KihelFareyCases_1509_1519 in 2.638s
+Verified KihelFareyCases_1519_1529 in 2.424s
+Verified KihelFareyCases_1529_1539 in 2.476s
+Verified KihelFareyCases_1539_1549 in 2.525s
+Verified KihelFareyCases_1549_1559 in 2.639s
+Verified KihelFareyCases_1559_1569 in 2.481s
+Verified KihelFareyCases_1569_1579 in 2.887s
+Verified KihelFareyCases_1579_1589 in 2.479s
+Verified KihelFareyCases_1589_1599 in 2.880s
+Verified KihelFareyCases_1599_1609 in 2.739s
+Coverage 160/800 batches through n=1608, elapsed 284.9s, fresh=160, reused=0
+Verified KihelFareyCases_1609_1619 in 2.575s
+Verified KihelFareyCases_1619_1629 in 2.829s
+Verified KihelFareyCases_1629_1639 in 2.777s
+Verified KihelFareyCases_1639_1649 in 2.373s
+Verified KihelFareyCases_1649_1659 in 2.680s
+Verified KihelFareyCases_1659_1669 in 2.775s
+Verified KihelFareyCases_1669_1679 in 2.577s
+Verified KihelFareyCases_1679_1689 in 2.882s
+Verified KihelFareyCases_1689_1699 in 2.523s
+Verified KihelFareyCases_1699_1709 in 2.776s
+Coverage 170/800 batches through n=1708, elapsed 311.7s, fresh=170, reused=0
+Verified KihelFareyCases_1709_1719 in 3.143s
+Verified KihelFareyCases_1719_1729 in 2.679s
+Verified KihelFareyCases_1729_1739 in 3.488s
+Verified KihelFareyCases_1739_1749 in 3.182s
+Verified KihelFareyCases_1749_1759 in 2.678s
+Verified KihelFareyCases_1759_1769 in 2.875s
+Verified KihelFareyCases_1769_1779 in 2.737s
+Verified KihelFareyCases_1779_1789 in 3.228s
+Verified KihelFareyCases_1789_1799 in 2.880s
+Verified KihelFareyCases_1799_1809 in 3.037s
+Coverage 180/800 batches through n=1808, elapsed 341.6s, fresh=180, reused=0
+Verified KihelFareyCases_1809_1819 in 2.776s
+Verified KihelFareyCases_1819_1829 in 2.676s
+Verified KihelFareyCases_1829_1839 in 2.830s
+Verified KihelFareyCases_1839_1849 in 2.731s
+Verified KihelFareyCases_1849_1859 in 2.676s
+Verified KihelFareyCases_1859_1869 in 3.075s
+Verified KihelFareyCases_1869_1879 in 3.138s
+Verified KihelFareyCases_1879_1889 in 2.724s
+Verified KihelFareyCases_1889_1899 in 2.825s
+Verified KihelFareyCases_1899_1909 in 2.976s
+Coverage 190/800 batches through n=1908, elapsed 370.1s, fresh=190, reused=0
+Verified KihelFareyCases_1909_1919 in 3.125s
+Verified KihelFareyCases_1919_1929 in 3.036s
+Verified KihelFareyCases_1929_1939 in 2.826s
+Verified KihelFareyCases_1939_1949 in 2.832s
+Verified KihelFareyCases_1949_1959 in 2.925s
+Verified KihelFareyCases_1959_1969 in 2.873s
+Verified KihelFareyCases_1969_1979 in 3.327s
+Verified KihelFareyCases_1979_1989 in 3.077s
+Verified KihelFareyCases_1989_1999 in 3.126s
+Verified KihelFareyCases_1999_2009 in 2.979s
+Coverage 200/800 batches through n=2008, elapsed 400.2s, fresh=200, reused=0
+Verified KihelFareyCases_2009_2019 in 2.884s
+Verified KihelFareyCases_2019_2029 in 3.130s
+Verified KihelFareyCases_2029_2039 in 3.081s
+Verified KihelFareyCases_2039_2049 in 3.031s
+Verified KihelFareyCases_2049_2059 in 3.177s
+Verified KihelFareyCases_2059_2069 in 3.537s
+Verified KihelFareyCases_2069_2079 in 3.077s
+Verified KihelFareyCases_2079_2089 in 3.437s
+Verified KihelFareyCases_2089_2099 in 3.130s
+Verified KihelFareyCases_2099_2109 in 3.074s
+Coverage 210/800 batches through n=2108, elapsed 431.8s, fresh=210, reused=0
+Verified KihelFareyCases_2109_2119 in 3.237s
+Verified KihelFareyCases_2119_2129 in 3.132s
+Verified KihelFareyCases_2129_2139 in 3.329s
+Verified KihelFareyCases_2139_2149 in 3.231s
+Verified KihelFareyCases_2149_2159 in 3.076s
+Verified KihelFareyCases_2159_2169 in 3.024s
+Verified KihelFareyCases_2169_2179 in 3.530s
+Verified KihelFareyCases_2179_2189 in 3.331s
+Verified KihelFareyCases_2189_2199 in 3.275s
+Verified KihelFareyCases_2199_2209 in 3.829s
+Coverage 220/800 batches through n=2208, elapsed 464.8s, fresh=220, reused=0
+Verified KihelFareyCases_2209_2219 in 3.387s
+Verified KihelFareyCases_2219_2229 in 3.183s
+Verified KihelFareyCases_2229_2239 in 3.387s
+Verified KihelFareyCases_2239_2249 in 3.278s
+Verified KihelFareyCases_2249_2259 in 3.234s
+Verified KihelFareyCases_2259_2269 in 3.432s

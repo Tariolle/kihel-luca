@@ -1,0 +1,2 @@
+'Kihel.Cheby.psi_lower_4000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kihel.Cheby.psi_upper_40000' depends on axioms: [propext, Classical.choice, Quot.sound]
