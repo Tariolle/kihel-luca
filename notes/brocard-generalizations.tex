@@ -142,7 +142,12 @@ The double-factorial equation \(x!!+A=y^2\) was studied by
 Ulas~\cite[Theorem~3.1 and Table~3]{ulas2012}, who established
 finiteness conditionally under Hall's conjecture and recorded, for
 \(A=1\) and \(x\le 50\), the four solutions \(x\in\{3,4,5,6\}\) (of
-which \(3!!+1=2^2\) and \(5!!+1=4^2\) are the odd cases).
+which \(3!!+1=2^2\) and \(5!!+1=4^2\) are the odd cases). The even case \(x=2m\) of \(x!!+1=y^2\) was recently resolved
+unconditionally in Lean~4 by Gao~\cite{gao2026}, showing that only
+\(x\in\{4,6\}\) occur; combined with
+Corollary~\ref{cor:specializations}(4) below, this completes the
+unconditional classification of \(x!!+1=y^2\) for all positive integers
+\(x\).
 
 Table~\ref{tab:small} displays the initial values of these products. At
 \(n=6\), for example, \(6!=720\), \(T(6)=36\), \(F(6)=4\cdot 5=20\),
@@ -226,7 +231,7 @@ For \(n\ge 1\) and \(y\in\mathbb N\):
 \end{enumerate}
 \end{corollary}
 
-\subsection*{Strategy and new ingredients}
+\subsection*{Strategy}
 In~\cite{tariolle2026}, a solution \(n!+1=m^2\) with \(m>0\) splits into
 consecutive coprime integers \(X=(m-1)/2\) and \(Y=(m+1)/2\) satisfying
 \(XY=n!/4\), and summing the degree-six cyclic spectral height
@@ -373,14 +378,15 @@ requiring \emph{no} lower bound on \(v_3\). For any positive integer
 Using the archimedean bound
 \(\log(|\alpha|^{2/3}+|\beta|^{2/3})\le \log 2 + \tfrac13\log\max\{A,B\}\)
 with global archimedean allocation \(\log 2 + L_\infty\)
-(\(L_\infty=\tfrac13\log\max\{A,B\}+10\)) and
+(\(L_\infty=\tfrac13\log\max\{A,B\}+10\)) and, in the notation
+of~\cite[Section~2]{tariolle2026},
 \(\log 2+\tfrac12\log 3+\max\{0,\log 3+\mathrm{budget}(13/4)\}<4\),
 averaging the two orientations \((A,B)\) and \((-B,-A)\) gives the
 weighted gap-\(1\) bound formalized in \code{KihelSpectral.lean}
 (compare~\cite[Proposition~4.2]{hotta2026} at displacement~\(1\)).
 
 \begin{proposition}[Weighted gap-\(1\) spectral bound]\label{prop:gap1}
-Let \(A,B\) be coprime positive integers with \(B=A+1\) and \(2\mid AB\).
+Let \(A,B\) be coprime positive integers with \(B=A+1\).
 Then
 \begin{equation}\label{eq:gap1-raw}
   0.23567\,(\log A+\log B)
@@ -977,11 +983,12 @@ theorem KihelDivisors.classification (n Q y : ℕ) (hn : 0 < n) (hQ : 0 < Q)
       (n = 8 ∧ Q = 8 ∧ y = 71)
 \end{verbatim}
 \end{quote}
-The repository~\cite{tariolle-kihel-repo} also provides the two
-specializations \code{KihelDivisors.brocard} (\(Q=1\)) and
-\code{KihelDivisors.kihel_luca_9} (\(Q=T(n)\)), derived via reduction
-lemmas in \code{KihelDivisorsCorollariesCore.lean} and instantiated
-separately in the file \code{KihelDivisorsCorollaries.lean}.
+Since \(Q\mid T(n)\mid n!\), natural-number division
+\code{n.factorial / Q} is exact. The repository~\cite{tariolle-kihel-repo}
+also provides \code{KihelDivisors.brocard} (\(Q=1\)) and
+\code{KihelDivisors.kihel_luca_9} (\(Q=T(n)\)), proved via reduction
+lemmas in \code{KihelDivisorsCorollariesCore.lean} and instantiated in
+\code{KihelDivisorsCorollaries.lean}.
 
 The Lean statement corresponding to Theorem~\ref{thm:gauss} and its
 three corollaries are proved in \code{KihelGauss.lean} (checked
