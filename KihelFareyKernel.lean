@@ -81,6 +81,61 @@ def rootFrom (D z : Nat) : Nat → Nat
   | k+1 => let next := (z+D/z)/2
     if next < z then rootFrom D next k else z
 
+/-- One progressive-precision Newton inverse-square-root step (division-free). -/
+def invStep (D k x p q : Nat) : Nat :=
+  let dBits := Nat.add q 8
+  let sD := Nat.sub (Nat.mul 2 k) dBits
+  let dHi := Nat.shiftRight D sD
+  let x2 := Nat.mul x x
+  let shT := Nat.sub (Nat.sub (Nat.mul 2 (Nat.add k p)) sD) q
+  let t := Nat.shiftRight (Nat.mul dHi x2) shT
+  let corr := Nat.sub (Nat.mul 3 (Nat.pow 2 q)) t
+  Nat.shiftRight (Nat.mul x corr) (Nat.add p 1)
+
+def invLoop (D k target : Nat) : Nat → Nat → Nat → Nat
+  | 0, x, _ => x
+  | fuel + 1, x, p =>
+    match Nat.ble target p with
+    | true => x
+    | false =>
+      let q2 := Nat.sub (Nat.mul 2 p) 2
+      let q := match Nat.ble q2 target with | true => q2 | false => target
+      invLoop D k target fuel (invStep D k x p q) q
+
+def adjDown (D : Nat) : Nat → Nat → Nat → Nat
+  | 0, r, _ => r
+  | fuel + 1, r, r2 =>
+    match Nat.ble r2 D with
+    | true => r
+    | false =>
+      let r2' := Nat.add (Nat.sub r2 (Nat.mul 2 r)) 1
+      adjDown D fuel (Nat.sub r 1) r2'
+
+def adjUp (D : Nat) : Nat → Nat → Nat → Nat
+  | 0, r, _ => r
+  | fuel + 1, r, r2 =>
+    let nxt := Nat.add (Nat.add r2 (Nat.mul 2 r)) 1
+    match Nat.ble nxt D with
+    | false => r
+    | true => adjUp D fuel (Nat.add r 1) nxt
+
+/-- Division-free square-root witness reconstruction from a 32-bit top seed and shift.
+`Gap.check` rechecks its output, so no numerical property is assumed. -/
+def rootShift (D seed shift : Nat) : Nat :=
+  match Nat.ble shift 20 with
+  | true => rootFrom D (Nat.mul seed (Nat.pow 2 shift)) 16
+  | false =>
+    let k := Nat.add shift 32
+    let target := Nat.add k 6
+    let x0 := Nat.div 1152921504606846976 seed
+    let x := invLoop D k target 25 x0 28
+    let sTop := Nat.sub k 8
+    let r := Nat.shiftRight (Nat.mul (Nat.shiftRight D sTop) x) (Nat.sub (Nat.add k target) sTop)
+    let r2 := Nat.mul r r
+    match Nat.ble r2 D with
+    | false => adjDown D 64 r r2
+    | true => adjUp D 64 r r2
+
 /-- All choices of the odd exponent parities. -/
 def cores : List Nat → List Nat
   | [] => [1]

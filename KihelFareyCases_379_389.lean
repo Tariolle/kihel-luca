@@ -11,7 +11,7 @@ private def F379 : Nat := 0x1bc849fb65d885c787817add8fb70cd24cacfbe36bc6b62920d8
 private def T379 : Nat := 379
 private def S379 : Nat := 19
 private def exps379 : List (Nat × Nat) := [(379, 1)]
-private def certs379 : List (Nat × Gap) := [(1,⟨rootFrom (F379*1) (2829792487 <<< 1317) 16, 15, 17, 8, 9⟩), (379,⟨rootFrom (F379*379) (3443136272 <<< 1321) 16, 9, 19, 1, 2⟩)]
+private def certs379 : List (Nat × Gap) := [(1,⟨rootShift (F379*1) 2829792487 1317, 15, 17, 8, 9⟩), (379,⟨rootShift (F379*379) 3443136272 1321, 9, 19, 1, 2⟩)]
 private theorem check379 : (certs379.all fun (r,w) => w.check (F379*r) S379) = true := by decide +kernel
 private theorem sBound379 : T379 < (S379+1)^2 := by decide +kernel
 private theorem matches379 : (certs379.map Prod.fst) = cores (exps379.map Prod.fst) := by decide +kernel
@@ -29,7 +29,7 @@ private def F380 : Nat := 0x5b522ae07715b129c409ef55f6e05cc37b1eb04658112b769af0
 private def T380 : Nat := 3010936384000000
 private def S380 : Nat := 54872000
 private def exps380 : List (Nat × Nat) := [(2, 12), (5, 6), (19, 6)]
-private def certs380 : List (Nat × Gap) := [(1,⟨rootFrom (F380*1) (2565223022 <<< 1300) 16, 20269273, 51251513, 12138299, 30692082⟩), (19,⟨rootFrom (F380*19) (2795386980 <<< 1302) 16, 6642088, 29823047, 9097295, 40846953⟩), (5,⟨rootFrom (F380*5) (2868006527 <<< 1301) 16, 3461837, 49789620, 962475, 13842727⟩), (95,⟨rootFrom (F380*95) (3125337655 <<< 1303) 16, 1825835, 2539271, 38590986, 53670223⟩), (2,⟨rootFrom (F380*2) (3627773188 <<< 1300) 16, 18982391, 38008210, 13847774, 27727229⟩), (38,⟨rootFrom (F380*38) (3953274179 <<< 1302) 16, 5395908, 21423755, 9471299, 37604568⟩), (10,⟨rootFrom (F380*10) (4055973727 <<< 1301) 16, 10172719, 11369702, 40647363, 45430175⟩), (190,⟨rootFrom (F380*190) (2209947450 <<< 1304) 16, 3584919, 44246414, 2256524, 27850865⟩)]
+private def certs380 : List (Nat × Gap) := [(1,⟨rootShift (F380*1) 2565223022 1300, 20269273, 51251513, 12138299, 30692082⟩), (19,⟨rootShift (F380*19) 2795386980 1302, 6642088, 29823047, 9097295, 40846953⟩), (5,⟨rootShift (F380*5) 2868006527 1301, 3461837, 49789620, 962475, 13842727⟩), (95,⟨rootShift (F380*95) 3125337655 1303, 1825835, 2539271, 38590986, 53670223⟩), (2,⟨rootShift (F380*2) 3627773188 1300, 18982391, 38008210, 13847774, 27727229⟩), (38,⟨rootShift (F380*38) 3953274179 1302, 5395908, 21423755, 9471299, 37604568⟩), (10,⟨rootShift (F380*10) 4055973727 1301, 10172719, 11369702, 40647363, 45430175⟩), (190,⟨rootShift (F380*190) 2209947450 1304, 3584919, 44246414, 2256524, 27850865⟩)]
 private theorem check380 : (certs380.all fun (r,w) => w.check (F380*r) S380) = true := by decide +kernel
 private theorem sBound380 : T380 < (S380+1)^2 := by decide +kernel
 private theorem matches380 : (certs380.map Prod.fst) = cores (exps380.map Prod.fst) := by decide +kernel
@@ -47,7 +47,7 @@ private def F381 : Nat := 0x2905e292ed22696661505a6dcf58a69df52fc2d79b443a4f049f
 private def T381 : Nat := 145161
 private def S381 : Nat := 381
 private def exps381 : List (Nat × Nat) := [(3, 2), (127, 2)]
-private def certs381 : List (Nat × Gap) := [(1,⟨rootFrom (F381*1) (3438614751 <<< 1321) 16, 185, 217, 318, 373⟩), (127,⟨rootFrom (F381*127) (2421951264 <<< 1325) 16, 7, 54, 45, 347⟩), (3,⟨rootFrom (F381*3) (2977927729 <<< 1322) 16, 32, 161, 65, 327⟩), (381,⟨rootFrom (F381*381) (4194942643 <<< 1325) 16, 22, 167, 39, 296⟩)]
+private def certs381 : List (Nat × Gap) := [(1,⟨rootShift (F381*1) 3438614751 1321, 185, 217, 318, 373⟩), (127,⟨rootShift (F381*127) 2421951264 1325, 7, 54, 45, 347⟩), (3,⟨rootShift (F381*3) 2977927729 1322, 32, 161, 65, 327⟩), (381,⟨rootShift (F381*381) 4194942643 1325, 22, 167, 39, 296⟩)]
 private theorem check381 : (certs381.all fun (r,w) => w.check (F381*r) S381) = true := by decide +kernel
 private theorem sBound381 : T381 < (S381+1)^2 := by decide +kernel
 private theorem matches381 : (certs381.map Prod.fst) = cores (exps381.map Prod.fst) := by decide +kernel
@@ -65,7 +65,7 @@ private def F382 : Nat := 0x3ce4d7d001987f191ae574ae80bcbdc0cf7b94414354d2cb197a
 private def T382 : Nat := 145924
 private def S382 : Nat := 382
 private def exps382 : List (Nat × Nat) := [(2, 2), (191, 2)]
-private def certs382 : List (Nat × Gap) := [(1,⟨rootFrom (F382*1) (4189448282 <<< 1325) 16, 127, 382, 1, 3⟩), (191,⟨rootFrom (F382*191) (3618707949 <<< 1329) 16, 62, 67, 335, 362⟩), (2,⟨rootFrom (F382*2) (2962387290 <<< 1326) 16, 34, 113, 99, 329⟩), (382,⟨rootFrom (F382*382) (2558812930 <<< 1330) 16, 220, 269, 229, 280⟩)]
+private def certs382 : List (Nat × Gap) := [(1,⟨rootShift (F382*1) 4189448282 1325, 127, 382, 1, 3⟩), (191,⟨rootShift (F382*191) 3618707949 1329, 62, 67, 335, 362⟩), (2,⟨rootShift (F382*2) 2962387290 1326, 34, 113, 99, 329⟩), (382,⟨rootShift (F382*382) 2558812930 1330, 220, 269, 229, 280⟩)]
 private theorem check382 : (certs382.all fun (r,w) => w.check (F382*r) S382) = true := by decide +kernel
 private theorem sBound382 : T382 < (S382+1)^2 := by decide +kernel
 private theorem matches382 : (certs382.map Prod.fst) = cores (exps382.map Prod.fst) := by decide +kernel
@@ -83,7 +83,7 @@ private def F383 : Nat := 0x87967c1882cd915fe24751625d5e417244fc6607a0efeaab81e7
 private def T383 : Nat := 383
 private def S383 : Nat := 19
 private def exps383 : List (Nat × Nat) := [(383, 1)]
-private def certs383 : List (Nat × Gap) := [(1,⟨rootFrom (F383*1) (3125721179 <<< 1334) 16, 1, 17, 1, 16⟩), (383,⟨rootFrom (F383*383) (3823223084 <<< 1338) 16, 9, 17, 8, 15⟩)]
+private def certs383 : List (Nat × Gap) := [(1,⟨rootShift (F383*1) 3125721179 1334, 1, 17, 1, 16⟩), (383,⟨rootShift (F383*383) 3823223084 1338, 9, 17, 8, 15⟩)]
 private theorem check383 : (certs383.all fun (r,w) => w.check (F383*r) S383) = true := by decide +kernel
 private theorem sBound383 : T383 < (S383+1)^2 := by decide +kernel
 private theorem matches383 : (certs383.map Prod.fst) = cores (exps383.map Prod.fst) := by decide +kernel
@@ -101,7 +101,7 @@ private def F384 : Nat := 0xbdf598701091a99b855b9b1b3138c941290c6545ccfd3fe0b6ee
 private def T384 : Nat := 472769874482845188096
 private def S384 : Nat := 21743271936
 private def exps384 : List (Nat × Nat) := [(2, 56), (3, 8)]
-private def certs384 : List (Nat × Gap) := [(1,⟨rootFrom (F384*1) (3699731646 <<< 1308) 16, 6468916715, 12285871793, 6472064177, 12291849504⟩), (3,⟨rootFrom (F384*3) (3204061593 <<< 1309) 16, 16079509239, 17553982112, 5007458552, 5466636857⟩), (2,⟨rootFrom (F384*2) (2616105336 <<< 1309) 16, 8643290880, 19068058063, 3126513967, 6897436484⟩), (6,⟨rootFrom (F384*6) (2265613680 <<< 1310) 16, 8622733165, 9778115062, 14417577568, 16349425371⟩)]
+private def certs384 : List (Nat × Gap) := [(1,⟨rootShift (F384*1) 3699731646 1308, 6468916715, 12285871793, 6472064177, 12291849504⟩), (3,⟨rootShift (F384*3) 3204061593 1309, 16079509239, 17553982112, 5007458552, 5466636857⟩), (2,⟨rootShift (F384*2) 2616105336 1309, 8643290880, 19068058063, 3126513967, 6897436484⟩), (6,⟨rootShift (F384*6) 2265613680 1310, 8622733165, 9778115062, 14417577568, 16349425371⟩)]
 private theorem check384 : (certs384.all fun (r,w) => w.check (F384*r) S384) = true := by decide +kernel
 private theorem sBound384 : T384 < (S384+1)^2 := by decide +kernel
 private theorem matches384 : (certs384.map Prod.fst) = cores (exps384.map Prod.fst) := by decide +kernel
@@ -119,7 +119,7 @@ private def F385 : Nat := 0x5974af1a3b35c8031295daa44a9d29c47dbe206141e1176c257e
 private def T385 : Nat := 21970650625
 private def S385 : Nat := 148225
 private def exps385 : List (Nat × Nat) := [(5, 4), (7, 4), (11, 4)]
-private def certs385 : List (Nat × Gap) := [(1,⟨rootFrom (F385*1) (2538891391 <<< 1330) 16, 22219, 45704, 68219, 140325⟩), (11,⟨rootFrom (F385*11) (4210275064 <<< 1331) 16, 48757, 97301, 41432, 82683⟩), (7,⟨rootFrom (F385*7) (3358637613 <<< 1331) 16, 3497, 88158, 3726, 93931⟩), (77,⟨rootFrom (F385*77) (2784835193 <<< 1333) 16, 44543, 96653, 50247, 109030⟩), (5,⟨rootFrom (F385*5) (2838566869 <<< 1331) 16, 6107, 19878, 45424, 147853⟩), (55,⟨rootFrom (F385*55) (2353615312 <<< 1333) 16, 12903, 147553, 2188, 25021⟩), (35,⟨rootFrom (F385*35) (3755071008 <<< 1332) 16, 1857, 5818, 45598, 142859⟩), (385,⟨rootFrom (F385*385) (3113540398 <<< 1334) 16, 42821, 85487, 33428, 66735⟩)]
+private def certs385 : List (Nat × Gap) := [(1,⟨rootShift (F385*1) 2538891391 1330, 22219, 45704, 68219, 140325⟩), (11,⟨rootShift (F385*11) 4210275064 1331, 48757, 97301, 41432, 82683⟩), (7,⟨rootShift (F385*7) 3358637613 1331, 3497, 88158, 3726, 93931⟩), (77,⟨rootShift (F385*77) 2784835193 1333, 44543, 96653, 50247, 109030⟩), (5,⟨rootShift (F385*5) 2838566869 1331, 6107, 19878, 45424, 147853⟩), (55,⟨rootShift (F385*55) 2353615312 1333, 12903, 147553, 2188, 25021⟩), (35,⟨rootShift (F385*35) 3755071008 1332, 1857, 5818, 45598, 142859⟩), (385,⟨rootShift (F385*385) 3113540398 1334, 42821, 85487, 33428, 66735⟩)]
 private theorem check385 : (certs385.all fun (r,w) => w.check (F385*r) S385) = true := by decide +kernel
 private theorem sBound385 : T385 < (S385+1)^2 := by decide +kernel
 private theorem matches385 : (certs385.map Prod.fst) = cores (exps385.map Prod.fst) := by decide +kernel
@@ -137,7 +137,7 @@ private def F386 : Nat := 0x12f7d686ac682ab65a43af0ea1ddf36eef084ef55a7353d6ac09
 private def T386 : Nat := 148996
 private def S386 : Nat := 386
 private def exps386 : List (Nat × Nat) := [(2, 2), (193, 2)]
-private def certs386 : List (Nat × Gap) := [(1,⟨rootFrom (F386*1) (2338201776 <<< 1343) 16, 34, 69, 171, 347⟩), (193,⟨rootFrom (F386*193) (4060417151 <<< 1346) 16, 86, 331, 33, 127⟩), (2,⟨rootFrom (F386*2) (3306716663 <<< 1343) 16, 262, 365, 145, 202⟩), (386,⟨rootFrom (F386*386) (2871148502 <<< 1347) 16, 86, 147, 141, 241⟩)]
+private def certs386 : List (Nat × Gap) := [(1,⟨rootShift (F386*1) 2338201776 1343, 34, 69, 171, 347⟩), (193,⟨rootShift (F386*193) 4060417151 1346, 86, 331, 33, 127⟩), (2,⟨rootShift (F386*2) 3306716663 1343, 262, 365, 145, 202⟩), (386,⟨rootShift (F386*386) 2871148502 1347, 86, 147, 141, 241⟩)]
 private theorem check386 : (certs386.all fun (r,w) => w.check (F386*r) S386) = true := by decide +kernel
 private theorem sBound386 : T386 < (S386+1)^2 := by decide +kernel
 private theorem matches386 : (certs386.map Prod.fst) = cores (exps386.map Prod.fst) := by decide +kernel
@@ -155,7 +155,7 @@ private def F387 : Nat := 0x12dec690a5d799aa97e077f80738d4a22565a8f199269aeee476
 private def T387 : Nat := 57960603
 private def S387 : Nat := 7613
 private def exps387 : List (Nat × Nat) := [(3, 6), (43, 3)]
-private def certs387 : List (Nat × Gap) := [(1,⟨rootFrom (F387*1) (2332159911 <<< 1343) 16, 842, 7541, 91, 815⟩), (43,⟨rootFrom (F387*43) (3823248811 <<< 1345) 16, 328, 5081, 273, 4229⟩), (3,⟨rootFrom (F387*3) (4039419457 <<< 1343) 16, 1334, 6101, 1545, 7066⟩), (129,⟨rootFrom (F387*129) (3311030595 <<< 1346) 16, 267, 2273, 725, 6172⟩)]
+private def certs387 : List (Nat × Gap) := [(1,⟨rootShift (F387*1) 2332159911 1343, 842, 7541, 91, 815⟩), (43,⟨rootShift (F387*43) 3823248811 1345, 328, 5081, 273, 4229⟩), (3,⟨rootShift (F387*3) 4039419457 1343, 1334, 6101, 1545, 7066⟩), (129,⟨rootShift (F387*129) 3311030595 1346, 267, 2273, 725, 6172⟩)]
 private theorem check387 : (certs387.all fun (r,w) => w.check (F387*r) S387) = true := by decide +kernel
 private theorem sBound387 : T387 < (S387+1)^2 := by decide +kernel
 private theorem matches387 : (certs387.map Prod.fst) = cores (exps387.map Prod.fst) := by decide +kernel
@@ -173,7 +173,7 @@ private def F388 : Nat := 0x1c612df1450af12c657345c05499b6e6ddbeef30fb4f480976ef
 private def T388 : Nat := 58411072
 private def S388 : Nat := 7642
 private def exps388 : List (Nat × Nat) := [(2, 6), (97, 3)]
-private def certs388 : List (Nat × Gap) := [(1,⟨rootFrom (F388*1) (2860046308 <<< 1347) 16, 547, 6073, 674, 7483⟩), (97,⟨rootFrom (F388*97) (3521023674 <<< 1350) 16, 547, 1875, 1821, 6242⟩), (2,⟨rootFrom (F388*2) (4044716277 <<< 1347) 16, 2014, 6493, 585, 1886⟩), (194,⟨rootFrom (F388*194) (2489739717 <<< 1351) 16, 413, 722, 3991, 6977⟩)]
+private def certs388 : List (Nat × Gap) := [(1,⟨rootShift (F388*1) 2860046308 1347, 547, 6073, 674, 7483⟩), (97,⟨rootShift (F388*97) 3521023674 1350, 547, 1875, 1821, 6242⟩), (2,⟨rootShift (F388*2) 4044716277 1347, 2014, 6493, 585, 1886⟩), (194,⟨rootShift (F388*194) 2489739717 1351, 413, 722, 3991, 6977⟩)]
 private theorem check388 : (certs388.all fun (r,w) => w.check (F388*r) S388) = true := by decide +kernel
 private theorem sBound388 : T388 < (S388+1)^2 := by decide +kernel
 private theorem matches388 : (certs388.map Prod.fst) = cores (exps388.map Prod.fst) := by decide +kernel

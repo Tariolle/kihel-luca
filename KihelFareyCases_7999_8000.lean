@@ -11,7 +11,7 @@ private def F7999 : Nat := 0x315f29a0c8608268504e7e47b88bb2d52c43ae7ab6b1c4dd157
 private def T7999 : Nat := 63984001
 private def S7999 : Nat := 7999
 private def exps7999 : List (Nat × Nat) := [(19, 2), (421, 2)]
-private def certs7999 : List (Nat × Gap) := [(1,⟨rootFrom (F7999*1) (3772324483 <<< 46045) 16, 5111, 7243, 3349, 4746⟩), (421,⟨rootFrom (F7999*421) (2418800847 <<< 46050) 16, 477, 6065, 242, 3077⟩), (19,⟨rootFrom (F7999*19) (4110795301 <<< 46047) 16, 1979, 4931, 1859, 4632⟩), (7999,⟨rootFrom (F7999*7999) (2635827114 <<< 46052) 16, 3936, 6071, 3335, 5144⟩)]
+private def certs7999 : List (Nat × Gap) := [(1,⟨rootShift (F7999*1) 3772324483 46045, 5111, 7243, 3349, 4746⟩), (421,⟨rootShift (F7999*421) 2418800847 46050, 477, 6065, 242, 3077⟩), (19,⟨rootShift (F7999*19) 4110795301 46047, 1979, 4931, 1859, 4632⟩), (7999,⟨rootShift (F7999*7999) 2635827114 46052, 3936, 6071, 3335, 5144⟩)]
 private theorem check7999 : (certs7999.all fun (r,w) => w.check (F7999*r) S7999) = true := by decide +kernel
 private theorem sBound7999 : T7999 < (S7999+1)^2 := by decide +kernel
 private theorem matches7999 : (certs7999.map Prod.fst) = cores (exps7999.map Prod.fst) := by decide +kernel

@@ -11,7 +11,7 @@ private def F569 : Nat := 0xb5d36e76bc19b6ddbede324594a343f2486bf78a79b808358c21
 private def T569 : Nat := 569
 private def S569 : Nat := 23
 private def exps569 : List (Nat × Nat) := [(569, 1)]
-private def certs569 : List (Nat × Gap) := [(1,⟨rootFrom (F569*1) (3619659818 <<< 2160) 16, 1, 13, 1, 12⟩), (569,⟨rootFrom (F569*569) (2698198594 <<< 2165) 16, 8, 11, 11, 15⟩)]
+private def certs569 : List (Nat × Gap) := [(1,⟨rootShift (F569*1) 3619659818 2160, 1, 13, 1, 12⟩), (569,⟨rootShift (F569*569) 2698198594 2165, 8, 11, 11, 15⟩)]
 private theorem check569 : (certs569.all fun (r,w) => w.check (F569*r) S569) = true := by decide +kernel
 private theorem sBound569 : T569 < (S569+1)^2 := by decide +kernel
 private theorem matches569 : (certs569.map Prod.fst) = cores (exps569.map Prod.fst) := by decide +kernel
@@ -29,7 +29,7 @@ private def F570 : Nat := 0x17d599bdcd176977a47ddc45f0459de3902006b3d2e6b21723ae
 private def T570 : Nat := 11142915711200100000000
 private def S570 : Nat := 105560010000
 private def exps570 : List (Nat × Nat) := [(2, 8), (3, 8), (5, 8), (19, 8)]
-private def certs570 : List (Nat × Gap) := [(1,⟨rootFrom (F570*1) (2621028710 <<< 2133) 16, 53109491903, 87582685793, 35730436555, 58922943638⟩), (19,⟨rootFrom (F570*19) (2856199818 <<< 2135) 16, 46853415488, 95347997429, 6373455389, 12970158135⟩), (5,⟨rootFrom (F570*5) (2930399183 <<< 2134) 16, 11919217646, 88962765593, 4477978747, 33422778695⟩), (95,⟨rootFrom (F570*95) (3193328475 <<< 2136) 16, 5385465500, 38163675429, 11661228169, 82636371349⟩), (3,⟨rootFrom (F570*3) (2269877447 <<< 2134) 16, 53899696072, 93679738361, 39403458257, 68484721233⟩), (57,⟨rootFrom (F570*57) (2473541601 <<< 2136) 16, 30399691807, 80801514375, 14253871734, 37886384807⟩), (15,⟨rootFrom (F570*15) (2537800135 <<< 2135) 16, 22199901943, 61418139788, 28001143615, 77467826533⟩), (285,⟨rootFrom (F570*285) (2765503582 <<< 2137) 16, 21842640099, 63000850295, 26069764829, 75193170046⟩), (2,⟨rootFrom (F570*2) (3706694348 <<< 2133) 16, 35581735207, 63815993913, 55828255998, 100128215339⟩), (38,⟨rootFrom (F570*38) (4039276520 <<< 2135) 16, 14251759819, 45179975298, 22387250300, 70970562821⟩), (10,⟨rootFrom (F570*10) (4144210267 <<< 2134) 16, 14753955681, 17524336658, 80277910751, 95351861197⟩), (190,⟨rootFrom (F570*190) (2258024220 <<< 2137) 16, 77799280882, 99830126227, 4769352075, 6119915432⟩), (6,⟨rootFrom (F570*6) (3210091470 <<< 2134) 16, 17098985186, 23857401791, 62497253781, 87199449445⟩), (114,⟨rootFrom (F570*114) (3498116079 <<< 2136) 16, 15721688459, 32422199884, 49057872823, 101170059609⟩), (30,⟨rootFrom (F570*30) (3588991370 <<< 2135) 16, 2715738221, 70038789715, 3219061054, 83019467229⟩), (570,⟨rootFrom (F570*570) (3911012673 <<< 2137) 16, 15085980334, 41367339271, 29526456103, 80964637368⟩)]
+private def certs570 : List (Nat × Gap) := [(1,⟨rootShift (F570*1) 2621028710 2133, 53109491903, 87582685793, 35730436555, 58922943638⟩), (19,⟨rootShift (F570*19) 2856199818 2135, 46853415488, 95347997429, 6373455389, 12970158135⟩), (5,⟨rootShift (F570*5) 2930399183 2134, 11919217646, 88962765593, 4477978747, 33422778695⟩), (95,⟨rootShift (F570*95) 3193328475 2136, 5385465500, 38163675429, 11661228169, 82636371349⟩), (3,⟨rootShift (F570*3) 2269877447 2134, 53899696072, 93679738361, 39403458257, 68484721233⟩), (57,⟨rootShift (F570*57) 2473541601 2136, 30399691807, 80801514375, 14253871734, 37886384807⟩), (15,⟨rootShift (F570*15) 2537800135 2135, 22199901943, 61418139788, 28001143615, 77467826533⟩), (285,⟨rootShift (F570*285) 2765503582 2137, 21842640099, 63000850295, 26069764829, 75193170046⟩), (2,⟨rootShift (F570*2) 3706694348 2133, 35581735207, 63815993913, 55828255998, 100128215339⟩), (38,⟨rootShift (F570*38) 4039276520 2135, 14251759819, 45179975298, 22387250300, 70970562821⟩), (10,⟨rootShift (F570*10) 4144210267 2134, 14753955681, 17524336658, 80277910751, 95351861197⟩), (190,⟨rootShift (F570*190) 2258024220 2137, 77799280882, 99830126227, 4769352075, 6119915432⟩), (6,⟨rootShift (F570*6) 3210091470 2134, 17098985186, 23857401791, 62497253781, 87199449445⟩), (114,⟨rootShift (F570*114) 3498116079 2136, 15721688459, 32422199884, 49057872823, 101170059609⟩), (30,⟨rootShift (F570*30) 3588991370 2135, 2715738221, 70038789715, 3219061054, 83019467229⟩), (570,⟨rootShift (F570*570) 3911012673 2137, 15085980334, 41367339271, 29526456103, 80964637368⟩)]
 private theorem check570 : (certs570.all fun (r,w) => w.check (F570*r) S570) = true := by decide +kernel
 private theorem sBound570 : T570 < (S570+1)^2 := by decide +kernel
 private theorem matches570 : (certs570.map Prod.fst) = cores (exps570.map Prod.fst) := by decide +kernel
@@ -47,7 +47,7 @@ private def F571 : Nat := 0x383d5cb8a26bf19d5c0974bb60ca94340459c20db12835ad04ff
 private def T571 : Nat := 571
 private def S571 : Nat := 23
 private def exps571 : List (Nat × Nat) := [(571, 1)]
-private def certs571 : List (Nat × Gap) := [(1,⟨rootFrom (F571*1) (4026163031 <<< 2169) 16, 1, 2, 12, 23⟩), (571,⟨rootFrom (F571*571) (3006487708 <<< 2174) 16, 7, 8, 15, 17⟩)]
+private def certs571 : List (Nat × Gap) := [(1,⟨rootShift (F571*1) 4026163031 2169, 1, 2, 12, 23⟩), (571,⟨rootShift (F571*571) 3006487708 2174, 7, 8, 15, 17⟩)]
 private theorem check571 : (certs571.all fun (r,w) => w.check (F571*r) S571) = true := by decide +kernel
 private theorem sBound571 : T571 < (S571+1)^2 := by decide +kernel
 private theorem matches571 : (certs571.map Prod.fst) = cores (exps571.map Prod.fst) := by decide +kernel
@@ -65,7 +65,7 @@ private def F572 : Nat := 0x240a1cc26118a0b6e7ac1d0bcf7ca4ac4b4ac78a752a29ae38f5
 private def T572 : Nat := 35024841026965504
 private def S572 : Nat := 187149248
 private def exps572 : List (Nat × Nat) := [(2, 12), (11, 6), (13, 6)]
-private def certs572 : List (Nat × Gap) := [(1,⟨rootFrom (F572*1) (3222992248 <<< 2151) 16, 22043488, 61515843, 59541227, 166159220⟩), (13,⟨rootFrom (F572*13) (2905165952 <<< 2153) 16, 125682332, 145432855, 75483287, 87345212⟩), (11,⟨rootFrom (F572*11) (2672363997 <<< 2153) 16, 153678901, 174739923, 16116756, 18325487⟩), (143,⟨rootFrom (F572*143) (2408836355 <<< 2155) 16, 128817107, 159037727, 34588248, 42702685⟩), (2,⟨rootFrom (F572*2) (2278999674 <<< 2152) 16, 129333983, 165170635, 120304101, 153638698⟩), (26,⟨rootFrom (F572*26) (4108525091 <<< 2153) 16, 107148319, 113368617, 134286775, 142082546⟩), (22,⟨rootFrom (F572*22) (3779293408 <<< 2153) 16, 87247228, 96650401, 103445733, 114594719⟩), (286,⟨rootFrom (F572*286) (3406609042 <<< 2155) 16, 91363323, 165228560, 91480025, 165439613⟩)]
+private def certs572 : List (Nat × Gap) := [(1,⟨rootShift (F572*1) 3222992248 2151, 22043488, 61515843, 59541227, 166159220⟩), (13,⟨rootShift (F572*13) 2905165952 2153, 125682332, 145432855, 75483287, 87345212⟩), (11,⟨rootShift (F572*11) 2672363997 2153, 153678901, 174739923, 16116756, 18325487⟩), (143,⟨rootShift (F572*143) 2408836355 2155, 128817107, 159037727, 34588248, 42702685⟩), (2,⟨rootShift (F572*2) 2278999674 2152, 129333983, 165170635, 120304101, 153638698⟩), (26,⟨rootShift (F572*26) 4108525091 2153, 107148319, 113368617, 134286775, 142082546⟩), (22,⟨rootShift (F572*22) 3779293408 2153, 87247228, 96650401, 103445733, 114594719⟩), (286,⟨rootShift (F572*286) 3406609042 2155, 91363323, 165228560, 91480025, 165439613⟩)]
 private theorem check572 : (certs572.all fun (r,w) => w.check (F572*r) S572) = true := by decide +kernel
 private theorem sBound572 : T572 < (S572+1)^2 := by decide +kernel
 private theorem matches572 : (certs572.map Prod.fst) = cores (exps572.map Prod.fst) := by decide +kernel
@@ -83,7 +83,7 @@ private def F573 : Nat := 0x7d38d2b3c245bf8d18704793d61c3032d7ad2fb805a86b81a397
 private def T573 : Nat := 328329
 private def S573 : Nat := 573
 private def exps573 : List (Nat × Nat) := [(3, 2), (191, 2)]
-private def certs573 : List (Nat × Gap) := [(1,⟨rootFrom (F573*1) (3003863100 <<< 2174) 16, 109, 275, 153, 386⟩), (191,⟨rootFrom (F573*191) (2594638375 <<< 2178) 16, 95, 176, 251, 465⟩), (3,⟨rootFrom (F573*3) (2601421755 <<< 2175) 16, 113, 274, 186, 451⟩), (573,⟨rootFrom (F573*573) (2247022746 <<< 2179) 16, 346, 437, 327, 413⟩)]
+private def certs573 : List (Nat × Gap) := [(1,⟨rootShift (F573*1) 3003863100 2174, 109, 275, 153, 386⟩), (191,⟨rootShift (F573*191) 2594638375 2178, 95, 176, 251, 465⟩), (3,⟨rootShift (F573*3) 2601421755 2175, 113, 274, 186, 451⟩), (573,⟨rootShift (F573*573) 2247022746 2179, 346, 437, 327, 413⟩)]
 private theorem check573 : (certs573.all fun (r,w) => w.check (F573*r) S573) = true := by decide +kernel
 private theorem sBound573 : T573 < (S573+1)^2 := by decide +kernel
 private theorem matches573 : (certs573.map Prod.fst) = cores (exps573.map Prod.fst) := by decide +kernel
@@ -101,7 +101,7 @@ private def F574 : Nat := 0x37a758eafd9f4efc65118478ce3d91f64d47f5a98fe52b5b1003
 private def T574 : Nat := 108554434576
 private def S574 : Nat := 329476
 private def exps574 : List (Nat × Nat) := [(2, 4), (7, 4), (41, 4)]
-private def certs574 : List (Nat × Gap) := [(1,⟨rootFrom (F574*1) (4005132587 <<< 2169) 16, 80719, 147885, 129366, 237011⟩), (41,⟨rootFrom (F574*41) (3205670193 <<< 2172) 16, 37489, 222515, 30670, 182041⟩), (7,⟨rootFrom (F574*7) (2649146199 <<< 2171) 16, 33791, 56220, 172735, 287389⟩), (287,⟨rootFrom (F574*287) (4240703058 <<< 2173) 16, 11798, 46243, 80025, 313663⟩), (2,⟨rootFrom (F574*2) (2832056412 <<< 2170) 16, 80986, 326035, 1007, 4054⟩), (82,⟨rootFrom (F574*82) (2266751132 <<< 2173) 16, 188663, 259759, 191107, 263124⟩), (14,⟨rootFrom (F574*14) (3746458483 <<< 2171) 16, 35583, 140219, 53585, 211158⟩), (574,⟨rootFrom (F574*574) (2998629889 <<< 2174) 16, 129550, 225259, 80239, 139518⟩)]
+private def certs574 : List (Nat × Gap) := [(1,⟨rootShift (F574*1) 4005132587 2169, 80719, 147885, 129366, 237011⟩), (41,⟨rootShift (F574*41) 3205670193 2172, 37489, 222515, 30670, 182041⟩), (7,⟨rootShift (F574*7) 2649146199 2171, 33791, 56220, 172735, 287389⟩), (287,⟨rootShift (F574*287) 4240703058 2173, 11798, 46243, 80025, 313663⟩), (2,⟨rootShift (F574*2) 2832056412 2170, 80986, 326035, 1007, 4054⟩), (82,⟨rootShift (F574*82) 2266751132 2173, 188663, 259759, 191107, 263124⟩), (14,⟨rootShift (F574*14) 3746458483 2171, 35583, 140219, 53585, 211158⟩), (574,⟨rootShift (F574*574) 2998629889 2174, 129550, 225259, 80239, 139518⟩)]
 private theorem check574 : (certs574.all fun (r,w) => w.check (F574*r) S574) = true := by decide +kernel
 private theorem sBound574 : T574 < (S574+1)^2 := by decide +kernel
 private theorem matches574 : (certs574.map Prod.fst) = cores (exps574.map Prod.fst) := by decide +kernel
@@ -119,7 +119,7 @@ private def F575 : Nat := 0x116d242c3000cc46291e0c4dac195e6b791f54a0d7fec26f6e23
 private def T575 : Nat := 190109375
 private def S575 : Nat := 13788
 private def exps575 : List (Nat × Nat) := [(5, 6), (23, 3)]
-private def certs575 : List (Nat × Gap) := [(1,⟨rootFrom (F575*1) (2241160096 <<< 2179) 16, 1904, 2491, 9267, 12124⟩), (23,⟨rootFrom (F575*23) (2687056559 <<< 2181) 16, 10759, 12715, 5374, 6351⟩), (5,⟨rootFrom (F575*5) (2505693161 <<< 2180) 16, 850, 11287, 373, 4953⟩), (115,⟨rootFrom (F575*115) (3004220563 <<< 2182) 16, 3596, 9843, 1583, 4333⟩)]
+private def certs575 : List (Nat × Gap) := [(1,⟨rootShift (F575*1) 2241160096 2179, 1904, 2491, 9267, 12124⟩), (23,⟨rootShift (F575*23) 2687056559 2181, 10759, 12715, 5374, 6351⟩), (5,⟨rootShift (F575*5) 2505693161 2180, 850, 11287, 373, 4953⟩), (115,⟨rootShift (F575*115) 3004220563 2182, 3596, 9843, 1583, 4333⟩)]
 private theorem check575 : (certs575.all fun (r,w) => w.check (F575*r) S575) = true := by decide +kernel
 private theorem sBound575 : T575 < (S575+1)^2 := by decide +kernel
 private theorem matches575 : (certs575.map Prod.fst) = cores (exps575.map Prod.fst) := by decide +kernel
@@ -137,7 +137,7 @@ private def F576 : Nat := 0x16cd9e2ab48d8f2ec17cc9f9e762897799ec5295ef56cec6fff4
 private def T576 : Nat := 96479729228174488169059713024
 private def S576 : Nat := 310611862664925
 private def exps576 : List (Nat × Nat) := [(2, 63), (3, 21)]
-private def certs576 : List (Nat × Gap) := [(1,⟨rootFrom (F576*1) (2563703061 <<< 2149) 16, 9602242872213, 180335377063636, 13402673423425, 251709543034823⟩), (3,⟨rootFrom (F576*3) (2220231978 <<< 2150) 16, 21840332327909, 81337936354825, 71995408540306, 268125863186061⟩), (2,⟨rootFrom (F576*2) (3625623638 <<< 2149) 16, 24254674951669, 69273815687234, 108720322496518, 310516285915519⟩), (6,⟨rootFrom (F576*6) (3139882175 <<< 2150) 16, 72857911019540, 85787377077231, 254158501545791, 299261822146468⟩)]
+private def certs576 : List (Nat × Gap) := [(1,⟨rootShift (F576*1) 2563703061 2149, 9602242872213, 180335377063636, 13402673423425, 251709543034823⟩), (3,⟨rootShift (F576*3) 2220231978 2150, 21840332327909, 81337936354825, 71995408540306, 268125863186061⟩), (2,⟨rootShift (F576*2) 3625623638 2149, 24254674951669, 69273815687234, 108720322496518, 310516285915519⟩), (6,⟨rootShift (F576*6) 3139882175 2150, 72857911019540, 85787377077231, 254158501545791, 299261822146468⟩)]
 private theorem check576 : (certs576.all fun (r,w) => w.check (F576*r) S576) = true := by decide +kernel
 private theorem sBound576 : T576 < (S576+1)^2 := by decide +kernel
 private theorem matches576 : (certs576.map Prod.fst) = cores (exps576.map Prod.fst) := by decide +kernel
@@ -155,7 +155,7 @@ private def F577 : Nat := 0x1bc4bb702c419cdadd2e3fd2210c130f7fb98cb09a62fa614c9b
 private def T577 : Nat := 577
 private def S577 : Nat := 24
 private def exps577 : List (Nat × Nat) := [(577, 1)]
-private def certs577 : List (Nat × Gap) := [(1,⟨rootFrom (F577*1) (2829084817 <<< 2197) 16, 9, 20, 5, 11⟩), (577,⟨rootFrom (F577*577) (4247309332 <<< 2201) 16, 5, 7, 13, 18⟩)]
+private def certs577 : List (Nat × Gap) := [(1,⟨rootShift (F577*1) 2829084817 2197, 9, 20, 5, 11⟩), (577,⟨rootShift (F577*577) 4247309332 2201, 5, 7, 13, 18⟩)]
 private theorem check577 : (certs577.all fun (r,w) => w.check (F577*r) S577) = true := by decide +kernel
 private theorem sBound577 : T577 < (S577+1)^2 := by decide +kernel
 private theorem matches577 : (certs577.map Prod.fst) = cores (exps577.map Prod.fst) := by decide +kernel
@@ -173,7 +173,7 @@ private def F578 : Nat := 0xc470e962fbf7cdeb835d24b3247af8a23d81bff87f0e346603bc
 private def T578 : Nat := 193100552
 private def S578 : Nat := 13896
 private def exps578 : List (Nat × Nat) := [(2, 3), (17, 6)]
-private def certs578 : List (Nat × Gap) := [(1,⟨rootFrom (F578*1) (3762322453 <<< 2192) 16, 12451, 13874, 35, 39⟩), (17,⟨rootFrom (F578*17) (3878113218 <<< 2194) 16, 380, 5763, 567, 8599⟩), (2,⟨rootFrom (F578*2) (2660363720 <<< 2193) 16, 2055, 11087, 863, 4656⟩), (34,⟨rootFrom (F578*34) (2742240155 <<< 2195) 16, 3701, 5072, 8992, 12323⟩)]
+private def certs578 : List (Nat × Gap) := [(1,⟨rootShift (F578*1) 3762322453 2192, 12451, 13874, 35, 39⟩), (17,⟨rootShift (F578*17) 3878113218 2194, 380, 5763, 567, 8599⟩), (2,⟨rootShift (F578*2) 2660363720 2193, 2055, 11087, 863, 4656⟩), (34,⟨rootShift (F578*34) 2742240155 2195, 3701, 5072, 8992, 12323⟩)]
 private theorem check578 : (certs578.all fun (r,w) => w.check (F578*r) S578) = true := by decide +kernel
 private theorem sBound578 : T578 < (S578+1)^2 := by decide +kernel
 private theorem matches578 : (certs578.map Prod.fst) = cores (exps578.map Prod.fst) := by decide +kernel

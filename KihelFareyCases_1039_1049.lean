@@ -11,7 +11,7 @@ private def F1039 : Nat := 0x2396ee75e38a0366885ec09014f7ba3ddfce887eb64ac2bd120
 private def T1039 : Nat := 1039
 private def S1039 : Nat := 32
 private def exps1039 : List (Nat × Nat) := [(1039, 1)]
-private def certs1039 : List (Nat × Gap) := [(1,⟨rootFrom (F1039*1) (3202810784 <<< 4423) 16, 31, 32, 1, 1⟩), (1039,⟨rootFrom (F1039*1039) (3226183588 <<< 4428) 16, 15, 22, 13, 19⟩)]
+private def certs1039 : List (Nat × Gap) := [(1,⟨rootShift (F1039*1) 3202810784 4423, 31, 32, 1, 1⟩), (1039,⟨rootShift (F1039*1039) 3226183588 4428, 15, 22, 13, 19⟩)]
 private theorem check1039 : (certs1039.all fun (r,w) => w.check (F1039*r) S1039) = true := by decide +kernel
 private theorem sBound1039 : T1039 < (S1039+1)^2 := by decide +kernel
 private theorem matches1039 : (certs1039.map Prod.fst) = cores (exps1039.map Prod.fst) := by decide +kernel
@@ -29,7 +29,7 @@ private def F1040 : Nat := 0x1f6867b17921ab2673641d2f45dc01009ab54ea8e50785152c7
 private def T1040 : Nat := 1480244284918343925760000000000
 private def S1040 : Nat := 1216652902400000
 private def exps1040 : List (Nat × Nat) := [(2, 40), (5, 10), (13, 10)]
-private def certs1040 : List (Nat × Gap) := [(1,⟨rootFrom (F1040*1) (3008769068 <<< 4383) 16, 626129802569319, 1120380041653352, 128550866755412, 230025507265417⟩), (13,⟨rootFrom (F1040*13) (2712067787 <<< 4385) 16, 415243974599856, 1102455369956167, 273092211592663, 725048389813870⟩), (5,⟨rootFrom (F1040*5) (3363906082 <<< 4384) 16, 120220763145799, 287330398306468, 393099678847838, 939517304182417⟩), (65,⟨rootFrom (F1040*65) (3032183966 <<< 4386) 16, 266571640078571, 284575417145163, 877751736568023, 937033536313588⟩), (2,⟨rootFrom (F1040*2) (4255042021 <<< 4383) 16, 916893417990672, 1189489216208035, 46982359447387, 60950388363727⟩), (26,⟨rootFrom (F1040*26) (3835443047 <<< 4385) 16, 472761244413499, 710025003131398, 540956315127376, 812445000263853⟩), (10,⟨rootFrom (F1040*10) (2378640802 <<< 4385) 16, 561620238426223, 1189237798045827, 20241400864477, 42861416570186⟩), (130,⟨rootFrom (F1040*130) (4288155688 <<< 4386) 16, 440775957535458, 911496278273299, 465524703015961, 962675089212861⟩)]
+private def certs1040 : List (Nat × Gap) := [(1,⟨rootShift (F1040*1) 3008769068 4383, 626129802569319, 1120380041653352, 128550866755412, 230025507265417⟩), (13,⟨rootShift (F1040*13) 2712067787 4385, 415243974599856, 1102455369956167, 273092211592663, 725048389813870⟩), (5,⟨rootShift (F1040*5) 3363906082 4384, 120220763145799, 287330398306468, 393099678847838, 939517304182417⟩), (65,⟨rootShift (F1040*65) 3032183966 4386, 266571640078571, 284575417145163, 877751736568023, 937033536313588⟩), (2,⟨rootShift (F1040*2) 4255042021 4383, 916893417990672, 1189489216208035, 46982359447387, 60950388363727⟩), (26,⟨rootShift (F1040*26) 3835443047 4385, 472761244413499, 710025003131398, 540956315127376, 812445000263853⟩), (10,⟨rootShift (F1040*10) 2378640802 4385, 561620238426223, 1189237798045827, 20241400864477, 42861416570186⟩), (130,⟨rootShift (F1040*130) 4288155688 4386, 440775957535458, 911496278273299, 465524703015961, 962675089212861⟩)]
 private theorem check1040 : (certs1040.all fun (r,w) => w.check (F1040*r) S1040) = true := by decide +kernel
 private theorem sBound1040 : T1040 < (S1040+1)^2 := by decide +kernel
 private theorem matches1040 : (certs1040.map Prod.fst) = cores (exps1040.map Prod.fst) := by decide +kernel
@@ -47,7 +47,7 @@ private def F1041 : Nat := 0x904e0c6313453246abacd34502e193e02b1d5c229bda71abb7c
 private def T1041 : Nat := 1083681
 private def S1041 : Nat := 1041
 private def exps1041 : List (Nat × Nat) := [(3, 2), (347, 2)]
-private def certs1041 : List (Nat × Gap) := [(1,⟨rootFrom (F1041*1) (3224633656 <<< 4428) 16, 363, 646, 304, 541⟩), (347,⟨rootFrom (F1041*347) (3754266837 <<< 4432) 16, 72, 193, 385, 1032⟩), (3,⟨rootFrom (F1041*3) (2792614664 <<< 4429) 16, 413, 948, 369, 847⟩), (1041,⟨rootFrom (F1041*1041) (3251290453 <<< 4433) 16, 123, 244, 430, 853⟩)]
+private def certs1041 : List (Nat × Gap) := [(1,⟨rootShift (F1041*1) 3224633656 4428, 363, 646, 304, 541⟩), (347,⟨rootShift (F1041*347) 3754266837 4432, 72, 193, 385, 1032⟩), (3,⟨rootShift (F1041*3) 2792614664 4429, 413, 948, 369, 847⟩), (1041,⟨rootShift (F1041*1041) 3251290453 4433, 123, 244, 430, 853⟩)]
 private theorem check1041 : (certs1041.all fun (r,w) => w.check (F1041*r) S1041) = true := by decide +kernel
 private theorem sBound1041 : T1041 < (S1041+1)^2 := by decide +kernel
 private theorem matches1041 : (certs1041.map Prod.fst) = cores (exps1041.map Prod.fst) := by decide +kernel
@@ -65,7 +65,7 @@ private def F1042 : Nat := 0x24a3d35c67780683a7ac9a9307bf488e6617cd02796bafcbcf0
 private def T1042 : Nat := 1085764
 private def S1042 : Nat := 1042
 private def exps1042 : List (Nat × Nat) := [(2, 2), (521, 2)]
-private def certs1042 : List (Nat × Gap) := [(1,⟨rootFrom (F1042*1) (3249729959 <<< 4433) 16, 31, 172, 166, 921⟩), (521,⟨rootFrom (F1042*521) (2318014549 <<< 4438) 16, 59, 520, 75, 661⟩), (2,⟨rootFrom (F1042*2) (2297906091 <<< 4434) 16, 199, 250, 757, 951⟩), (1042,⟨rootFrom (F1042*1042) (3278167613 <<< 4438) 16, 927, 965, 122, 127⟩)]
+private def certs1042 : List (Nat × Gap) := [(1,⟨rootShift (F1042*1) 3249729959 4433, 31, 172, 166, 921⟩), (521,⟨rootShift (F1042*521) 2318014549 4438, 59, 520, 75, 661⟩), (2,⟨rootShift (F1042*2) 2297906091 4434, 199, 250, 757, 951⟩), (1042,⟨rootShift (F1042*1042) 3278167613 4438, 927, 965, 122, 127⟩)]
 private theorem check1042 : (certs1042.all fun (r,w) => w.check (F1042*r) S1042) = true := by decide +kernel
 private theorem sBound1042 : T1042 < (S1042+1)^2 := by decide +kernel
 private theorem matches1042 : (certs1042.map Prod.fst) = cores (exps1042.map Prod.fst) := by decide +kernel
@@ -83,7 +83,7 @@ private def F1043 : Nat := 0x94fe3778fdf3738e4dfc4f2d9bf4b1a7b722f45d60fd9a5d498
 private def T1043 : Nat := 1087849
 private def S1043 : Nat := 1043
 private def exps1043 : List (Nat × Nat) := [(7, 2), (149, 2)]
-private def certs1043 : List (Nat × Gap) := [(1,⟨rootFrom (F1043*1) (3276595727 <<< 4438) 16, 549, 985, 34, 61⟩), (149,⟨rootFrom (F1043*149) (2499746748 <<< 4442) 16, 416, 875, 387, 814⟩), (7,⟨rootFrom (F1043*7) (2167264360 <<< 4440) 16, 367, 576, 439, 689⟩), (1043,⟨rootFrom (F1043*1043) (3306854118 <<< 4443) 16, 160, 199, 759, 944⟩)]
+private def certs1043 : List (Nat × Gap) := [(1,⟨rootShift (F1043*1) 3276595727 4438, 549, 985, 34, 61⟩), (149,⟨rootShift (F1043*149) 2499746748 4442, 416, 875, 387, 814⟩), (7,⟨rootShift (F1043*7) 2167264360 4440, 367, 576, 439, 689⟩), (1043,⟨rootShift (F1043*1043) 3306854118 4443, 160, 199, 759, 944⟩)]
 private theorem check1043 : (certs1043.all fun (r,w) => w.check (F1043*r) S1043) = true := by decide +kernel
 private theorem sBound1043 : T1043 < (S1043+1)^2 := by decide +kernel
 private theorem matches1043 : (certs1043.map Prod.fst) = cores (exps1043.map Prod.fst) := by decide +kernel
@@ -101,7 +101,7 @@ private def F1044 : Nat := 0x8469b47df2efa707af690b3c56240b4adefc89a53043e9730a8
 private def T1044 : Nat := 1473345116691641186370453504
 private def S1044 : Nat := 38384177947321
 private def exps1044 : List (Nat × Nat) := [(2, 18), (3, 18), (29, 9)]
-private def certs1044 : List (Nat × Gap) := [(1,⟨rootFrom (F1044*1) (3088908503 <<< 4408) 16, 11567833658175, 17719719189359, 17255710691939, 26432464099092⟩), (29,⟨rootFrom (F1044*29) (4158570341 <<< 4410) 16, 7835450168934, 12243481181561, 21299960902055, 33282793566381⟩), (3,⟨rootFrom (F1044*3) (2675073234 <<< 4409) 16, 1211991652642, 3878980506287, 10859544056549, 34755981702261⟩), (87,⟨rootFrom (F1044*87) (3601427559 <<< 4411) 16, 9213295599352, 36916649071573, 3994026482621, 16003619166616⟩), (2,⟨rootFrom (F1044*2) (2184188149 <<< 4409) 16, 13326544599054, 27490022191285, 9390075566779, 19369866193741⟩), (58,⟨rootFrom (F1044*58) (2940553288 <<< 4411) 16, 756939602189, 2120544721809, 13192931381295, 36959621249686⟩), (6,⟨rootFrom (F1044*6) (3783124847 <<< 4409) 16, 2932724780248, 35939183370227, 1789881955075, 21934174058113⟩), (174,⟨rootFrom (F1044*174) (2546593849 <<< 4412) 16, 6730415480520, 23218483668001, 7978627005241, 27524544561987⟩)]
+private def certs1044 : List (Nat × Gap) := [(1,⟨rootShift (F1044*1) 3088908503 4408, 11567833658175, 17719719189359, 17255710691939, 26432464099092⟩), (29,⟨rootShift (F1044*29) 4158570341 4410, 7835450168934, 12243481181561, 21299960902055, 33282793566381⟩), (3,⟨rootShift (F1044*3) 2675073234 4409, 1211991652642, 3878980506287, 10859544056549, 34755981702261⟩), (87,⟨rootShift (F1044*87) 3601427559 4411, 9213295599352, 36916649071573, 3994026482621, 16003619166616⟩), (2,⟨rootShift (F1044*2) 2184188149 4409, 13326544599054, 27490022191285, 9390075566779, 19369866193741⟩), (58,⟨rootShift (F1044*58) 2940553288 4411, 756939602189, 2120544721809, 13192931381295, 36959621249686⟩), (6,⟨rootShift (F1044*6) 3783124847 4409, 2932724780248, 35939183370227, 1789881955075, 21934174058113⟩), (174,⟨rootShift (F1044*174) 2546593849 4412, 6730415480520, 23218483668001, 7978627005241, 27524544561987⟩)]
 private theorem check1044 : (certs1044.all fun (r,w) => w.check (F1044*r) S1044) = true := by decide +kernel
 private theorem sBound1044 : T1044 < (S1044+1)^2 := by decide +kernel
 private theorem matches1044 : (certs1044.map Prod.fst) = cores (exps1044.map Prod.fst) := by decide +kernel
@@ -119,7 +119,7 @@ private def F1045 : Nat := 0x9447ff51621545c4c3aa114cb0b601ee8c9044ba20a06ba7dc0
 private def T1045 : Nat := 1192518600625
 private def S1045 : Nat := 1092025
 private def exps1045 : List (Nat × Nat) := [(5, 4), (11, 4), (19, 4)]
-private def certs1045 : List (Nat × Gap) := [(1,⟨rootFrom (F1045*1) (3268759607 <<< 4438) 16, 1046516, 1063223, 35955, 36529⟩), (19,⟨rootFrom (F1045*19) (3562048200 <<< 4440) 16, 42990, 919139, 14039, 300158⟩), (11,⟨rootFrom (F1045*11) (2710312287 <<< 4440) 16, 1985, 23353, 91327, 1074438⟩), (209,⟨rootFrom (F1045*209) (2953494341 <<< 4442) 16, 294851, 1031671, 17739, 62068⟩), (5,⟨rootFrom (F1045*5) (3654584342 <<< 4439) 16, 489677, 960823, 549899, 1078988⟩), (95,⟨rootFrom (F1045*95) (3982490957 <<< 4441) 16, 550527, 868247, 431621, 680718⟩), (55,⟨rootFrom (F1045*55) (3030221257 <<< 4441) 16, 29089, 879693, 31073, 939692⟩), (1045,⟨rootFrom (F1045*1045) (3302107059 <<< 4443) 16, 38595, 624281, 36911, 597042⟩)]
+private def certs1045 : List (Nat × Gap) := [(1,⟨rootShift (F1045*1) 3268759607 4438, 1046516, 1063223, 35955, 36529⟩), (19,⟨rootShift (F1045*19) 3562048200 4440, 42990, 919139, 14039, 300158⟩), (11,⟨rootShift (F1045*11) 2710312287 4440, 1985, 23353, 91327, 1074438⟩), (209,⟨rootShift (F1045*209) 2953494341 4442, 294851, 1031671, 17739, 62068⟩), (5,⟨rootShift (F1045*5) 3654584342 4439, 489677, 960823, 549899, 1078988⟩), (95,⟨rootShift (F1045*95) 3982490957 4441, 550527, 868247, 431621, 680718⟩), (55,⟨rootShift (F1045*55) 3030221257 4441, 29089, 879693, 31073, 939692⟩), (1045,⟨rootShift (F1045*1045) 3302107059 4443, 38595, 624281, 36911, 597042⟩)]
 private theorem check1045 : (certs1045.all fun (r,w) => w.check (F1045*r) S1045) = true := by decide +kernel
 private theorem sBound1045 : T1045 < (S1045+1)^2 := by decide +kernel
 private theorem matches1045 : (certs1045.map Prod.fst) = cores (exps1045.map Prod.fst) := by decide +kernel
@@ -137,7 +137,7 @@ private def F1046 : Nat := 0x275c45143c84554337685cfe4adbf1a1cb0abe20685898cf205
 private def T1046 : Nat := 1094116
 private def S1046 : Nat := 1046
 private def exps1046 : List (Nat × Nat) := [(2, 2), (523, 2)]
-private def certs1046 : List (Nat × Gap) := [(1,⟨rootFrom (F1046*1) (3368214850 <<< 4453) 16, 59, 83, 740, 1041⟩), (523,⟨rootFrom (F1046*523) (2407136135 <<< 4458) 16, 647, 648, 648, 649⟩), (2,⟨rootFrom (F1046*2) (2381687561 <<< 4454) 16, 770, 1009, 29, 38⟩), (1046,⟨rootFrom (F1046*1046) (3404204569 <<< 4458) 16, 316, 755, 167, 399⟩)]
+private def certs1046 : List (Nat × Gap) := [(1,⟨rootShift (F1046*1) 3368214850 4453, 59, 83, 740, 1041⟩), (523,⟨rootShift (F1046*523) 2407136135 4458, 647, 648, 648, 649⟩), (2,⟨rootShift (F1046*2) 2381687561 4454, 770, 1009, 29, 38⟩), (1046,⟨rootShift (F1046*1046) 3404204569 4458, 316, 755, 167, 399⟩)]
 private theorem check1046 : (certs1046.all fun (r,w) => w.check (F1046*r) S1046) = true := by decide +kernel
 private theorem sBound1046 : T1046 < (S1046+1)^2 := by decide +kernel
 private theorem matches1046 : (certs1046.map Prod.fst) = cores (exps1046.map Prod.fst) := by decide +kernel
@@ -155,7 +155,7 @@ private def F1047 : Nat := 0xa0abaf9b55db02efd4e472b54241faa30720ccaa3dbfe017cc0
 private def T1047 : Nat := 1096209
 private def S1047 : Nat := 1047
 private def exps1047 : List (Nat × Nat) := [(3, 2), (349, 2)]
-private def certs1047 : List (Nat × Gap) := [(1,⟨rootFrom (F1047*1) (3402578486 <<< 4458) 16, 41, 44, 957, 1027⟩), (349,⟨rootFrom (F1047*349) (3972838240 <<< 4462) 16, 579, 881, 278, 423⟩), (3,⟨rootFrom (F1047*3) (2946719407 <<< 4459) 16, 320, 761, 201, 478⟩), (1047,⟨rootFrom (F1047*1047) (3440578841 <<< 4463) 16, 230, 419, 359, 654⟩)]
+private def certs1047 : List (Nat × Gap) := [(1,⟨rootShift (F1047*1) 3402578486 4458, 41, 44, 957, 1027⟩), (349,⟨rootShift (F1047*349) 3972838240 4462, 579, 881, 278, 423⟩), (3,⟨rootShift (F1047*3) 2946719407 4459, 320, 761, 201, 478⟩), (1047,⟨rootShift (F1047*1047) 3440578841 4463, 230, 419, 359, 654⟩)]
 private theorem check1047 : (certs1047.all fun (r,w) => w.check (F1047*r) S1047) = true := by decide +kernel
 private theorem sBound1047 : T1047 < (S1047+1)^2 := by decide +kernel
 private theorem matches1047 : (certs1047.map Prod.fst) = cores (exps1047.map Prod.fst) := by decide +kernel
@@ -173,7 +173,7 @@ private def F1048 : Nat := 0x272c44f6fb7c4dee29d7c31b19f07bf450d1450d6ed768547b5
 private def T1048 : Nat := 1206271676416
 private def S1048 : Nat := 1098304
 private def exps1048 : List (Nat × Nat) := [(2, 12), (131, 4)]
-private def certs1048 : List (Nat × Gap) := [(1,⟨rootFrom (F1048*1) (3360182671 <<< 4453) 16, 127325, 181858, 698722, 997983⟩), (131,⟨rootFrom (F1048*131) (2403690533 <<< 4457) 16, 82129, 660668, 95388, 767327⟩), (2,⟨rootFrom (F1048*2) (2376007953 <<< 4454) 16, 495017, 587925, 758110, 900397⟩), (262,⟨rootFrom (F1048*262) (3399331751 <<< 4457) 16, 3706, 130293, 30913, 1086818⟩)]
+private def certs1048 : List (Nat × Gap) := [(1,⟨rootShift (F1048*1) 3360182671 4453, 127325, 181858, 698722, 997983⟩), (131,⟨rootShift (F1048*131) 2403690533 4457, 82129, 660668, 95388, 767327⟩), (2,⟨rootShift (F1048*2) 2376007953 4454, 495017, 587925, 758110, 900397⟩), (262,⟨rootShift (F1048*262) 3399331751 4457, 3706, 130293, 30913, 1086818⟩)]
 private theorem check1048 : (certs1048.all fun (r,w) => w.check (F1048*r) S1048) = true := by decide +kernel
 private theorem sBound1048 : T1048 < (S1048+1)^2 := by decide +kernel
 private theorem matches1048 : (certs1048.map Prod.fst) = cores (exps1048.map Prod.fst) := by decide +kernel
