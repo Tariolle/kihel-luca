@@ -13,7 +13,7 @@ theorem extend_eq_lcmUpto (n : Nat) :
   induction n with
   | zero => simp [extend, Nat.lcmUpto]
   | succ n ih =>
-    rw [extend, ih]
+    rw [extend, lcmStep_eq, ih]
     have hset : Finset.Icc 1 (n+1) = insert (n+1) (Finset.Icc 1 n) := by
       ext k
       simp only [Finset.mem_Icc, Finset.mem_insert]

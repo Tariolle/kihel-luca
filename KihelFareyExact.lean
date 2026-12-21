@@ -18,9 +18,13 @@ theorem factFrom_add (seed start a b : Nat) :
   | zero => rfl
   | succ b ih => rw [Nat.add_succ, factFrom, factFrom, ih]; simp only [Nat.add_assoc]
 
-/-- The product of positive integer divisors, written with core lists. -/
+/-- Pair each small divisor with its complement. A square root occurs only once. -/
+def smallDivisors (n : Nat) : List Nat :=
+  ((List.range n.sqrt).map Nat.succ).filter (fun d => n % d == 0)
+
 def divProd (n : Nat) : Nat :=
-  (((List.range n).map Nat.succ).filter (fun d => n % d == 0)).prod
+  let ds := smallDivisors n
+  (ds ++ (ds.filter (fun d => decide (n.sqrt < n/d))).map (fun d => n/d)).prod
 
 def prodPowers : List (Nat × Nat) → Nat
   | [] => 1
