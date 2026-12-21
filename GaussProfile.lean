@@ -47,13 +47,178 @@ private def posW : List (ℕ×ℕ) := [(1,736001), (6,1000000), (9,206000), (10,
     (180180,1121111)]
 private def L : List (ℕ×ℤ) := weights negW posW
 
-/-- Every nonzero residue in the period has at least the tail weight. -/
-private theorem checked : check 29 360360 360360 138000 negW posW=true := by
-  decide +kernel
+/-- Every nonzero residue in the period has at least the tail weight, checked in 504-wide blocks
+    so external verified kernels stay well under 1 GB RAM. -/
+private theorem spec_divs_neg : divs 360360 negW = true := by decide +kernel
+private theorem spec_divs_pos : divs 360360 posW = true := by decide +kernel
+private theorem spec_bal_eq : quotSum 360360 negW = quotSum 360360 posW := by decide +kernel
+private theorem spec_size : valSum negW + valSum posW + 138000 < 2 ^ 29 := by decide +kernel
 
 private theorem spec : (∀ t∈L, 0<t.1 ∧ t.1∣360360) ∧
-    ((L.map fun t ↦ t.2*((360360/t.1:ℕ):ℤ)).sum)=0 :=
-  ⟨(checkAt_sound checked).1,(checkAt_sound checked).2.1⟩
+    ((L.map fun t ↦ t.2*((360360/t.1:ℕ):ℤ)).sum)=0 := by
+  have hn := divs_iff spec_divs_neg
+  have hp := divs_iff spec_divs_pos
+  refine ⟨?_, ?_⟩
+  · intro t ht
+    rw [L, weights, List.mem_append, List.mem_map, List.mem_map] at ht
+    rcases ht with ⟨s, hs, rfl⟩ | ⟨s, hs, rfl⟩
+    · exact hn s hs
+    · exact hp s hs
+  · rw [L, sum_weights negW posW fun d ↦ ((360360 / d : ℕ) : ℤ),
+      ← quotSum_eq, ← quotSum_eq, spec_bal_eq, sub_self]
+
+private theorem blk0 : checkBlock 10 29 504 0 1 138000 negW posW = true := by decide +kernel
+private theorem many0 : checkMany 10 29 504 504 10 138000 negW posW = true := by decide +kernel
+private theorem many1 : checkMany 10 29 504 5544 11 138000 negW posW = true := by decide +kernel
+private theorem many2 : checkMany 10 29 504 11088 11 138000 negW posW = true := by decide +kernel
+private theorem many3 : checkMany 10 29 504 16632 11 138000 negW posW = true := by decide +kernel
+private theorem many4 : checkMany 10 29 504 22176 11 138000 negW posW = true := by decide +kernel
+private theorem many5 : checkMany 10 29 504 27720 11 138000 negW posW = true := by decide +kernel
+private theorem many6 : checkMany 10 29 504 33264 11 138000 negW posW = true := by decide +kernel
+private theorem many7 : checkMany 10 29 504 38808 11 138000 negW posW = true := by decide +kernel
+private theorem many8 : checkMany 10 29 504 44352 11 138000 negW posW = true := by decide +kernel
+private theorem many9 : checkMany 10 29 504 49896 11 138000 negW posW = true := by decide +kernel
+private theorem many10 : checkMany 10 29 504 55440 11 138000 negW posW = true := by decide +kernel
+private theorem many11 : checkMany 10 29 504 60984 11 138000 negW posW = true := by decide +kernel
+private theorem many12 : checkMany 10 29 504 66528 11 138000 negW posW = true := by decide +kernel
+private theorem many13 : checkMany 10 29 504 72072 11 138000 negW posW = true := by decide +kernel
+private theorem many14 : checkMany 10 29 504 77616 11 138000 negW posW = true := by decide +kernel
+private theorem many15 : checkMany 10 29 504 83160 11 138000 negW posW = true := by decide +kernel
+private theorem many16 : checkMany 10 29 504 88704 11 138000 negW posW = true := by decide +kernel
+private theorem many17 : checkMany 10 29 504 94248 11 138000 negW posW = true := by decide +kernel
+private theorem many18 : checkMany 10 29 504 99792 11 138000 negW posW = true := by decide +kernel
+private theorem many19 : checkMany 10 29 504 105336 11 138000 negW posW = true := by decide +kernel
+private theorem many20 : checkMany 10 29 504 110880 11 138000 negW posW = true := by decide +kernel
+private theorem many21 : checkMany 10 29 504 116424 11 138000 negW posW = true := by decide +kernel
+private theorem many22 : checkMany 10 29 504 121968 11 138000 negW posW = true := by decide +kernel
+private theorem many23 : checkMany 10 29 504 127512 11 138000 negW posW = true := by decide +kernel
+private theorem many24 : checkMany 10 29 504 133056 11 138000 negW posW = true := by decide +kernel
+private theorem many25 : checkMany 10 29 504 138600 11 138000 negW posW = true := by decide +kernel
+private theorem many26 : checkMany 10 29 504 144144 11 138000 negW posW = true := by decide +kernel
+private theorem many27 : checkMany 10 29 504 149688 11 138000 negW posW = true := by decide +kernel
+private theorem many28 : checkMany 10 29 504 155232 11 138000 negW posW = true := by decide +kernel
+private theorem many29 : checkMany 10 29 504 160776 11 138000 negW posW = true := by decide +kernel
+private theorem many30 : checkMany 10 29 504 166320 11 138000 negW posW = true := by decide +kernel
+private theorem many31 : checkMany 10 29 504 171864 11 138000 negW posW = true := by decide +kernel
+private theorem many32 : checkMany 10 29 504 177408 11 138000 negW posW = true := by decide +kernel
+private theorem many33 : checkMany 10 29 504 182952 11 138000 negW posW = true := by decide +kernel
+private theorem many34 : checkMany 10 29 504 188496 11 138000 negW posW = true := by decide +kernel
+private theorem many35 : checkMany 10 29 504 194040 11 138000 negW posW = true := by decide +kernel
+private theorem many36 : checkMany 10 29 504 199584 11 138000 negW posW = true := by decide +kernel
+private theorem many37 : checkMany 10 29 504 205128 11 138000 negW posW = true := by decide +kernel
+private theorem many38 : checkMany 10 29 504 210672 11 138000 negW posW = true := by decide +kernel
+private theorem many39 : checkMany 10 29 504 216216 11 138000 negW posW = true := by decide +kernel
+private theorem many40 : checkMany 10 29 504 221760 11 138000 negW posW = true := by decide +kernel
+private theorem many41 : checkMany 10 29 504 227304 11 138000 negW posW = true := by decide +kernel
+private theorem many42 : checkMany 10 29 504 232848 11 138000 negW posW = true := by decide +kernel
+private theorem many43 : checkMany 10 29 504 238392 11 138000 negW posW = true := by decide +kernel
+private theorem many44 : checkMany 10 29 504 243936 11 138000 negW posW = true := by decide +kernel
+private theorem many45 : checkMany 10 29 504 249480 11 138000 negW posW = true := by decide +kernel
+private theorem many46 : checkMany 10 29 504 255024 11 138000 negW posW = true := by decide +kernel
+private theorem many47 : checkMany 10 29 504 260568 11 138000 negW posW = true := by decide +kernel
+private theorem many48 : checkMany 10 29 504 266112 11 138000 negW posW = true := by decide +kernel
+private theorem many49 : checkMany 10 29 504 271656 11 138000 negW posW = true := by decide +kernel
+private theorem many50 : checkMany 10 29 504 277200 11 138000 negW posW = true := by decide +kernel
+private theorem many51 : checkMany 10 29 504 282744 11 138000 negW posW = true := by decide +kernel
+private theorem many52 : checkMany 10 29 504 288288 11 138000 negW posW = true := by decide +kernel
+private theorem many53 : checkMany 10 29 504 293832 11 138000 negW posW = true := by decide +kernel
+private theorem many54 : checkMany 10 29 504 299376 11 138000 negW posW = true := by decide +kernel
+private theorem many55 : checkMany 10 29 504 304920 11 138000 negW posW = true := by decide +kernel
+private theorem many56 : checkMany 10 29 504 310464 11 138000 negW posW = true := by decide +kernel
+private theorem many57 : checkMany 10 29 504 316008 11 138000 negW posW = true := by decide +kernel
+private theorem many58 : checkMany 10 29 504 321552 11 138000 negW posW = true := by decide +kernel
+private theorem many59 : checkMany 10 29 504 327096 11 138000 negW posW = true := by decide +kernel
+private theorem many60 : checkMany 10 29 504 332640 11 138000 negW posW = true := by decide +kernel
+private theorem many61 : checkMany 10 29 504 338184 11 138000 negW posW = true := by decide +kernel
+private theorem many62 : checkMany 10 29 504 343728 11 138000 negW posW = true := by decide +kernel
+private theorem many63 : checkMany 10 29 504 349272 11 138000 negW posW = true := by decide +kernel
+private theorem many64 : checkMany 10 29 504 354816 11 138000 negW posW = true := by decide +kernel
+
+private lemma range_ge {a k : ℕ} (h : checkMany 10 29 504 a k 138000 negW posW = true)
+    {j : ℕ} (hlo : a ≤ j) (hhi : j < a + k * 504) : (138000 : ℤ) ≤ E L j := by
+  have hm := checkMany_sound (by decide : 0 < 360360) (by decide : 0 < 504)
+    (by decide : 504 < 2 ^ 10) spec.1 spec.2 spec_size h (j - a) (by omega)
+  rwa [show a + (j - a) = j by omega] at hm
+
+private lemma checked_period {j : ℕ} (hj : j < 360360) :
+    ((if 1 ≤ j then 138000 else 0 : ℕ) : ℤ) ≤ E L j := by
+  by_cases hj0 : j < 504
+  · have h := checkBlock_sound (by decide : 0 < 360360) (by decide : 0 < 504)
+      (by decide : 504 < 2 ^ 10) (by decide : 1 ≤ 504) spec.1 spec.2 spec_size blk0 j hj0
+    simpa [L] using h
+  have h1 : 1 ≤ j := by omega
+  rw [if_pos h1]
+  have hq : j / 5544 < 65 := by omega
+  interval_cases hqv : j / 5544
+  · exact range_ge many0 (by omega) (by omega)
+  · exact range_ge many1 (by omega) (by omega)
+  · exact range_ge many2 (by omega) (by omega)
+  · exact range_ge many3 (by omega) (by omega)
+  · exact range_ge many4 (by omega) (by omega)
+  · exact range_ge many5 (by omega) (by omega)
+  · exact range_ge many6 (by omega) (by omega)
+  · exact range_ge many7 (by omega) (by omega)
+  · exact range_ge many8 (by omega) (by omega)
+  · exact range_ge many9 (by omega) (by omega)
+  · exact range_ge many10 (by omega) (by omega)
+  · exact range_ge many11 (by omega) (by omega)
+  · exact range_ge many12 (by omega) (by omega)
+  · exact range_ge many13 (by omega) (by omega)
+  · exact range_ge many14 (by omega) (by omega)
+  · exact range_ge many15 (by omega) (by omega)
+  · exact range_ge many16 (by omega) (by omega)
+  · exact range_ge many17 (by omega) (by omega)
+  · exact range_ge many18 (by omega) (by omega)
+  · exact range_ge many19 (by omega) (by omega)
+  · exact range_ge many20 (by omega) (by omega)
+  · exact range_ge many21 (by omega) (by omega)
+  · exact range_ge many22 (by omega) (by omega)
+  · exact range_ge many23 (by omega) (by omega)
+  · exact range_ge many24 (by omega) (by omega)
+  · exact range_ge many25 (by omega) (by omega)
+  · exact range_ge many26 (by omega) (by omega)
+  · exact range_ge many27 (by omega) (by omega)
+  · exact range_ge many28 (by omega) (by omega)
+  · exact range_ge many29 (by omega) (by omega)
+  · exact range_ge many30 (by omega) (by omega)
+  · exact range_ge many31 (by omega) (by omega)
+  · exact range_ge many32 (by omega) (by omega)
+  · exact range_ge many33 (by omega) (by omega)
+  · exact range_ge many34 (by omega) (by omega)
+  · exact range_ge many35 (by omega) (by omega)
+  · exact range_ge many36 (by omega) (by omega)
+  · exact range_ge many37 (by omega) (by omega)
+  · exact range_ge many38 (by omega) (by omega)
+  · exact range_ge many39 (by omega) (by omega)
+  · exact range_ge many40 (by omega) (by omega)
+  · exact range_ge many41 (by omega) (by omega)
+  · exact range_ge many42 (by omega) (by omega)
+  · exact range_ge many43 (by omega) (by omega)
+  · exact range_ge many44 (by omega) (by omega)
+  · exact range_ge many45 (by omega) (by omega)
+  · exact range_ge many46 (by omega) (by omega)
+  · exact range_ge many47 (by omega) (by omega)
+  · exact range_ge many48 (by omega) (by omega)
+  · exact range_ge many49 (by omega) (by omega)
+  · exact range_ge many50 (by omega) (by omega)
+  · exact range_ge many51 (by omega) (by omega)
+  · exact range_ge many52 (by omega) (by omega)
+  · exact range_ge many53 (by omega) (by omega)
+  · exact range_ge many54 (by omega) (by omega)
+  · exact range_ge many55 (by omega) (by omega)
+  · exact range_ge many56 (by omega) (by omega)
+  · exact range_ge many57 (by omega) (by omega)
+  · exact range_ge many58 (by omega) (by omega)
+  · exact range_ge many59 (by omega) (by omega)
+  · exact range_ge many60 (by omega) (by omega)
+  · exact range_ge many61 (by omega) (by omega)
+  · exact range_ge many62 (by omega) (by omega)
+  · exact range_ge many63 (by omega) (by omega)
+  · exact range_ge many64 (by omega) (by omega)
+
+private lemma checked_nonneg (j : ℕ) : 0 ≤ E L j := by
+  rw [E_mod spec.1 spec.2]
+  exact (Int.natCast_nonneg _).trans (checked_period (Nat.mod_lt j (by decide : 0 < 360360)))
 
 private def targetNat (j : ℕ) : ℕ :=
   [0,736000,736000,472000,472000,400000,400000,328000,328000,
@@ -81,22 +246,22 @@ private lemma err_major (j : ℕ) :
     1000000 * err ((j+1)/2) ≤ (E L j:ℝ) + (if 360360≤j then 138000 else 0) := by
   by_cases h0 : 360360≤j
   · rw [if_pos h0, err_tail (by omega)]
-    have he : 0 ≤ E L j := check_nonneg checked j
+    have he : 0 ≤ E L j := checked_nonneg j
     have hh : (0:ℝ) ≤ (E L j:ℤ) := by exact_mod_cast he
     linarith
   rw [if_neg h0,add_zero]
   by_cases hj : j<19
   · rw [err_exact]
     exact_mod_cast exact_small j hj
-  · have he := check_sound checked (by omega : j<360360)
-    rw [if_pos (show 1≤j ∧ j<360360 by omega)] at he
+  · have he := checked_period (by omega : j<360360)
+    rw [if_pos (show 1≤j by omega)] at he
     rw [err_tail (by omega)]
     norm_num at he ⊢
     exact_mod_cast he
 
 private lemma nonneg (j : ℕ) :
     0 ≤ (E L j:ℝ) + (if 360360≤j then 138000 else 0) := by
-  have hh : (0:ℝ) ≤ (E L j:ℤ) := by exact_mod_cast check_nonneg checked j
+  have hh : (0:ℝ) ≤ (E L j:ℤ) := by exact_mod_cast checked_nonneg j
   split_ifs <;> linarith
 
 private lemma smooth_all : ∀ t∈L, smooth t.1=t.1 := by decide +kernel

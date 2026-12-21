@@ -14,7 +14,7 @@ open scoped Nat
 theorem finiteInputs_of_reduced_covers {M₂ Mₒ : DoubleSieve.PrimeSet} {x₂ x₃ mid₃ y₂ y₃ : ℕ}
     (h₂ : DoubleSieve.Verified M₂ 0 125000000 x₂ y₂) (hx₂ : x₂=1%M₂.modulus)
     (hMₒ : Mₒ.Valid) (fac : ℕ→ℕ)
-    (hfac : ∀ i≤1000000, fac i%Mₒ.modulus=i.factorial%Mₒ.modulus)
+    (hfac : ∀ i≤350000, fac i%Mₒ.modulus=i.factorial%Mₒ.modulus)
     (hₒ : OddSieve.Kept Mₒ fac 1 350000)
     (h₃e : ThreeSieve.Verified Mₒ 1 333334 x₃ mid₃)
     (h₃l : ThreeSieve.Verified Mₒ 333334 2000000 mid₃ y₃)

@@ -509,6 +509,537 @@ theorem check_nonneg {w M K c : ℕ} {neg pos : List (ℕ × ℕ)} (h : check w 
   rw [E_mod hl hbal]
   exact (Int.natCast_nonneg _).trans (hE _ (Nat.mod_lt n hM))
 
+/-!
+## Chunked period check
+
+Verifies `b(i) ≤ E(a + i)` on a sub-block `[a, a + S)` using `S`-digit packed integers
+and division-free binary-doubling geometric sums. This keeps peak memory tiny in external
+verified kernels even for large periods such as `M = 360360`.
+-/
+
+/-- `∑_{j<m} (2^step)^j` computed by binary doubling (no `Nat.div` on big integers). -/
+def geomPow2 : ℕ → ℕ → ℕ → ℕ
+  | 0, _, _ => 0
+  | fuel + 1, step, m =>
+    match Nat.beq m 0 with
+    | true => 0
+    | false =>
+      match Nat.beq m 1 with
+      | true => 1
+      | false =>
+        let h := Nat.div m 2
+        let s := geomPow2 fuel step h
+        let sh := Nat.add s (Nat.mul s (Nat.pow 2 (Nat.mul step h)))
+        match Nat.beq (Nat.mod m 2) 0 with
+        | true => sh
+        | false => Nat.add sh (Nat.pow 2 (Nat.mul step (Nat.mul 2 h)))
+
+lemma geomPow2_eq : ∀ (fuel step m : ℕ), m < 2 ^ fuel →
+    geomPow2 fuel step m = ∑ j ∈ range m, (2 ^ step) ^ j
+  | 0, _, m, hm => by
+    have : m = 0 := by omega
+    subst this; simp [geomPow2]
+  | fuel + 1, step, m, hm => by
+    by_cases h0 : m = 0
+    · subst h0; simp [geomPow2]
+    by_cases h1 : m = 1
+    · subst h1; simp [geomPow2]
+    have hbeq0 : Nat.beq m 0 = false := by
+      cases hb : Nat.beq m 0
+      · rfl
+      · exact absurd (Nat.eq_of_beq_eq_true hb) h0
+    have hbeq1 : Nat.beq m 1 = false := by
+      cases hb : Nat.beq m 1
+      · rfl
+      · exact absurd (Nat.eq_of_beq_eq_true hb) h1
+    have hlt : m / 2 < 2 ^ fuel := by
+      have : 2 ^ (fuel + 1) = 2 * 2 ^ fuel := by ring
+      omega
+    have ih := geomPow2_eq fuel step (m / 2) hlt
+    have hdoub : (∑ j ∈ range (m / 2), (2 ^ step) ^ j) +
+        (∑ j ∈ range (m / 2), (2 ^ step) ^ j) * (2 ^ step) ^ (m / 2) =
+        ∑ j ∈ range (2 * (m / 2)), (2 ^ step) ^ j := by
+      rw [two_mul, sum_range_add, sum_mul]
+      congr 1
+      refine sum_congr rfl fun j _ ↦ ?_
+      rw [pow_add, mul_comm]
+    have hpow1 : Nat.pow 2 (Nat.mul step (m / 2)) = (2 ^ step) ^ (m / 2) := by
+      change 2 ^ (step * (m / 2)) = _; rw [pow_mul]
+    have hpow2 : Nat.pow 2 (Nat.mul step (Nat.mul 2 (m / 2))) = (2 ^ step) ^ (2 * (m / 2)) := by
+      change 2 ^ (step * (2 * (m / 2))) = _; rw [pow_mul]
+    rw [geomPow2, hbeq0, hbeq1]
+    dsimp only
+    change (match Nat.beq (m % 2) 0 with
+      | true => geomPow2 fuel step (m / 2) +
+          geomPow2 fuel step (m / 2) * Nat.pow 2 (Nat.mul step (m / 2))
+      | false => geomPow2 fuel step (m / 2) +
+          geomPow2 fuel step (m / 2) * Nat.pow 2 (Nat.mul step (m / 2)) +
+          Nat.pow 2 (Nat.mul step (Nat.mul 2 (m / 2)))) = _
+    rw [ih, hpow1, hpow2, hdoub]
+    by_cases he : m % 2 = 0
+    · have hbe : Nat.beq (m % 2) 0 = true := by simp [he]
+      rw [hbe]
+      dsimp only
+      rw [show 2 * (m / 2) = m by omega]
+    · have hbe : Nat.beq (m % 2) 0 = false := by
+        cases hb : Nat.beq (m % 2) 0
+        · rfl
+        · exact absurd (Nat.eq_of_beq_eq_true hb) he
+      rw [hbe]
+      dsimp only
+      have hm_eq : m = 2 * (m / 2) + 1 := by omega
+      conv_rhs => rw [hm_eq, sum_range_succ]
+
+lemma floor_geom_shift (B : ℤ) {d : ℕ} (hd : 0 < d) (a : ℕ) :
+    ∀ S : ℕ, 0 < S →
+      (B - 1) * ∑ i ∈ range S, (((a + i) / d : ℕ) : ℤ) * B ^ i =
+        ((a / d : ℕ) : ℤ) * (B ^ S - 1) +
+        (((a % d + (S - 1)) / d : ℕ) : ℤ) * B ^ S -
+        (if (a % d + (S - 1)) / d = 0 then 0
+          else B ^ (d - a % d) * ∑ j ∈ range ((a % d + (S - 1)) / d), (B ^ d) ^ j) := by
+  intro S hS
+  induction S with
+  | zero => omega
+  | succ S ih =>
+    cases S with
+    | zero =>
+      have hr : a % d < d := Nat.mod_lt a hd
+      have hm : (a % d + 0) / d = 0 := Nat.div_eq_of_lt (by omega)
+      simp; ring
+    | succ k =>
+      have hS' : 0 < k + 1 := Nat.succ_pos k
+      have hprev := ih hS'
+      rw [sum_range_succ, mul_add, hprev]
+      set q0 := a / d
+      set r0 := a % d
+      set m0 := (r0 + k) / d
+      set m1 := (r0 + (k + 1)) / d
+      have hr0 : r0 < d := Nat.mod_lt a hd
+      have hdiv : (a + (k + 1)) / d = q0 + m1 := by
+        have ha : a = d * q0 + r0 := (Nat.div_add_mod a d).symm
+        rw [show a + (k + 1) = r0 + (k + 1) + d * q0 by omega,
+          Nat.add_mul_div_left _ _ hd, add_comm]
+      rw [hdiv]
+      have hsub1 : k + 1 - 1 = k := Nat.add_sub_cancel k 1
+      have hsub2 : k + 1 + 1 - 1 = k + 1 := Nat.add_sub_cancel (k + 1) 1
+      rw [hsub1, hsub2]
+      by_cases hdvd : d ∣ (r0 + (k + 1))
+      · obtain ⟨t, ht⟩ := hdvd
+        have htpos : 0 < t := by
+          rcases Nat.eq_zero_or_pos t with rfl | hp
+          · simp at ht
+          · exact hp
+        have hm1 : m1 = t := by
+          dsimp [m1]; rw [ht, Nat.mul_div_cancel_left _ hd]
+        have hm0 : m0 = t - 1 := by
+          dsimp [m0]
+          have hdt : d * t = d * (t - 1) + d := by
+            conv_lhs => rw [show t = (t - 1) + 1 by omega]
+            rw [Nat.mul_add, mul_one]
+          have hstep : r0 + k = d * (t - 1) + (d - 1) := by omega
+          rw [hstep, add_comm, Nat.add_mul_div_left _ _ hd,
+            Nat.div_eq_of_lt (by omega : d - 1 < d), zero_add]
+        have hm1_succ : m1 = m0 + 1 := by omega
+        have hk_eq : k + 1 = (d - r0) + d * m0 := by
+          have h1 : d * (m0 + 1) = r0 + (k + 1) := by rw [← hm1_succ, hm1, ← ht]
+          have h2 : d * m0 + d = r0 + (k + 1) := by linarith
+          omega
+        have hpow : B ^ (k + 1) = B ^ (d - r0) * (B ^ d) ^ m0 := by
+          rw [hk_eq, pow_add, pow_mul]
+        have hne : m1 ≠ 0 := by omega
+        change (q0 : ℤ) * (B ^ (k + 1) - 1) + (m0 : ℤ) * B ^ (k + 1) -
+            (if m0 = 0 then 0 else B ^ (d - r0) * ∑ j ∈ range m0, (B ^ d) ^ j) +
+            (B - 1) * ((((q0 + m1 : ℕ) : ℤ)) * B ^ (k + 1)) =
+          (q0 : ℤ) * (B ^ (k + 1 + 1) - 1) + (m1 : ℤ) * B ^ (k + 1 + 1) -
+            (if m1 = 0 then 0 else B ^ (d - r0) * ∑ j ∈ range m1, (B ^ d) ^ j)
+        rw [ite_eq_right hne, hm1_succ, sum_range_succ, mul_add, ← hpow, pow_succ]
+        by_cases hm0z : m0 = 0
+        · rw [hm0z]; simp; ring
+        · rw [ite_eq_right hm0z]; push_cast; ring
+      · have hm_eq : m1 = m0 := by
+          dsimp [m1, m0]
+          have hrem : (r0 + (k + 1)) % d ≠ 0 := fun h ↦ hdvd (Nat.dvd_of_mod_eq_zero h)
+          have h1 := Nat.div_add_mod (r0 + (k + 1)) d
+          have h2 := Nat.div_add_mod (r0 + k) d
+          have hlt1 := Nat.mod_lt (r0 + (k + 1)) hd
+          have hlt2 := Nat.mod_lt (r0 + k) hd
+          have : d * ((r0 + (k + 1)) / d) < d * ((r0 + k) / d + 1) := by
+            rw [Nat.mul_succ]; omega
+          have hle1 : (r0 + (k + 1)) / d ≤ (r0 + k) / d :=
+            Nat.lt_succ_iff.mp ((Nat.mul_lt_mul_left hd).mp this)
+          have hle2 : (r0 + k) / d ≤ (r0 + (k + 1)) / d := Nat.div_le_div_right (by omega)
+          omega
+        change (q0 : ℤ) * (B ^ (k + 1) - 1) + (m0 : ℤ) * B ^ (k + 1) -
+            (if m0 = 0 then 0 else B ^ (d - r0) * ∑ j ∈ range m0, (B ^ d) ^ j) +
+            (B - 1) * ((((q0 + m1 : ℕ) : ℤ)) * B ^ (k + 1)) =
+          (q0 : ℤ) * (B ^ (k + 1 + 1) - 1) + (m1 : ℤ) * B ^ (k + 1 + 1) -
+            (if m1 = 0 then 0 else B ^ (d - r0) * ∑ j ∈ range m1, (B ^ d) ^ j)
+        rw [hm_eq, pow_succ]
+        push_cast
+        ring
+
+def addPosBlk (S a BS BS1 : ℕ) : List (ℕ × ℕ) → ℕ → ℕ
+  | [], acc => acc
+  | (d, v) :: rest, acc =>
+    let q0 := Nat.div a d
+    let r0 := Nat.mod a d
+    let m := Nat.div (Nat.add r0 (Nat.sub S 1)) d
+    let p := Nat.add (Nat.mul q0 BS1) (Nat.mul m BS)
+    addPosBlk S a BS BS1 rest (Nat.add acc (Nat.mul v p))
+
+def addNegBlk (fuel w1 S a : ℕ) : List (ℕ × ℕ) → ℕ → ℕ
+  | [], acc => acc
+  | (d, v) :: rest, acc =>
+    let r0 := Nat.mod a d
+    let m := Nat.div (Nat.add r0 (Nat.sub S 1)) d
+    let n :=
+      match Nat.beq m 0 with
+      | true => 0
+      | false =>
+        Nat.mul (geomPow2 fuel (Nat.mul w1 d) m) (Nat.pow 2 (Nat.mul w1 (Nat.sub d r0)))
+    addNegBlk fuel w1 S a rest (Nat.add acc (Nat.mul v n))
+
+lemma addPosBlk_eq (w S a : ℕ) (l : List (ℕ × ℕ)) (acc : ℕ) :
+    ((addPosBlk S a (Nat.pow 2 (Nat.mul (Nat.succ w) S))
+      (Nat.sub (Nat.pow 2 (Nat.mul (Nat.succ w) S)) 1) l acc : ℕ) : ℤ) =
+      (acc : ℤ) + (l.map fun t ↦ (t.2 : ℤ) * (((a / t.1 : ℕ) : ℤ) * (((2 : ℤ) ^ (w + 1)) ^ S - 1) +
+        (((a % t.1 + (S - 1)) / t.1 : ℕ) : ℤ) * ((2 : ℤ) ^ (w + 1)) ^ S)).sum := by
+  induction l generalizing acc with
+  | nil => simp [addPosBlk]
+  | cons t l ih =>
+    rcases t with ⟨d, v⟩
+    simp only [addPosBlk, List.map_cons, List.sum_cons]
+    rw [ih]
+    have hBS : ((Nat.pow 2 (Nat.mul (Nat.succ w) S) : ℕ) : ℤ) = ((2 : ℤ) ^ (w + 1)) ^ S := by
+      change ((2 ^ ((w + 1) * S) : ℕ) : ℤ) = _
+      rw [pow_mul]; push_cast; rfl
+    have hBS1 : ((Nat.sub (Nat.pow 2 (Nat.mul (Nat.succ w) S)) 1 : ℕ) : ℤ) =
+        ((2 : ℤ) ^ (w + 1)) ^ S - 1 := by
+      change ((2 ^ ((w + 1) * S) - 1 : ℕ) : ℤ) = _
+      rw [Nat.cast_sub Nat.one_le_two_pow, ← pow_mul]; push_cast; rfl
+    change ((acc + v * (a / d * (Nat.sub (Nat.pow 2 (Nat.mul (Nat.succ w) S)) 1) +
+      (a % d + (S - 1)) / d * Nat.pow 2 (Nat.mul (Nat.succ w) S)) : ℕ) : ℤ) + _ = _
+    push_cast [hBS, hBS1]
+    ring
+
+lemma addNegBlk_eq (fuel w S a : ℕ) (hfuel : S < 2 ^ fuel)
+    (l : List (ℕ × ℕ)) (hl : ∀ t ∈ l, 0 < t.1) (acc : ℕ) :
+    ((addNegBlk fuel (Nat.succ w) S a l acc : ℕ) : ℤ) =
+      (acc : ℤ) + (l.map fun t ↦ (t.2 : ℤ) *
+        (if (a % t.1 + (S - 1)) / t.1 = 0 then 0
+          else ((2 : ℤ) ^ (w + 1)) ^ (t.1 - a % t.1) *
+            ∑ j ∈ range ((a % t.1 + (S - 1)) / t.1), (((2 : ℤ) ^ (w + 1)) ^ t.1) ^ j)).sum := by
+  induction l generalizing acc with
+  | nil => simp [addNegBlk]
+  | cons t l ih =>
+    rcases t with ⟨d, v⟩
+    have hd : 0 < d := hl (d, v) List.mem_cons_self
+    have hl' : ∀ s ∈ l, 0 < s.1 := fun s hs ↦ hl s (List.mem_cons_of_mem _ hs)
+    simp only [addNegBlk, List.map_cons, List.sum_cons]
+    rw [ih hl']
+    set r0 := a % d
+    set m := (r0 + (S - 1)) / d
+    have hm_lt : m < 2 ^ fuel := by
+      have hr0 : r0 < d := Nat.mod_lt a hd
+      by_cases hS0 : S = 0
+      · subst hS0
+        have : m = 0 := Nat.div_eq_of_lt (by omega)
+        omega
+      · have hS1 : 1 ≤ S := by omega
+        have hd1 : 1 ≤ d := hd
+        have hlt : r0 + (S - 1) < d * S := by
+          have : d + S ≤ d * S + 1 := by nlinarith
+          omega
+        have hltS : m < S := (Nat.div_lt_iff_lt_mul hd).mpr (by rw [mul_comm]; exact hlt)
+        omega
+    have hterm : ((match Nat.beq m 0 with
+        | true => 0
+        | false => Nat.mul (geomPow2 fuel (Nat.mul (Nat.succ w) d) m)
+            (Nat.pow 2 (Nat.mul (Nat.succ w) (Nat.sub d r0))) : ℕ) : ℤ) =
+        if m = 0 then 0
+        else ((2 : ℤ) ^ (w + 1)) ^ (d - r0) * ∑ j ∈ range m, (((2 : ℤ) ^ (w + 1)) ^ d) ^ j := by
+      by_cases hm0 : m = 0
+      · simp [hm0]
+      · have hbm : Nat.beq m 0 = false := by
+          cases hb : Nat.beq m 0
+          · rfl
+          · exact absurd (Nat.eq_of_beq_eq_true hb) hm0
+        rw [hbm, ite_eq_right hm0]
+        dsimp only
+        change ((geomPow2 fuel ((w + 1) * d) m * 2 ^ ((w + 1) * (d - r0)) : ℕ) : ℤ) = _
+        rw [geomPow2_eq fuel ((w + 1) * d) m hm_lt]
+        push_cast
+        rw [mul_comm]
+        congr 1
+        · rw [pow_mul]
+        · refine sum_congr rfl fun j _ ↦ ?_
+          rw [pow_mul]
+    change ((acc + v * (match Nat.beq m 0 with
+      | true => 0
+      | false => Nat.mul (geomPow2 fuel (Nat.mul (Nat.succ w) d) m)
+          (Nat.pow 2 (Nat.mul (Nat.succ w) (Nat.sub d r0)))) : ℕ) : ℤ) + _ = _
+    rw [Nat.cast_add, Nat.cast_mul, hterm]
+    ring
+
+def checkBlockPre (fuel w S B1 BS BS1 hi ind a : ℕ) (neg pos : List (ℕ × ℕ)) : Bool :=
+  let w1 := Nat.succ w
+  let lhs := addNegBlk fuel w1 S a neg (addPosBlk S a BS BS1 pos (Nat.mul B1 hi))
+  let rhs := addPosBlk S a BS BS1 neg (addNegBlk fuel w1 S a pos (Nat.mul B1 ind))
+  let X := Nat.div (Nat.sub lhs rhs) B1
+  and (Nat.beq (Nat.add (Nat.mul B1 X) rhs) lhs) (Nat.beq (Nat.land X hi) hi)
+
+def checkBlock (fuel w S a k0 c : ℕ) (neg pos : List (ℕ × ℕ)) : Bool :=
+  let w1 := Nat.succ w
+  let B1 := Nat.sub (Nat.pow 2 w1) 1
+  let BS := Nat.pow 2 (Nat.mul w1 S)
+  let BS1 := Nat.sub BS 1
+  let hi := Nat.mul (Nat.pow 2 w) (Nat.div BS1 B1)
+  let ind := Nat.mul c (Nat.div (Nat.sub BS (Nat.pow 2 (Nat.mul w1 k0))) B1)
+  checkBlockPre fuel w S B1 BS BS1 hi ind a neg pos
+
+def checkManyPre (fuel w S B1 BS BS1 hi ind : ℕ) (neg pos : List (ℕ × ℕ)) : ℕ → ℕ → Bool
+  | _, 0 => true
+  | a, k + 1 =>
+    match checkBlockPre fuel w S B1 BS BS1 hi ind a neg pos with
+    | false => false
+    | true => checkManyPre fuel w S B1 BS BS1 hi ind neg pos (Nat.add a S) k
+
+def checkMany (fuel w S a k c : ℕ) (neg pos : List (ℕ × ℕ)) : Bool :=
+  let w1 := Nat.succ w
+  let B1 := Nat.sub (Nat.pow 2 w1) 1
+  let BS := Nat.pow 2 (Nat.mul w1 S)
+  let BS1 := Nat.sub BS 1
+  let hi := Nat.mul (Nat.pow 2 w) (Nat.div BS1 B1)
+  let ind := Nat.mul c (Nat.div BS1 B1)
+  checkManyPre fuel w S B1 BS BS1 hi ind neg pos a k
+
+lemma checkBlock_sound {fuel w M S a k0 c : ℕ} {neg pos : List (ℕ × ℕ)}
+    (hM : 0 < M) (hS : 0 < S) (hfuel : S < 2 ^ fuel) (hk0 : k0 ≤ S)
+    (hl : ∀ t ∈ weights neg pos, 0 < t.1 ∧ t.1 ∣ M)
+    (hbal : ((weights neg pos).map fun t ↦ t.2 * ((M / t.1 : ℕ) : ℤ)).sum = 0)
+    (hsize : valSum neg + valSum pos + c < 2 ^ w)
+    (h : checkBlock fuel w S a k0 c neg pos = true) :
+    ∀ i < S, ((if k0 ≤ i then c else 0 : ℕ) : ℤ) ≤ E (weights neg pos) (a + i) := by
+  have hpos_d : ∀ t ∈ pos, 0 < t.1 := fun t ht ↦
+    (hl (t.1, (t.2 : ℤ)) (List.mem_append.mpr (Or.inr (List.mem_map.mpr ⟨t, ht, rfl⟩)))).1
+  have hneg_d : ∀ t ∈ neg, 0 < t.1 := fun t ht ↦
+    (hl (t.1, -(t.2 : ℤ)) (List.mem_append.mpr (Or.inl (List.mem_map.mpr ⟨t, ht, rfl⟩)))).1
+  unfold checkBlock checkBlockPre at h
+  simp only [Bool.and_eq_true] at h
+  have hXeq := Nat.eq_of_beq_eq_true h.1
+  have hland := Nat.eq_of_beq_eq_true h.2
+  set w1 := Nat.succ w
+  set B1 := Nat.sub (Nat.pow 2 w1) 1
+  set BS := Nat.pow 2 (Nat.mul w1 S)
+  set BS1 := Nat.sub BS 1
+  set hiV := Nat.mul (Nat.pow 2 w) (Nat.div BS1 B1)
+  set indV := Nat.mul c (Nat.div (Nat.sub BS (Nat.pow 2 (Nat.mul w1 k0))) B1)
+  set lhs := addNegBlk fuel w1 S a neg (addPosBlk S a BS BS1 pos (Nat.mul B1 hiV))
+  set rhs := addPosBlk S a BS BS1 neg (addNegBlk fuel w1 S a pos (Nat.mul B1 indV))
+  set X := Nat.div (Nat.sub lhs rhs) B1
+  set B : ℤ := (2 : ℤ) ^ (w + 1)
+  set b : ℕ → ℕ := fun i ↦ if k0 ≤ i then c else 0
+  have habs : ((weights neg pos).map fun t ↦ |t.2|).sum = (valSum neg + valSum pos : ℕ) := by
+    rw [weights, List.map_append, List.sum_append, List.map_map, List.map_map, Nat.cast_add,
+      valSum_eq, valSum_eq]
+    congr 1 <;> (congr 2; funext t; simp)
+  have hE := fun n ↦ abs_E_le hM hl hbal n
+  have hpos_f : ∀ i, 0 ≤ E (weights neg pos) (a + i) + 2 ^ w - b i := fun i ↦ by
+    have h1 := (abs_le.mp (hE (a + i))).1
+    have h2 : (b i : ℤ) ≤ c := by dsimp [b]; split_ifs <;> omega
+    have h3 : (valSum neg + valSum pos + c : ℤ) < 2 ^ w := by exact_mod_cast hsize
+    rw [habs] at h1; push_cast at h1; linarith
+  set f : ℕ → ℕ := fun i ↦ (E (weights neg pos) (a + i) + 2 ^ w - b i).toNat
+  have hfZ : ∀ i, (f i : ℤ) = E (weights neg pos) (a + i) + 2 ^ w - b i := fun i ↦
+    Int.toNat_of_nonneg (hpos_f i)
+  have hflt : ∀ i < S, f i < 2 ^ (w + 1) := fun i _ ↦ by
+    have h1 := (abs_le.mp (hE (a + i))).2
+    have h2 : (0 : ℤ) ≤ b i := Int.natCast_nonneg _
+    have h3 : (valSum neg + valSum pos + c : ℤ) < 2 ^ w := by exact_mod_cast hsize
+    rw [habs] at h1; push_cast at h1
+    have h4 : (f i : ℤ) < 2 ^ (w + 1) := by rw [hfZ, pow_succ]; linarith
+    exact_mod_cast h4
+  have hB2 : 2 ≤ 2 ^ (w + 1) := le_self_pow₀ (by norm_num) (Nat.succ_ne_zero w)
+  have hgeoN : ∀ N, Nat.div (Nat.sub (Nat.pow 2 (Nat.mul w1 N)) 1) B1 =
+      ∑ j ∈ range N, (2 ^ (w + 1)) ^ j := fun N ↦ by
+    have := geo_eq w one_pos (one_dvd N)
+    simpa [geo, w1, B1] using this
+  have hhi : hiV = pack (2 ^ (w + 1)) S fun _ ↦ 2 ^ w := by
+    change 2 ^ w * Nat.div (Nat.sub (Nat.pow 2 (Nat.mul w1 S)) 1) B1 = _
+    rw [hgeoN S, pack, mul_sum]
+  have hind : indV = pack (2 ^ (w + 1)) S b := by
+    have hsub : Nat.div (Nat.sub BS (Nat.pow 2 (Nat.mul w1 k0))) B1 =
+        ∑ i ∈ range S, if k0 ≤ i then (2 ^ (w + 1)) ^ i else 0 := by
+      have hpow_le : (2 ^ (w + 1)) ^ k0 ≤ (2 ^ (w + 1)) ^ S :=
+        Nat.pow_le_pow_right (by omega) hk0
+      have hpart : (∑ i ∈ range S, if k0 ≤ i then (2 ^ (w + 1)) ^ i else 0) +
+          ∑ i ∈ range k0, (2 ^ (w + 1)) ^ i = ∑ i ∈ range S, (2 ^ (w + 1)) ^ i := by
+        have hs1 : ∑ i ∈ range S, (if k0 ≤ i then (2 ^ (w + 1)) ^ i else 0) +
+            ∑ i ∈ range S, (if k0 ≤ i then 0 else (2 ^ (w + 1)) ^ i) =
+            ∑ i ∈ range S, (2 ^ (w + 1)) ^ i := by
+          rw [← sum_add_distrib]; refine sum_congr rfl fun i _ ↦ by split_ifs <;> simp
+        have hs2 : ∑ i ∈ range S, (if k0 ≤ i then 0 else (2 ^ (w + 1)) ^ i) =
+            ∑ i ∈ range k0, (2 ^ (w + 1)) ^ i := by
+          rw [← sum_filter_not_add_sum_filter (range S) (fun i ↦ k0 ≤ i)]
+          have hf1 : (range S).filter (fun i ↦ ¬k0 ≤ i) = range k0 := by
+            ext i; simp only [mem_filter, mem_range]; omega
+          rw [hf1]
+          have hz : ∑ i ∈ (range S).filter (fun i ↦ k0 ≤ i),
+              (if k0 ≤ i then 0 else (2 ^ (w + 1)) ^ i) = 0 :=
+            sum_eq_zero fun i hi ↦ by simp [(mem_filter.mp hi).2]
+          rw [hz, add_zero]
+          refine sum_congr rfl fun i hi ↦ by
+            have : ¬k0 ≤ i := by have := mem_range.mp hi; omega
+            simp [this]
+        linarith
+      have hmulZ : (B - 1) * ((∑ i ∈ range S, if k0 ≤ i then (2 ^ (w + 1)) ^ i else 0 : ℕ) : ℤ) =
+          B ^ S - B ^ k0 := by
+        have hgS : (∑ i ∈ range S, B ^ i) * (B - 1) = B ^ S - 1 := geom_sum_mul B S
+        have hgk : (∑ i ∈ range k0, B ^ i) * (B - 1) = B ^ k0 - 1 := geom_sum_mul B k0
+        have hpZ : ((∑ i ∈ range S, if k0 ≤ i then (2 ^ (w + 1)) ^ i else 0 : ℕ) : ℤ) +
+            ∑ i ∈ range k0, B ^ i = ∑ i ∈ range S, B ^ i := by
+          have := congrArg (fun x : ℕ ↦ (x : ℤ)) hpart
+          push_cast [B] at this ⊢
+          exact this
+        linear_combination hgS - hgk + (B - 1) * hpZ
+      have hmul : (2 ^ (w + 1) - 1) * (∑ i ∈ range S, if k0 ≤ i then (2 ^ (w + 1)) ^ i else 0) =
+          (2 ^ (w + 1)) ^ S - (2 ^ (w + 1)) ^ k0 := by
+        have h1 : (((2 ^ (w + 1) - 1) * (∑ i ∈ range S, if k0 ≤ i then (2 ^ (w + 1)) ^ i else 0) : ℕ) : ℤ) =
+            (((2 ^ (w + 1)) ^ S - (2 ^ (w + 1)) ^ k0 : ℕ) : ℤ) := by
+          rw [Nat.cast_mul, Nat.cast_sub (by omega : 1 ≤ 2 ^ (w + 1)), Nat.cast_sub hpow_le]
+          push_cast [B] at hmulZ ⊢
+          exact hmulZ
+        exact_mod_cast h1
+      have hBS_eq : BS = (2 ^ (w + 1)) ^ S := by change 2 ^ ((w + 1) * S) = _; rw [pow_mul]
+      have hBk_eq : Nat.pow 2 (Nat.mul w1 k0) = (2 ^ (w + 1)) ^ k0 := by
+        change 2 ^ ((w + 1) * k0) = _; rw [pow_mul]
+      have hB1_eq : B1 = 2 ^ (w + 1) - 1 := rfl
+      change Nat.div (BS - Nat.pow 2 (Nat.mul w1 k0)) B1 = _
+      rw [hBS_eq, hBk_eq, hB1_eq, ← hmul]
+      exact Nat.mul_div_cancel_left _ (by omega)
+    change c * Nat.div (Nat.sub BS (Nat.pow 2 (Nat.mul w1 k0))) B1 = _
+    rw [hsub, pack, mul_sum]
+    refine sum_congr rfl fun i _ ↦ by dsimp [b]; split_ifs <;> ring
+  have hE_sum : (B - 1) * ∑ i ∈ range S, E (weights neg pos) (a + i) * B ^ i =
+      ((pos.map fun t ↦ (t.2 : ℤ) * (((a / t.1 : ℕ) : ℤ) * (B ^ S - 1) +
+        (((a % t.1 + (S - 1)) / t.1 : ℕ) : ℤ) * B ^ S)).sum +
+       (neg.map fun t ↦ (t.2 : ℤ) * (if (a % t.1 + (S - 1)) / t.1 = 0 then 0
+        else B ^ (t.1 - a % t.1) * ∑ j ∈ range ((a % t.1 + (S - 1)) / t.1), (B ^ t.1) ^ j)).sum) -
+      ((neg.map fun t ↦ (t.2 : ℤ) * (((a / t.1 : ℕ) : ℤ) * (B ^ S - 1) +
+        (((a % t.1 + (S - 1)) / t.1 : ℕ) : ℤ) * B ^ S)).sum +
+       (pos.map fun t ↦ (t.2 : ℤ) * (if (a % t.1 + (S - 1)) / t.1 = 0 then 0
+        else B ^ (t.1 - a % t.1) * ∑ j ∈ range ((a % t.1 + (S - 1)) / t.1), (B ^ t.1) ^ j)).sum) := by
+    have hlist : ∀ l : List (ℕ × ℕ), (∀ t ∈ l, 0 < t.1) →
+        (B - 1) * ∑ i ∈ range S, (l.map fun t ↦ (t.2 : ℤ) * (((a + i) / t.1 : ℕ) : ℤ)).sum * B ^ i =
+        (l.map fun t ↦ (t.2 : ℤ) * (((a / t.1 : ℕ) : ℤ) * (B ^ S - 1) +
+          (((a % t.1 + (S - 1)) / t.1 : ℕ) : ℤ) * B ^ S)).sum -
+        (l.map fun t ↦ (t.2 : ℤ) * (if (a % t.1 + (S - 1)) / t.1 = 0 then 0
+          else B ^ (t.1 - a % t.1) * ∑ j ∈ range ((a % t.1 + (S - 1)) / t.1), (B ^ t.1) ^ j)).sum := by
+      intro l hl'
+      induction l with
+      | nil => simp
+      | cons t l ih =>
+        have hd := hl' t List.mem_cons_self
+        have ih' := ih fun s hs ↦ hl' s (List.mem_cons_of_mem _ hs)
+        have hfg := floor_geom_shift B hd a S hS
+        have hstep : ∑ i ∈ range S, ((t :: l).map fun s ↦ (s.2 : ℤ) * (((a + i) / s.1 : ℕ) : ℤ)).sum * B ^ i =
+            (t.2 : ℤ) * ∑ i ∈ range S, (((a + i) / t.1 : ℕ) : ℤ) * B ^ i +
+            ∑ i ∈ range S, (l.map fun s ↦ (s.2 : ℤ) * (((a + i) / s.1 : ℕ) : ℤ)).sum * B ^ i := by
+          rw [mul_sum, ← sum_add_distrib]
+          refine sum_congr rfl fun i _ ↦ by simp only [List.map_cons, List.sum_cons]; ring
+        rw [hstep, mul_add, mul_left_comm, hfg, ih']
+        simp only [List.map_cons, List.sum_cons]
+        ring
+    have hsplit : ∑ i ∈ range S, E (weights neg pos) (a + i) * B ^ i =
+        (∑ i ∈ range S, (pos.map fun t ↦ (t.2 : ℤ) * (((a + i) / t.1 : ℕ) : ℤ)).sum * B ^ i) -
+        (∑ i ∈ range S, (neg.map fun t ↦ (t.2 : ℤ) * (((a + i) / t.1 : ℕ) : ℤ)).sum * B ^ i) := by
+      rw [← sum_sub_distrib]
+      refine sum_congr rfl fun i _ ↦ ?_
+      have he := sum_weights neg pos fun d ↦ (((a + i) / d : ℕ) : ℤ)
+      change E (weights neg pos) (a + i) * B ^ i = _
+      unfold E
+      rw [he]; ring
+    rw [hsplit, mul_sub, hlist pos hpos_d, hlist neg hneg_d]
+    ring
+  have hB1Z : ((B1 : ℕ) : ℤ) = B - 1 := by
+    change ((2 ^ (w + 1) - 1 : ℕ) : ℤ) = _
+    rw [Nat.cast_sub Nat.one_le_two_pow]; push_cast; rfl
+  have hlhsZ : (lhs : ℤ) = (B - 1) * (hiV : ℤ) +
+      (pos.map fun t ↦ (t.2 : ℤ) * (((a / t.1 : ℕ) : ℤ) * (B ^ S - 1) +
+        (((a % t.1 + (S - 1)) / t.1 : ℕ) : ℤ) * B ^ S)).sum +
+      (neg.map fun t ↦ (t.2 : ℤ) * (if (a % t.1 + (S - 1)) / t.1 = 0 then 0
+        else B ^ (t.1 - a % t.1) * ∑ j ∈ range ((a % t.1 + (S - 1)) / t.1), (B ^ t.1) ^ j)).sum := by
+    dsimp only [lhs, B]
+    rw [addNegBlk_eq fuel w S a hfuel neg hneg_d, addPosBlk_eq w S a pos]
+    change ((B1 * hiV : ℕ) : ℤ) + _ + _ = _
+    rw [Nat.cast_mul, hB1Z]
+  have hrhsZ : (rhs : ℤ) = (B - 1) * (indV : ℤ) +
+      (pos.map fun t ↦ (t.2 : ℤ) * (if (a % t.1 + (S - 1)) / t.1 = 0 then 0
+        else B ^ (t.1 - a % t.1) * ∑ j ∈ range ((a % t.1 + (S - 1)) / t.1), (B ^ t.1) ^ j)).sum +
+      (neg.map fun t ↦ (t.2 : ℤ) * (((a / t.1 : ℕ) : ℤ) * (B ^ S - 1) +
+        (((a % t.1 + (S - 1)) / t.1 : ℕ) : ℤ) * B ^ S)).sum := by
+    dsimp only [rhs, B]
+    rw [addPosBlk_eq w S a neg, addNegBlk_eq fuel w S a hfuel pos hpos_d]
+    change ((B1 * indV : ℕ) : ℤ) + _ + _ = _
+    rw [Nat.cast_mul, hB1Z]
+  have hcast : ∀ g : ℕ → ℕ, ((pack (2 ^ (w + 1)) S g : ℕ) : ℤ) =
+      ∑ i ∈ range S, (g i : ℤ) * B ^ i := fun g ↦ by simp [pack, B]
+  have hB1ne : B - 1 ≠ 0 := by
+    have : (2 : ℤ) ^ 1 ≤ B := pow_le_pow_right₀ (by norm_num) (by omega)
+    linarith
+  have hXZ : (B - 1) * (X : ℤ) + (rhs : ℤ) = (lhs : ℤ) := by
+    have hZ := congrArg (fun x : ℕ ↦ (x : ℤ)) hXeq
+    change ((B1 * X + rhs : ℕ) : ℤ) = (lhs : ℤ) at hZ
+    rw [Nat.cast_add, Nat.cast_mul, hB1Z] at hZ
+    exact hZ
+  have hXf : X = pack (2 ^ (w + 1)) S f := by
+    have h1 : (X : ℤ) = (pack (2 ^ (w + 1)) S f : ℤ) := by
+      apply mul_left_cancel₀ hB1ne
+      rw [hcast f]
+      have hpack : ∑ i ∈ range S, (f i : ℤ) * B ^ i =
+          (∑ i ∈ range S, E (weights neg pos) (a + i) * B ^ i) +
+          ((pack (2 ^ (w + 1)) S fun _ ↦ 2 ^ w : ℕ) : ℤ) -
+          ((pack (2 ^ (w + 1)) S b : ℕ) : ℤ) := by
+        rw [hcast, hcast, ← sum_add_distrib, ← sum_sub_distrib]
+        refine sum_congr rfl fun i _ ↦ by rw [hfZ]; push_cast; ring
+      rw [hpack, mul_sub, mul_add, hE_sum, ← hhi, ← hind]
+      linarith [hXZ, hlhsZ, hrhsZ]
+    exact_mod_cast h1
+  rw [hXf, hhi] at hland
+  intro i hi
+  have hle := le_of_land_eq hflt hland hi
+  have h' : (2 : ℤ) ^ w ≤ f i := by exact_mod_cast hle
+  rw [hfZ] at h'
+  linarith
+
+lemma checkMany_sound {fuel w M S a k c : ℕ} {neg pos : List (ℕ × ℕ)}
+    (hM : 0 < M) (hS : 0 < S) (hfuel : S < 2 ^ fuel)
+    (hl : ∀ t ∈ weights neg pos, 0 < t.1 ∧ t.1 ∣ M)
+    (hbal : ((weights neg pos).map fun t ↦ t.2 * ((M / t.1 : ℕ) : ℤ)).sum = 0)
+    (hsize : valSum neg + valSum pos + c < 2 ^ w)
+    (h : checkMany fuel w S a k c neg pos = true) :
+    ∀ i < k * S, (c : ℤ) ≤ E (weights neg pos) (a + i) := by
+  unfold checkMany at h
+  induction k generalizing a with
+  | zero => intro i hi; simp at hi
+  | succ k ih =>
+    simp only [checkManyPre] at h
+    split at h
+    · contradiction
+    · rename_i hblk
+      have hblk' : checkBlock fuel w S a 0 c neg pos = true := by
+        unfold checkBlock
+        have h0 : Nat.pow 2 (Nat.mul (Nat.succ w) 0) = 1 := by simp
+        simpa [h0] using hblk
+      have hfirst := checkBlock_sound hM hS hfuel (Nat.zero_le S) hl hbal hsize hblk'
+      have hrest := ih h
+      intro i hi
+      by_cases hiS : i < S
+      · simpa using hfirst i hiS
+      · have h2 := hrest (i - S) (by rw [Nat.succ_mul] at hi; omega)
+        have hadd : Nat.add a S + (i - S) = a + i := by change a + S + (i - S) = a + i; omega
+        rwa [hadd] at h2
+
 end PackedCheck
 
 end Matveev
