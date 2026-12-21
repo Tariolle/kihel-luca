@@ -55,6 +55,12 @@ related_formalizations:
     note: >-
       Upstream cyclic spectral inequality (OAI/), ported to Lean v4.36.0 as
       recorded in provenance/oai-port-v4.36.0.patch.
+  - id: "https://github.com/jcobosmeta/lean-matveev-theorem/tree/3bb563d2a1dcf0fe2f340e1fbb8582d819c54b6f"
+    relationship: "adapts"
+    note: >-
+      GaussFactorialSums.lean and GaussPackedCheck.lean adapt its factorial-sum
+      identities and packed periodic check (Apache-2.0; licence preserved in
+      vendor-matveev-LICENSE.txt).
 status:
   scope: "Exact unconditional classification over natural numbers with no upper bound hypothesis."
   sorry_count: 0

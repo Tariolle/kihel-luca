@@ -26,6 +26,14 @@ LowJets.lean, HeightBridge.lean, PrimeBook.lean, Erdos398Pure.lean, BrocardKerne
   From https://github.com/Tariolle/brocard-ramanujan/tree/064826230832ae3fdbad50cc0b242df1a528839b
   (Copyright 2026 Florent Tariolle, Apache-2.0).
 
+GaussFactorialSums.lean, GaussPackedCheck.lean
+  Adapted from
+  https://github.com/jcobosmeta/lean-matveev-theorem/tree/3bb563d2a1dcf0fe2f340e1fbb8582d819c54b6f
+  by Javier Cobos del Álamo and the lean-matveev-theorem contributors,
+  licensed under the Apache License, Version 2.0. A copy of that licence is
+  in vendor-matveev-LICENSE.txt. Changes: migration to Lean modules and
+  isolation of reusable lemmas.
+
 Lake dependencies
   Mathlib and the other packages pinned in lake-manifest.json are fetched
   at build time. They are not part of this repository and remain under
