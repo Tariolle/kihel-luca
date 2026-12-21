@@ -1,0 +1,114 @@
+version: "v0.4"
+project:
+  name: "Gauss Factorial Generalization of Brocard–Ramanujan (Kihel–Luca Equation (10) and Odd Double Factorials)"
+  description: >-
+    Unconditional Lean 4 proof of the complete two-parameter classification of
+    Gauss factorials G(n, d) + 1 = y² for positive integers n, d with d | n
+    and y ∈ ℕ, showing that exactly seven triples satisfy the equation.
+    Specializing d = n resolves equation (10) of Kihel and Luca (2008), and
+    specializing d = 2 for even n resolves the odd double-factorial equation
+    (2m - 1)!! + 1 = y². Analytically, weighted spectral height inequalities
+    at gaps 1 and 2 are combined with periodic prime-contribution profiles to
+    reduce all radical branches to explicit finite ranges, which are discharged
+    inside the Lean kernel via modular non-residue sieves.
+  authors: ["Florent Tariolle"]
+  responsible_maintainers: ["Florent Tariolle"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT", "cs.LO"]
+  msc2020: ["11D61", "11Y50", "68V20"]
+sources:
+  - title: "Lean Proofs of Two Generalizations of the Brocard–Ramanujan Conjecture"
+    authors: ["Florent Tariolle"]
+    type: "paper"
+    location: "https://github.com/Tariolle/kihel-luca/blob/44f4bc5/notes/brocard-generalizations.pdf"
+    relationship: "formalizes"
+    note: >-
+      Accompanying paper (Theorem 2 and Corollary 3), also archived at
+      https://doi.org/10.5281/zenodo.25448144.
+  - title: "Variants of the Brocard–Ramanujan equation"
+    authors: ["Omar Kihel", "Florian Luca"]
+    type: "paper"
+    location: "https://doi.org/10.7146/math.scand.a-15058"
+    relationship: "background"
+    note: "Introduced equation (10), resolved unconditionally here."
+  - title: "Some observations on the Diophantine equation x!! + A = y²"
+    authors: ["Maciej Ulas"]
+    type: "paper"
+    location: "https://doi.org/10.1017/S0004972711003285"
+    relationship: "background"
+    note: "Studied x!! + A = y²; odd case resolved by KihelGauss.odd_double_factorial."
+related_formalizations:
+  - id: "https://github.com/Tariolle/kihel-luca/tree/44f4bc5"
+    relationship: "adapts"
+    note: >-
+      Source repository containing the paper, certificate generators, replay
+      scripts, and SHA-256 manifests. This branch materializes the Gauss factorial
+      proof into a self-contained Lake package on Lean v4.36.0 with Mathlib v4.36.0.
+  - id: "https://github.com/Tariolle/brocard-ramanujan/tree/064826230832ae3fdbad50cc0b242df1a528839b"
+    relationship: "builds-on"
+    note: >-
+      Provides the Lean v4.36.0 port of the OpenAI Math spectral-bound subset
+      (OAI/), LowJets, HeightBridge, PrimeBook, and Erdos398Pure.
+  - id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean"
+    relationship: "builds-on"
+    note: >-
+      Upstream cyclic spectral inequality (OAI/), ported to Lean v4.36.0 as
+      recorded in provenance/oai-port-v4.36.0.patch.
+status:
+  scope: "Exact unconditional classification over natural numbers with no upper bound hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: >-
+        Collaborating agents identified equation (10) of Kihel and Luca (2008),
+        proposed the two-parameter Gauss factorial family, developed the
+        analytic reductions and modular non-residue sieve certificates, and
+        implemented the Lean 4 formalization.
+      cost:
+        wall_time: "Several days of research; aggregate inference time not tracked"
+        spend_usd: "not tracked"
+        hardware: "Cloud and local computers"
+      prompting_notes: >-
+        Florent Tariolle initiated and directed the project, asking whether
+        the spectral method from the Brocard–Ramanujan proof could be
+        extended to open generalizations in the literature.
+  spend_usd: "not tracked"
+  notes: >-
+    The upstream OpenAI Math formalization and the brocard-ramanujan Lean
+    v4.36.0 port are distinct from the project-specific formalization agents.
+fidelity:
+  divergences: >-
+    No change in the mathematical statements. The sole intentional sorries
+    are in the separate statement file Challenge.lean.
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Built and verified on Lean v4.36.0 with Mathlib v4.36.0; all declarations
+    depend solely on propext, Classical.choice, and Quot.sound. This is not
+    human peer review.
+alignment:
+  namespace: "KihelGauss"
+  statements:
+    - source: "Gauss factorial classification (Theorem 2)"
+      lean: "KihelGauss.classification"
+      module: "Solution"
+      status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
+      note: "Unconditional for all positive n, d with d | n."
+    - source: "Kihel–Luca equation (10) (Corollary 3(2))"
+      lean: "KihelGauss.kihel_luca_10"
+      module: "Solution"
+      status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
+      note: "Product of totatives of n in {1, ..., n} plus 1 is a square iff n in {4, 5}."
+    - source: "Odd double-factorial equation (Corollary 3(4))"
+      lean: "KihelGauss.odd_double_factorial"
+      module: "Solution"
+      status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
+      note: "For positive even n, (n - 1)!! + 1 = y² iff (n, y) in {(4, 2), (6, 4)}."
+acknowledgements: "OpenAI Math, the Lean and Mathlib communities."

@@ -1,0 +1,86 @@
+module
+public import GaussDoubleKernelGenerated.B25600
+public import GaussDoubleKernelGenerated.B25664
+public import GaussDoubleKernelGenerated.B25728
+public import GaussDoubleKernelGenerated.B25792
+public import GaussDoubleKernelGenerated.B25856
+public import GaussDoubleKernelGenerated.B25920
+public import GaussDoubleKernelGenerated.B25984
+public import GaussDoubleKernelGenerated.B26048
+public import GaussDoubleKernelGenerated.B26112
+public import GaussDoubleKernelGenerated.B26176
+public import GaussDoubleKernelGenerated.B26240
+public import GaussDoubleKernelGenerated.B26304
+public import GaussDoubleKernelGenerated.B26368
+public import GaussDoubleKernelGenerated.B26432
+public import GaussDoubleKernelGenerated.B26496
+public import GaussDoubleKernelGenerated.B26560
+public import GaussDoubleKernelGenerated.B26624
+public import GaussDoubleKernelGenerated.B26688
+public import GaussDoubleKernelGenerated.B26752
+public import GaussDoubleKernelGenerated.B26816
+public import GaussDoubleKernelGenerated.B26880
+public import GaussDoubleKernelGenerated.B26944
+public import GaussDoubleKernelGenerated.B27008
+public import GaussDoubleKernelGenerated.B27072
+public import GaussDoubleKernelGenerated.B27136
+public import GaussDoubleKernelGenerated.B27200
+public import GaussDoubleKernelGenerated.B27264
+public import GaussDoubleKernelGenerated.B27328
+public import GaussDoubleKernelGenerated.B27392
+public import GaussDoubleKernelGenerated.B27456
+public import GaussDoubleKernelGenerated.B27520
+public import GaussDoubleKernelGenerated.B27584
+public import GaussDoubleKernelGenerated.B27648
+public import GaussDoubleKernelGenerated.B27712
+public import GaussDoubleKernelGenerated.B27776
+public import GaussDoubleKernelGenerated.B27840
+public import GaussDoubleKernelGenerated.B27904
+public import GaussDoubleKernelGenerated.B27968
+public import GaussDoubleKernelGenerated.B28032
+public import GaussDoubleKernelGenerated.B28096
+public import GaussDoubleKernelGenerated.B28160
+public import GaussDoubleKernelGenerated.B28224
+public import GaussDoubleKernelGenerated.B28288
+public import GaussDoubleKernelGenerated.B28352
+public import GaussDoubleKernelGenerated.B28416
+public import GaussDoubleKernelGenerated.B28480
+public import GaussDoubleKernelGenerated.B28544
+public import GaussDoubleKernelGenerated.B28608
+public import GaussDoubleKernelGenerated.B28672
+public import GaussDoubleKernelGenerated.B28736
+public import GaussDoubleKernelGenerated.B28800
+public import GaussDoubleKernelGenerated.B28864
+public import GaussDoubleKernelGenerated.B28928
+public import GaussDoubleKernelGenerated.B28992
+public import GaussDoubleKernelGenerated.B29056
+public import GaussDoubleKernelGenerated.B29120
+public import GaussDoubleKernelGenerated.B29184
+public import GaussDoubleKernelGenerated.B29248
+public import GaussDoubleKernelGenerated.B29312
+public import GaussDoubleKernelGenerated.B29376
+public import GaussDoubleKernelGenerated.B29440
+public import GaussDoubleKernelGenerated.B29504
+public import GaussDoubleKernelGenerated.B29568
+public import GaussDoubleKernelGenerated.B29632
+public import GaussDoubleKernelGenerated.B29696
+public import GaussDoubleKernelGenerated.B29760
+public import GaussDoubleKernelGenerated.B29824
+public import GaussDoubleKernelGenerated.B29888
+public import GaussDoubleKernelGenerated.B29952
+public import GaussDoubleKernelGenerated.B30016
+public import GaussDoubleKernelGenerated.B30080
+public import GaussDoubleKernelGenerated.B30144
+public import GaussDoubleKernelGenerated.B30208
+public import GaussDoubleKernelGenerated.B30272
+public import GaussDoubleKernelGenerated.B30336
+public import GaussDoubleKernelGenerated.B30400
+public import GaussDoubleKernelGenerated.B30464
+
+@[expose] public section
+namespace GaussDoubleKernelGenerated
+open KihelGauss.KernelDouble
+theorem tailBlocks : Checked primes offsets radix 104857600 125000000 174988955672741356826153166827944671050261816361680017928105110282253456222248636076339316194728876161926330612442757305555630046007163308735674035932520516650127964442180202922970082962693330847535527803441405 591718064616563806584803053818240232788161495763719859406580390259815852899138920898799743138778071883323285591165763156236935888347012280245338808991022880463967661520038852788754986503516800062272517243250339 :=
+  (Checked.join (Checked.join (Checked.join (Checked.join (Checked.join (Checked.join B25600 B25664) (Checked.join B25728 B25792)) (Checked.join (Checked.join B25856 B25920) (Checked.join B25984 (Checked.join B26048 B26112)))) (Checked.join (Checked.join (Checked.join B26176 B26240) (Checked.join B26304 (Checked.join B26368 B26432))) (Checked.join (Checked.join B26496 B26560) (Checked.join B26624 (Checked.join B26688 B26752))))) (Checked.join (Checked.join (Checked.join (Checked.join B26816 B26880) (Checked.join B26944 B27008)) (Checked.join (Checked.join B27072 B27136) (Checked.join B27200 (Checked.join B27264 B27328)))) (Checked.join (Checked.join (Checked.join B27392 B27456) (Checked.join B27520 (Checked.join B27584 B27648))) (Checked.join (Checked.join B27712 B27776) (Checked.join B27840 (Checked.join B27904 B27968)))))) (Checked.join (Checked.join (Checked.join (Checked.join (Checked.join B28032 B28096) (Checked.join B28160 B28224)) (Checked.join (Checked.join B28288 B28352) (Checked.join B28416 (Checked.join B28480 B28544)))) (Checked.join (Checked.join (Checked.join B28608 B28672) (Checked.join B28736 (Checked.join B28800 B28864))) (Checked.join (Checked.join B28928 B28992) (Checked.join B29056 (Checked.join B29120 B29184))))) (Checked.join (Checked.join (Checked.join (Checked.join B29248 B29312) (Checked.join B29376 (Checked.join B29440 B29504))) (Checked.join (Checked.join B29568 B29632) (Checked.join B29696 (Checked.join B29760 B29824)))) (Checked.join (Checked.join (Checked.join B29888 B29952) (Checked.join B30016 (Checked.join B30080 B30144))) (Checked.join (Checked.join B30208 B30272) (Checked.join B30336 (Checked.join B30400 B30464)))))))
+#print axioms tailBlocks
+end GaussDoubleKernelGenerated

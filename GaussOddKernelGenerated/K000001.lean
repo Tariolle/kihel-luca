@@ -1,0 +1,1420 @@
+module
+public import GaussOddKernelGenerated.Snapshot
+
+@[expose] public section
+set_option autoImplicit false
+set_option maxHeartbeats 0
+set_option maxRecDepth 20000
+namespace GaussOddKernelGenerated
+open KihelGauss.KernelOdd
+private theorem R1 : Kept primes factorialAt 1 9 :=
+  Kept.chunk 1 [
+  (0x0,0x0),
+  (0x2,0x0),
+  (0x3,0x0),
+  (0x200002,0x0),
+  (0x5,0x0),
+  (0x300002,0x0),
+  (0x7,0x1d8ef81),
+  (0x20000200002,0x0)
+] (by decide +kernel)
+private theorem R9 : Kept primes factorialAt 9 17 :=
+  Kept.chunk 9 [
+  (0x300003,0x0),
+  (0x500002,0x0),
+  (0xb,0xa0b1961),
+  (0x30000200002,0x0),
+  (0xd,0x7eff581),
+  (0x700002,0xa25ece2),
+  (0x500003,0x774e063),
+  (0x2000020000200002,0x0)
+] (by decide +kernel)
+private theorem R17 : Kept primes factorialAt 17 25 :=
+  Kept.chunk 17 [
+  (0x11,0x457dc81),
+  (0x30000300002,0x0),
+  (0x13,0x71a4cc1),
+  (0x50000200002,0x0),
+  (0x700003,0x639ace1),
+  (0xb00002,0x0),
+  (0x17,0x56b9d61),
+  (0x3000020000200002,0x0)
+] (by decide +kernel)
+private theorem R25 : Kept primes factorialAt 25 33 :=
+  Kept.chunk 25 [
+  (0x500005,0x78c5a3),
+  (0xd00002,0x0),
+  (0x30000300003,0x0),
+  (0x70000200002,0x8b9ae1),
+  (0x1d,0x9afe381),
+  (0x50000300002,0x0),
+  (0x1f,0x744dde2),
+  (0x200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R33 : Kept primes factorialAt 33 41 :=
+  Kept.chunk 33 [
+  (0xb00003,0x1be48e1),
+  (0x1100002,0xa7d8b21),
+  (0x700005,0xa0600060af10e41),
+  (0x3000030000200002,0x0),
+  (0x25,0x6c4f9a2),
+  (0x1300002,0x0),
+  (0xd00003,0x3178ba1),
+  (0x5000020000200002,0x0)
+] (by decide +kernel)
+private theorem R41 : Kept primes factorialAt 41 49 :=
+  Kept.chunk 41 [
+  (0x29,0x332f723),
+  (0x70000300002,0xa79405),
+  (0x2b,0x1dd75c1),
+  (0xb0000200002,0x0),
+  (0x50000300003,0x3a8ec01),
+  (0x1700002,0x90ff9c1),
+  (0x2f,0x2d246c4),
+  (0x300002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R49 : Kept primes factorialAt 49 57 :=
+  Kept.chunk 49 [
+  (0x700007,0x508f282),
+  (0x50000500002,0x0),
+  (0x1100003,0x141f201),
+  (0xd0000200002,0x0),
+  (0x35,0x5e1ba3),
+  (0x3000030000300002,0x0),
+  (0xb00005,0x3ee7b430031a362),
+  (0x7000020000200002,0x13a81a3)
+] (by decide +kernel)
+private theorem R57 : Kept primes factorialAt 57 65 :=
+  Kept.chunk 57 [
+  (0x1300003,0x3774e01),
+  (0x1d00002,0x0),
+  (0x3b,0x6d5c521),
+  (0x5000030000200002,0x0),
+  (0x3d,0x716261),
+  (0x1f00002,0x6d5d001),
+  (0x70000300003,0x90ca061),
+  (0x20000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R65 : Kept primes factorialAt 65 73 :=
+  Kept.chunk 65 [
+  (0xd00005,0x149a42107b5d441),
+  (0xb0000300002,0x0),
+  (0x43,0x561f964),
+  (0x110000200002,0xb5aa5a5),
+  (0x1700003,0x7d68a21),
+  (0x70000500002,0x9d60dc1),
+  (0x47,0x1784561),
+  (0x300003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R73 : Kept primes factorialAt 73 81 :=
+  Kept.chunk 73 [
+  (0x49,0xa76f542),
+  (0x2500002,0x0),
+  (0x50000500003,0x64fc6c1),
+  (0x130000200002,0x0),
+  (0xb00007,0x166504105343fa4),
+  (0xd0000300002,0x0),
+  (0x4f,0x5597464),
+  (0x500002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R81 : Kept primes factorialAt 81 89 :=
+  Kept.chunk 81 [
+  (0x3000030000300003,0x0),
+  (0x2900002,0x4ae1b41),
+  (0x53,0x5002121),
+  (0x7000030000200002,0x3941463),
+  (0x1100005,0x6fd9830663ad42),
+  (0x2b00002,0x0),
+  (0x1d00003,0x4613282),
+  (0xb000020000200002,0x0)
+] (by decide +kernel)
+private theorem R89 : Kept primes factorialAt 89 97 :=
+  Kept.chunk 89 [
+  (0x59,0x728a581),
+  (0x5000030000300002,0x0),
+  (0xd00007,0x476a08602905f65),
+  (0x170000200002,0x214983),
+  (0x1f00003,0x9a647a2),
+  (0x2f00002,0x41e4d65),
+  (0x1300005,0x908012802d2e942),
+  (0x30000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R97 : Kept primes factorialAt 97 105 :=
+  Kept.chunk 97 [
+  (0x61,0x2147263),
+  (0x70000700002,0x2384cc1),
+  (0xb0000300003,0x3e2a581),
+  (0x5000050000200002,0x0),
+  (0x65,0x111042),
+  (0x110000300002,0x8d90ec3),
+  (0x67,0x325a9e2),
+  (0xd000020000200002,0x0)
+] (by decide +kernel)
+private theorem R105 : Kept primes factorialAt 105 113 :=
+  Kept.chunk 105 [
+  (0x70000500003,0xa58ada407cf3de6),
+  (0x3500002,0x0),
+  (0x6b,0x93823a1),
+  (0x300003000030000200002,0x0),
+  (0x6d,0x211e0c1),
+  (0xb0000500002,0x0),
+  (0x2500003,0x6566802),
+  (0x700002000020000200002,0x2719e23)
+] (by decide +kernel)
+private theorem R113 : Kept primes factorialAt 113 121 :=
+  Kept.chunk 113 [
+  (0x71,0xb47bba1),
+  (0x130000300002,0x0),
+  (0x1700005,0x881624104f74ba3),
+  (0x1d0000200002,0x0),
+  (0xd0000300003,0x31a6662),
+  (0x3b00002,0x0),
+  (0x1100007,0x7d0bda105b032e1083ceda2),
+  (0x500003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R121 : Kept primes factorialAt 121 129 :=
+  Kept.chunk 121 [
+  (0xb0000b,0x93599a1),
+  (0x3d00002,0x0),
+  (0x2900003,0x4141ec1),
+  (0x1f0000200002,0x7fb4142),
+  (0x50000500005,0x85abe63),
+  (0x7000030000300002,0x90cf2e1),
+  (0x7f,0xadeea21),
+  (0x2000020000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R129 : Kept primes factorialAt 129 137 :=
+  Kept.chunk 129 [
+  (0x2b00003,0x8483bc5),
+  (0xd0000500002,0x0),
+  (0x83,0xab48863),
+  (0xb000030000200002,0x0),
+  (0x1300007,0x8a9de24042570e1),
+  (0x4300002,0x0),
+  (0x5000030000300003,0x9b48ee1),
+  (0x11000020000200002,0x3592de1)
+] (by decide +kernel)
+private theorem R137 : Kept primes factorialAt 137 145 :=
+  Kept.chunk 137 [
+  (0x89,0x759a561),
+  (0x170000300002,0x1be2ec1),
+  (0x8b,0x558bfe2),
+  (0x7000050000200002,0x9dcfb43),
+  (0x2f00003,0x4164ac1),
+  (0x4700002,0x4dee6c1),
+  (0xd0000b,0x6ceb0a703f13141),
+  (0x30000300002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R145 : Kept primes factorialAt 145 153 :=
+  Kept.chunk 145 [
+  (0x1d00005,0x4818bc5007eb7e1),
+  (0x4900002,0x7fb8a42),
+  (0x70000700003,0x86d40c1),
+  (0x250000200002,0x0),
+  (0x95,0x10fdb63),
+  (0x5000050000300002,0x0),
+  (0x97,0xb46ff42),
+  (0x13000020000200002,0x0)
+] (by decide +kernel)
+private theorem R153 : Kept primes factorialAt 153 161 :=
+  Kept.chunk 153 [
+  (0x110000300003,0x7bcb0a1),
+  (0xb0000700002,0xa26c981),
+  (0x1f00005,0x8436a8200704da1),
+  (0xd000030000200002,0x0),
+  (0x9d,0xc3bba1),
+  (0x4f00002,0x70d85a1),
+  (0x3500003,0x87f3965),
+  (0x50000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R161 : Kept primes factorialAt 161 169 :=
+  Kept.chunk 161 [
+  (0x1700007,0x9d7210a1d0d81073a6d23),
+  (0x300003000030000300002,0x0),
+  (0xa3,0xb5fc3c1),
+  (0x290000200002,0x6544641),
+  (0xb0000500003,0x4054c620047eb02),
+  (0x5300002,0x0),
+  (0xa7,0x9f98403),
+  (0x700003000020000200002,0xb134881)
+] (by decide +kernel)
+private theorem R169 : Kept primes factorialAt 169 177 :=
+  Kept.chunk 169 [
+  (0xd0000d,0x3795a42),
+  (0x110000500002,0x738f61),
+  (0x130000300003,0x821eb61),
+  (0x2b0000200002,0x0),
+  (0xad,0x8770bc3),
+  (0x1d0000300002,0x0),
+  (0x70000500005,0x797d263039a03a1),
+  (0xb00002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R177 : Kept primes factorialAt 177 185 :=
+  Kept.chunk 177 [
+  (0x3b00003,0x3ad9ea1),
+  (0x5900002,0x4aca301),
+  (0xb3,0x116fe42),
+  (0x500003000030000200002,0x0),
+  (0xb5,0x55d3a81),
+  (0xd0000700002,0xb178681),
+  (0x3d00003,0x56975c2),
+  (0x17000020000200002,0x222fa41)
+] (by decide +kernel)
+private theorem R185 : Kept primes factorialAt 185 193 :=
+  Kept.chunk 185 [
+  (0x2500005,0xb2864610852bc01),
+  (0x1f0000300002,0xadb0021),
+  (0x110000b,0x2965ca1053c45e1),
+  (0x2f0000200002,0x49f1ea1),
+  (0x7000030000300003,0x58281a1),
+  (0x130000500002,0x0),
+  (0xbf,0x975c102),
+  (0x3000020000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R193 : Kept primes factorialAt 193 201 :=
+  Kept.chunk 193 [
+  (0xc1,0x1f80c2),
+  (0x6100002,0x3f10c01),
+  (0xd0000500003,0x52b27a102bbd3c3),
+  (0x7000070000200002,0x98d4281),
+  (0xc5,0x192ee42),
+  (0xb000030000300002,0x0),
+  (0xc7,0x9440d02),
+  (0x500005000020000200002,0x0)
+] (by decide +kernel)
+private theorem R201 : Kept primes factorialAt 201 209 :=
+  Kept.chunk 201 [
+  (0x4300003,0x39d1f81),
+  (0x6500002,0x0),
+  (0x1d00007,0x2a0c24205cc7b83),
+  (0x11000030000200002,0x85b06e1),
+  (0x2900005,0x31c5002081847e1),
+  (0x6700002,0x704da21),
+  (0x170000300003,0x95867c2),
+  (0xd00002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R209 : Kept primes factorialAt 209 217 :=
+  Kept.chunk 209 [
+  (0x130000b,0x6008c64097cc1e3),
+  (0x7000050000300002,0x89f1982),
+  (0xd3,0x5626622),
+  (0x350000200002,0x0),
+  (0x4700003,0x803f0c2),
+  (0x6b00002,0x0),
+  (0x2b00005,0x6dd3a4106655c44),
+  (0x30000300003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R217 : Kept primes factorialAt 217 225 :=
+  Kept.chunk 217 [
+  (0x1f00007,0x6cd2f81034e5844038e7dc1),
+  (0x6d00002,0x0),
+  (0x4900003,0xb0465c5),
+  (0xb000050000200002,0x0),
+  (0x110000d,0xb108b0102be44c2),
+  (0x250000300002,0x0),
+  (0xdf,0x9df5902),
+  (0x70000200002000020000200002,0x9a591a1)
+] (by decide +kernel)
+private theorem R225 : Kept primes factorialAt 225 233 :=
+  Kept.chunk 225 [
+  (0x5000050000300003,0xaa3d963),
+  (0x7100002,0x1c118a2),
+  (0xe3,0x7101941),
+  (0x13000030000200002,0x0),
+  (0xe5,0x2ae04e1),
+  (0x170000500002,0x1f66e2),
+  (0xb0000700003,0x47918102a8eac1),
+  (0x1d000020000200002,0x0)
+] (by decide +kernel)
+private theorem R233 : Kept primes factorialAt 233 241 :=
+  Kept.chunk 233 [
+  (0xe9,0x90e7521),
+  (0xd000030000300002,0x0),
+  (0x2f00005,0xaf8992104aa8c42),
+  (0x3b0000200002,0x0),
+  (0x4f00003,0x2d501c1),
+  (0x110000700002,0xaac5303015d1281094599e1),
+  (0xef,0x86bd1e1),
+  (0x50000300002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R241 : Kept primes factorialAt 241 249 :=
+  Kept.chunk 241 [
+  (0xf1,0x195dee1),
+  (0xb0000b00002,0x0),
+  (0x300003000030000300003,0x0),
+  (0x3d0000200002,0x0),
+  (0x70000700005,0x4f4a5620737b5a1),
+  (0x290000300002,0x68bb424),
+  (0x130000d,0x886c241019e6761),
+  (0x1f000020000200002,0x17c5161)
+] (by decide +kernel)
+private theorem R249 : Kept primes factorialAt 249 257 :=
+  Kept.chunk 249 [
+  (0x5300003,0xacfd243),
+  (0x5000050000500002,0x0),
+  (0xfb,0x550f2e1),
+  (0x700003000030000200002,0x16f0cc4),
+  (0x170000b,0x85ca242071d0863),
+  (0x7f00002,0xad61fe6),
+  (0x110000500003,0x4bc51c1091cb8c2),
+  (0x200002000020000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R257 : Kept primes factorialAt 257 265 :=
+  Kept.chunk 257 [
+  (0x101,0x17f0501),
+  (0x2b0000300002,0x0),
+  (0x2500007,0x19451a4028e4921),
+  (0xd000050000200002,0x0),
+  (0x1d0000300003,0x2a89765),
+  (0x8300002,0x0),
+  (0x107,0x2ac0745),
+  (0xb00003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R265 : Kept primes factorialAt 265 273 :=
+  Kept.chunk 265 [
+  (0x3500005,0x252b2810a1447c2),
+  (0x130000700002,0x13083e1),
+  (0x5900003,0x5a14062),
+  (0x430000200002,0x0),
+  (0x10d,0x210bf44),
+  (0x500003000030000300002,0x0),
+  (0x10f,0x5429ba3),
+  (0x1100002000020000200002,0x3de8ba5)
+] (by decide +kernel)
+private theorem R273 : Kept primes factorialAt 273 281 :=
+  Kept.chunk 273 [
+  (0xd0000700003,0x8338941064b44e2),
+  (0x8900002,0x6227562),
+  (0xb0000500005,0x8ced724021ecd02),
+  (0x17000030000200002,0x3f07942),
+  (0x115,0x24939c2),
+  (0x8b00002,0x0),
+  (0x1f0000300003,0xd28d61),
+  (0x700005000020000200002,0x577e3c3)
+] (by decide +kernel)
+private theorem R281 : Kept primes factorialAt 281 289 :=
+  Kept.chunk 281 [
+  (0x119,0xa693be2),
+  (0x2f0000300002,0x7f9b7e1),
+  (0x11b,0x2f8a601),
+  (0x470000200002,0x8d7e243),
+  (0x130000500003,0x7633c0102a40d22),
+  (0xd0000b00002,0x0),
+  (0x2900007,0x76526a608237f8209458a03),
+  (0x3000030000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R289 : Kept primes factorialAt 289 297 :=
+  Kept.chunk 289 [
+  (0x1100011,0x4788481),
+  (0x1d0000500002,0x0),
+  (0x6100003,0xa92fde1),
+  (0x490000200002,0x5468c21),
+  (0x125,0x238bc66),
+  (0x7000070000300002,0x1e0dde1),
+  (0x3b00005,0x116b18209de5723),
+  (0x25000020000200002,0x0)
+] (by decide +kernel)
+private theorem R297 : Kept primes factorialAt 297 305 :=
+  Kept.chunk 297 [
+  (0xb000030000300003,0x9317c63),
+  (0x9500002,0x0),
+  (0x170000d,0x6ef84840624d685),
+  (0x500005000030000200002,0x0),
+  (0x2b00007,0x1a560e107039de2),
+  (0x9700002,0x30494c1),
+  (0x6500003,0x8fb18c2),
+  (0x1300002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R305 : Kept primes factorialAt 305 313 :=
+  Kept.chunk 305 [
+  (0x3d00005,0x5905c4405f899a4),
+  (0x11000030000300002,0x5127121),
+  (0x133,0x5dbdda3),
+  (0xb000070000200002,0x2d35962),
+  (0x6700003,0x76f0b41),
+  (0x1f0000500002,0x31fc161),
+  (0x137,0x7d31c62),
+  (0xd00003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R313 : Kept primes factorialAt 313 321 :=
+  Kept.chunk 313 [
+  (0x139,0x56b9d43),
+  (0x9d00002,0x0),
+  (0x7000050000300003,0x5af3c01033d21a1),
+  (0x4f0000200002,0x96d1742),
+  (0x13d,0x533a3c1),
+  (0x350000300002,0x0),
+  (0x1d0000b,0x810d885060873e1),
+  (0x5000020000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R321 : Kept primes factorialAt 321 329 :=
+  Kept.chunk 321 [
+  (0x6b00003,0x657d9c2),
+  (0x170000700002,0xb24e66209d84be30a292581),
+  (0x1300011,0x99c086109d6a781),
+  (0x30000300003000030000200002,0x0),
+  (0xd0000500005,0xb490f8202b36c81),
+  (0xa300002,0x0),
+  (0x6d00003,0x6943521),
+  (0x29000020000200002,0xd75521)
+] (by decide +kernel)
+private theorem R329 : Kept primes factorialAt 329 337 :=
+  Kept.chunk 329 [
+  (0x2f00007,0x56c56e20776e221096408e3),
+  (0xb000050000300002,0x0),
+  (0x14b,0x8823e01),
+  (0x530000200002,0x0),
+  (0x250000300003,0xf96dc1),
+  (0xa700002,0x86df303),
+  (0x4300005,0x11ef0e207988482),
+  (0x70000300002000020000200002,0x74e13c2)
+] (by decide +kernel)
+private theorem R337 : Kept primes factorialAt 337 345 :=
+  Kept.chunk 337 [
+  (0x151,0x33d3ae1),
+  (0xd0000d00002,0x0),
+  (0x7100003,0x1d03602),
+  (0x11000050000200002,0xa2ca721),
+  (0x1f0000b,0x1e2c030727c164),
+  (0x13000030000300002,0x0),
+  (0x70000700007,0x2611583),
+  (0x2b000020000200002,0x0)
+] (by decide +kernel)
+private theorem R345 : Kept primes factorialAt 345 353 :=
+  Kept.chunk 345 [
+  (0x170000500003,0x264a5030adcee41),
+  (0xad00002,0x0),
+  (0x15b,0x2097ce1),
+  (0x1d000030000200002,0x0),
+  (0x15d,0x49792a3),
+  (0x7000050000500002,0x1230c62),
+  (0xd000030000300003,0xab65de1),
+  (0xb0000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R353 : Kept primes factorialAt 353 361 :=
+  Kept.chunk 353 [
+  (0x161,0x2a55202),
+  (0x3b0000300002,0x0),
+  (0x4700005,0xa7a4441091e3685),
+  (0x590000200002,0xb0f8c63),
+  (0x110000700003,0x3079dc101d478030832eb42),
+  (0xb300002,0x0),
+  (0x167,0x6817fe1),
+  (0x50000300003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R361 : Kept primes factorialAt 361 369 :=
+  Kept.chunk 361 [
+  (0x1300013,0x7a24841),
+  (0xb500002,0x0),
+  (0xb0000b00003,0x6745821),
+  (0xd000070000200002,0x998e921),
+  (0x4900005,0xb4803610115b581),
+  (0x3d0000300002,0x0),
+  (0x16f,0x54bbe02),
+  (0x1700002000020000200002,0x2fc9f01)
+] (by decide +kernel)
+private theorem R369 : Kept primes factorialAt 369 377 :=
+  Kept.chunk 369 [
+  (0x290000300003,0x2dff963),
+  (0x250000500002,0x0),
+  (0x3500007,0x4c81d0205d6e341),
+  (0x1f000030000200002,0xac52ae1),
+  (0x175,0x319e361),
+  (0x110000b00002,0x976ba65),
+  (0x5000050000500003,0xabd5a03),
+  (0x2f000020000200002,0x66f1b42)
+] (by decide +kernel)
+private theorem R377 : Kept primes factorialAt 377 385 :=
+  Kept.chunk 377 [
+  (0x1d0000d,0x819d0c1022f4701),
+  (0x700003000030000300002,0x67af184),
+  (0x17b,0x90f0803),
+  (0x13000050000200002,0x0),
+  (0x7f00003,0x2609ca1),
+  (0xbf00002,0x6cd7c1),
+  (0x17f,0xf96de1),
+  (0x300002000020000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R385 : Kept primes factorialAt 385 393 :=
+  Kept.chunk 385 [
+  (0xb0000700005,0xb6ebdc20a734c8104810722),
+  (0xc100002,0xa309361),
+  (0x2b0000300003,0x6a43581),
+  (0x610000200002,0x329b1c1),
+  (0x185,0x3154a83),
+  (0xd000050000300002,0x0),
+  (0x1700011,0x5f8d68301ba6e0103cdf623),
+  (0x700007000020000200002,0x36622e4)
+] (by decide +kernel)
+private theorem R393 : Kept primes factorialAt 393 401 :=
+  Kept.chunk 393 [
+  (0x8300003,0x9c7442),
+  (0xc500002,0x0),
+  (0x4f00005,0xb67056202b84b21),
+  (0xb00003000030000200002,0x0),
+  (0x18d,0x8333fa3),
+  (0xc700002,0x79ac562),
+  (0x130000700003,0x63d9fa508e0c6a3),
+  (0x50000500002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R401 : Kept primes factorialAt 401 409 :=
+  Kept.chunk 401 [
+  (0x191,0x650d223),
+  (0x430000300002,0x0),
+  (0x1f0000d,0x7eeef4402609d21),
+  (0x650000200002,0x0),
+  (0x500003000030000300003,0x4c575c1),
+  (0x1d0000700002,0x3c3f741),
+  (0x250000b,0x2e404830a1a6de2),
+  (0x1100003000020000200002,0xa917561)
+] (by decide +kernel)
+private theorem R409 : Kept primes factorialAt 409 417 :=
+  Kept.chunk 409 [
+  (0x199,0x81ef1e2),
+  (0x290000500002,0x748b483),
+  (0x8900003,0xe71d42),
+  (0x670000200002,0xb008cc1),
+  (0x3b00007,0x546696305c81c82),
+  (0x17000030000300002,0x4201062),
+  (0x5300005,0x8c91641073e52c2),
+  (0xd0000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R417 : Kept primes factorialAt 417 425 :=
+  Kept.chunk 417 [
+  (0x8b00003,0x8901a83),
+  (0x130000b00002,0x0),
+  (0x1a3,0x61afbc2),
+  (0x700005000030000200002,0x2912ce1),
+  (0x1a5,0xad01801),
+  (0xd300002,0x0),
+  (0x2f0000300003,0x1069ac2),
+  (0x35000020000200002,0x0)
+] (by decide +kernel)
+private theorem R425 : Kept primes factorialAt 425 433 :=
+  Kept.chunk 425 [
+  (0x110000500005,0x19ca7e4080464e1),
+  (0x470000300002,0x8f4e5a3),
+  (0x3d00007,0x866ece20454a163),
+  (0x6b0000200002,0x0),
+  (0xd0000b00003,0x2986c67059889e5),
+  (0x2b0000500002,0x0),
+  (0x1af,0x8f14e6),
+  (0x3000030000300002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R433 : Kept primes factorialAt 433 441 :=
+  Kept.chunk 433 [
+  (0x1b1,0xe1f481),
+  (0x1f0000700002,0xaa8d7c500bd414101652886),
+  (0x1d0000500003,0xaf8bb61001466a6),
+  (0x6d0000200002,0x0),
+  (0x1700013,0x13cdea1005b66a2),
+  (0x490000300002,0x5c92ba1),
+  (0x1b7,0x2d871c1),
+  (0xb00005000020000200002,0x0)
+] (by decide +kernel)
+private theorem R441 : Kept primes factorialAt 441 449 :=
+  Kept.chunk 441 [
+  (0x7000070000300003,0x8640b61),
+  (0x110000d00002,0x5407981),
+  (0x1bb,0x5b0ca84),
+  (0x25000030000200002,0x0),
+  (0x5900005,0x6defc2302482444),
+  (0xdf00002,0x4496a41),
+  (0x9500003,0x6f8a742),
+  (0x7000020000200002000020000200002,0x9430543)
+] (by decide +kernel)
+private theorem R449 : Kept primes factorialAt 449 457 :=
+  Kept.chunk 449 [
+  (0x1c1,0x26ee421),
+  (0x500005000030000300002,0x0),
+  (0x290000b,0x75596e20928cc43),
+  (0x710000200002,0x8e05881),
+  (0x9700003,0x6b8f4c1),
+  (0xe300002,0x0),
+  (0xd0000700005,0x7208c6101dce7e405e1e644),
+  (0x1300003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R457 : Kept primes factorialAt 457 465 :=
+  Kept.chunk 457 [
+  (0x1c9,0x8b54e02),
+  (0xe500002,0x0),
+  (0x11000030000300003,0x2073a41),
+  (0x17000050000200002,0x554dbe1),
+  (0x1cd,0x6fc8762),
+  (0xb000070000300002,0x9425fa3),
+  (0x1cf,0x12a4ca4),
+  (0x1d00002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R465 : Kept primes factorialAt 465 473 :=
+  Kept.chunk 465 [
+  (0x1f0000500003,0x7ddb81071aa249),
+  (0xe900002,0x5bb7441),
+  (0x1d3,0x82e60a1),
+  (0xd00003000030000200002,0x0),
+  (0x4300007,0xb5d56050a607942),
+  (0x2f0000500002,0x32ed082),
+  (0x9d00003,0x24f37e1),
+  (0x3b000020000200002,0x0)
+] (by decide +kernel)
+private theorem R473 : Kept primes factorialAt 473 481 :=
+  Kept.chunk 473 [
+  (0x2b0000b,0x2189fa1052ac7a1),
+  (0x4f0000300002,0x8166a21),
+  (0x130000500005,0x4bd0ee2071a8aa3),
+  (0x11000070000200002,0x4ec7001061563c10b4fb301),
+  (0x350000300003,0x8de0fa1),
+  (0xef00002,0x217c0e1),
+  (0x1df,0x2d2ba01),
+  (0x5000030000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R481 : Kept primes factorialAt 481 489 :=
+  Kept.chunk 481 [
+  (0x250000d,0x3961c630036e321),
+  (0xf100002,0x56aba3),
+  (0x170000700003,0x3fba0e10a3edfe303cb2504),
+  (0xb0000b0000200002,0x0),
+  (0x6100005,0x59839e10a4fd0e3),
+  (0x30000300003000030000300002,0x0),
+  (0x1e7,0x91a4981),
+  (0x3d000020000200002,0x0)
+] (by decide +kernel)
+private theorem R489 : Kept primes factorialAt 489 497 :=
+  Kept.chunk 489 [
+  (0xa300003,0x2175ee1),
+  (0x7000070000500002,0x2bf72c3),
+  (0x1eb,0x180e44),
+  (0x29000030000200002,0x68242c1),
+  (0x1d00011,0x3aad522079ff342),
+  (0x130000d00002,0x0),
+  (0xb000050000300003,0x1e1fd2104a68923),
+  (0x1f00002000020000200002,0x9c70e63)
+] (by decide +kernel)
+private theorem R497 : Kept primes factorialAt 497 505 :=
+  Kept.chunk 497 [
+  (0x4700007,0xb09ff21054c6ea5065795a4),
+  (0x530000300002,0x0),
+  (0x1f3,0x6d8fd61),
+  (0x500005000050000200002,0x0),
+  (0xa700003,0x41da82),
+  (0xfb00002,0x0),
+  (0x1f7,0x8c7f442),
+  (0x70000300003000020000200002,0x5229a41)
+] (by decide +kernel)
+private theorem R505 : Kept primes factorialAt 505 513 :=
+  Kept.chunk 505 [
+  (0x6500005,0x84c76e101fab4a2),
+  (0x170000b00002,0x1b52166),
+  (0xd0000d00003,0x47d5ac4),
+  (0x7f0000200002,0x6af9881),
+  (0x1fd,0x3583024),
+  (0x11000050000300002,0xa854fe1),
+  (0x4900007,0x9254a210678896106c0fd83),
+  (0x20000200002000020000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R513 : Kept primes factorialAt 513 521 :=
+  Kept.chunk 513 [
+  (0x13000030000300003,0xa7ff181),
+  (0x10100002,0x79852c2),
+  (0x6700005,0xabc5ee30ad5c241),
+  (0x2b000030000200002,0x0),
+  (0x2f0000b,0x5f726e307f607a1),
+  (0x250000700002,0x2525fc1),
+  (0xad00003,0x6452981),
+  (0xd00005000020000200002,0x0)
+] (by decide +kernel)
+private theorem R521 : Kept primes factorialAt 521 529 :=
+  Kept.chunk 521 [
+  (0x209,0x2dd7942),
+  (0x1d000030000300002,0x0),
+  (0x20b,0x1dcbfa1),
+  (0x830000200002,0x0),
+  (0x7000050000500003,0x1b048620422ade2),
+  (0x10700002,0x47468a3),
+  (0x1f00011,0x91c4a82024de062079d38a2),
+  (0xb0000300002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R529 : Kept primes factorialAt 529 537 :=
+  Kept.chunk 529 [
+  (0x1700017,0x63bd202),
+  (0x350000500002,0x0),
+  (0x3b0000300003,0xec9922),
+  (0x13000070000200002,0x440c122),
+  (0x290000d,0xa73d10105f39824),
+  (0x590000300002,0x7ded861),
+  (0x6b00005,0x41cd72108d7f441),
+  (0x43000020000200002,0x0)
+] (by decide +kernel)
+private theorem R537 : Kept primes factorialAt 537 545 :=
+  Kept.chunk 537 [
+  (0xb300003,0x2dd4402),
+  (0x10d00002,0x0),
+  (0xb0000700007,0x1ce370208f18f64),
+  (0x50000300003000030000200002,0x0),
+  (0x21d,0x2aa9d61),
+  (0x10f00002,0x297d0c1),
+  (0xb500003,0xa431d41),
+  (0x110000200002000020000200002,0x1bb7741)
+] (by decide +kernel)
+private theorem R545 : Kept primes factorialAt 545 553 :=
+  Kept.chunk 545 [
+  (0x6d00005,0x818af6202e4fec2),
+  (0xd000070000300002,0x90dd3a1),
+  (0x223,0xaee8ac1),
+  (0x890000200002,0x9a63461),
+  (0x3d0000300003,0x6b44804),
+  (0xb000050000500002,0x0),
+  (0x1d00013,0x1d7f7410a4eade3),
+  (0x1700003000020000200002,0x9a62722)
+] (by decide +kernel)
+private theorem R553 : Kept primes factorialAt 553 561 :=
+  Kept.chunk 553 [
+  (0x4f00007,0x3145ee409435521032aa5e1),
+  (0x11500002,0x0),
+  (0x250000500003,0x81576306246f21),
+  (0x8b0000200002,0x0),
+  (0x22d,0x739eb22),
+  (0x1f000030000300002,0x6663ec1),
+  (0x2b0000d,0xa3540e30080ad01),
+  (0x70000500002000020000200002,0x7047541)
+] (by decide +kernel)
+private theorem R561 : Kept primes factorialAt 561 569 :=
+  Kept.chunk 561 [
+  (0x110000b00003,0x90a56230692df81),
+  (0x11900002,0x6324f65),
+  (0x233,0x838a61),
+  (0x2f000030000200002,0x6087922),
+  (0x7100005,0x248f3410653ee83),
+  (0x11b00002,0x0),
+  (0x700003000030000300003,0x9089342),
+  (0x47000020000200002,0x634c21)
+] (by decide +kernel)
+private theorem R569 : Kept primes factorialAt 569 577 :=
+  Kept.chunk 569 [
+  (0x239,0x6ec8ba1),
+  (0x13000050000300002,0x0),
+  (0x23b,0x2dc08e1),
+  (0xd0000b0000200002,0x0),
+  (0xbf00003,0xaceb863),
+  (0x290000700002,0x24e5d0106434a2200516262),
+  (0x170000500005,0x8febc81002dfea1),
+  (0x300003000020000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R577 : Kept primes factorialAt 577 585 :=
+  Kept.chunk 577 [
+  (0x241,0xccad41),
+  (0x110001100002,0x38447c2),
+  (0xc100003,0x7d7f222),
+  (0x1d000050000200002,0x0),
+  (0x5300007,0x785330102fd2522),
+  (0x610000300002,0x20b2fa2),
+  (0x350000b,0x484ac8309cab882),
+  (0x49000020000200002,0x20de4c1)
+] (by decide +kernel)
+private theorem R585 : Kept primes factorialAt 585 593 :=
+  Kept.chunk 585 [
+  (0xd000050000300003,0xa9b576208588b61),
+  (0x12500002,0x0),
+  (0x24b,0x3dc7fe1),
+  (0x700007000030000200002,0x2c09988),
+  (0x1f00013,0x469972105389461),
+  (0x3b0000500002,0x0),
+  (0xc500003,0x8ee97c1),
+  (0x2500002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R593 : Kept primes factorialAt 593 601 :=
+  Kept.chunk 593 [
+  (0x251,0xacd87a1),
+  (0xb00003000030000300002,0x0),
+  (0x110000700005,0x1bf116107adc2a303c2d082090504a3),
+  (0x950000200002,0x0),
+  (0xc700003,0x321b125),
+  (0x170000d00002,0x34b2ee3),
+  (0x257,0x20f1521),
+  (0x50000500003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R601 : Kept primes factorialAt 601 609 :=
+  Kept.chunk 601 [
+  (0x259,0x2c6dbe1),
+  (0x2b0000700002,0xaac44c4),
+  (0x430000300003,0x51ecec2),
+  (0x970000200002,0x44ba9a1),
+  (0xb0000b00005,0x9532d440349bf61),
+  (0x650000300002,0x0),
+  (0x25f,0x50850e1),
+  (0x130000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R609 : Kept primes factorialAt 609 617 :=
+  Kept.chunk 609 [
+  (0x1d0000700003,0x1ea5fc1020fc402),
+  (0x3d0000500002,0x0),
+  (0x2f0000d,0x1bb3fe103b38621),
+  (0x1100003000030000200002,0x674b003),
+  (0x265,0x7ee08a1),
+  (0x13300002,0x0),
+  (0x290000500003,0x722a464060710a5),
+  (0xb00007000020000200002,0x2710622)
+] (by decide +kernel)
+private theorem R617 : Kept primes factorialAt 617 625 :=
+  Kept.chunk 617 [
+  (0x269,0xa793962),
+  (0x670000300002,0xa51dc22),
+  (0x26b,0x9e482a4),
+  (0x1f000050000200002,0x52ae381),
+  (0x17000030000300003,0xa1cd7c1),
+  (0x13700002,0x3144e81),
+  (0x5900007,0x6852e210904c52207c20a81),
+  (0xd0000300002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R625 : Kept primes factorialAt 625 633 :=
+  Kept.chunk 625 [
+  (0x5000050000500005,0x46d7b42),
+  (0x13900002,0x1131da1),
+  (0x130000b00003,0x54a05c100da3e23),
+  (0x9d0000200002,0x0),
+  (0x2500011,0x87b73a3069f6321),
+  (0x700005000030000300002,0x1b56043),
+  (0x277,0x433d383),
+  (0x4f000020000200002,0xae2e225)
+] (by decide +kernel)
+private theorem R633 : Kept primes factorialAt 633 641 :=
+  Kept.chunk 633 [
+  (0xd300003,0x46eb6a3),
+  (0x13d00002,0x0),
+  (0x7f00005,0x79122a50838ae05),
+  (0x35000030000200002,0x0),
+  (0xd0000700007,0x2bc19e3078b7861),
+  (0x1d0000b00002,0x0),
+  (0x470000300003,0x77c0e1),
+  (0x500002000020000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R641 : Kept primes factorialAt 641 649 :=
+  Kept.chunk 641 [
+  (0x281,0x8669bc6),
+  (0x6b0000300002,0x0),
+  (0x283,0x4c70701),
+  (0x17000070000200002,0x763cb61081561e1053a0aa1),
+  (0x2b0000500003,0xba24e3054c8983),
+  (0x130001100002,0x9856185),
+  (0x287,0x99a7be1),
+  (0x3000030000300003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R649 : Kept primes factorialAt 649 657 :=
+  Kept.chunk 649 [
+  (0x3b0000b,0x80ef61074e1e82),
+  (0xd000050000500002,0x0),
+  (0x1f0000700003,0x9f5a5a2045489a502217762),
+  (0xa30000200002,0x0),
+  (0x28d,0x8694aa2),
+  (0x6d0000300002,0x0),
+  (0x8300005,0xa1d2f8106918f64),
+  (0x2900002000020000200002,0x775c123)
+] (by decide +kernel)
+private theorem R657 : Kept primes factorialAt 657 665 :=
+  Kept.chunk 657 [
+  (0x490000300003,0x3deba61),
+  (0x2f0000700002,0x6385ea10a1004c10b1b7d41),
+  (0x293,0x4549081),
+  (0xb00005000030000200002,0x0),
+  (0x295,0x241b763),
+  (0x14b00002,0x0),
+  (0x110000d00003,0x581ee01005d8f82),
+  (0x53000020000200002,0x0)
+] (by decide +kernel)
+private theorem R665 : Kept primes factorialAt 665 673 :=
+  Kept.chunk 665 [
+  (0x130000700005,0x8080a820877dee10b36bc86),
+  (0x25000030000300002,0x0),
+  (0x1d00017,0x16ca4e101f7cf85),
+  (0xa70000200002,0x83ad0a2),
+  (0xdf00003,0x61a9601),
+  (0x430000500002,0x0),
+  (0x3d0000b,0x8b80381032fe183),
+  (0x7000030000200002000020000200002,0x6255c01)
+] (by decide +kernel)
+private theorem R673 : Kept primes factorialAt 673 681 :=
+  Kept.chunk 673 [
+  (0x2a1,0x757e461),
+  (0x15100002,0x70933e3),
+  (0x500005000030000300003,0xa938ca1),
+  (0xd0000d0000200002,0x0),
+  (0x2a5,0xa2a22a6),
+  (0x710000300002,0x9646104),
+  (0x6100007,0xd9bb2305c30c6108fe4a01),
+  (0x1100005000020000200002,0x52156a1)
+] (by decide +kernel)
+private theorem R681 : Kept primes factorialAt 681 689 :=
+  Kept.chunk 681 [
+  (0xe300003,0x2b109a8),
+  (0x1f0000b00002,0xb15e161),
+  (0x2ab,0xe8ed22),
+  (0x1300003000030000200002,0x0),
+  (0x8900005,0x6ea04306111122),
+  (0x7000070000700002,0x2ebc582),
+  (0xe500003,0x86bb9e1),
+  (0x2b00002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R689 : Kept primes factorialAt 689 697 :=
+  Kept.chunk 689 [
+  (0x350000d,0xb57e16209e7be42),
+  (0x17000050000300002,0x2a6cd02),
+  (0x2b3,0xaa110a1),
+  (0xad0000200002,0x0),
+  (0xb000070000300003,0x4393b2102a1c021),
+  (0x15b00002,0x0),
+  (0x8b00005,0xa04b7a20371a961),
+  (0x1d00003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R697 : Kept primes factorialAt 697 705 :=
+  Kept.chunk 697 [
+  (0x2900011,0xab362440b1fcfc2092b0821),
+  (0x15d00002,0x0),
+  (0xe900003,0x638d61),
+  (0x700005000050000200002,0x76055a2),
+  (0x2bd,0xadd77e1),
+  (0xd00003000030000300002,0x0),
+  (0x2500013,0x2da3ec108fb34a2),
+  (0xb000020000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R705 : Kept primes factorialAt 705 713 :=
+  Kept.chunk 705 [
+  (0x2f0000500003,0x911ad810065a201),
+  (0x16100002,0x2ca03a2),
+  (0x6500007,0x8b6d9410a2347a1),
+  (0x3b000030000200002,0x0),
+  (0x2c5,0xbb3fe1),
+  (0x470000500002,0x849be62),
+  (0x4f0000300003,0x6394be2),
+  (0x59000020000200002,0x1901c21)
+] (by decide +kernel)
+private theorem R713 : Kept primes factorialAt 713 721 :=
+  Kept.chunk 713 [
+  (0x1f00017,0x6cc954108ba176508d877a3),
+  (0x11000070000300002,0x87a0de203abaa6100d8d4e2),
+  (0xd0000b00005,0x293568103772f81065a6f03),
+  (0xb30000200002,0x0),
+  (0xef00003,0x4f034c1),
+  (0x16700002,0x27c33c4),
+  (0x2cf,0x8f691a8),
+  (0x5000030000300002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R721 : Kept primes factorialAt 721 729 :=
+  Kept.chunk 721 [
+  (0x6700007,0x1128823028be60108602343),
+  (0x130001300002,0x0),
+  (0xf100003,0xadd9361),
+  (0xb50000200002,0x0),
+  (0x1d0000500005,0x61314103c8de01),
+  (0xb0000b0000300002,0x0),
+  (0x2d7,0x7031be2),
+  (0xd00007000020000200002,0x43d5b81)
+] (by decide +kernel)
+private theorem R729 : Kept primes factorialAt 729 737 :=
+  Kept.chunk 729 [
+  (0x30000300003000030000300003,0x0),
+  (0x490000500002,0x5efa1e2),
+  (0x2b00011,0x4693da101d0f464),
+  (0x3d000030000200002,0x0),
+  (0x2dd,0x95b6803),
+  (0x16f00002,0x6c76ca1),
+  (0x7000070000500003,0x2666b63004441c1),
+  (0x170000200002000020000200002,0x1900be1)
+] (by decide +kernel)
+private theorem R737 : Kept primes factorialAt 737 745 :=
+  Kept.chunk 737 [
+  (0x430000b,0xa64cea3086c7f84),
+  (0x29000030000300002,0x868eec1),
+  (0x2e3,0x4b41981),
+  (0x25000050000200002,0x0),
+  (0x130000d00003,0x9549742084ff1a1),
+  (0x350000700002,0x5271741),
+  (0x2e7,0x25c4221),
+  (0x1f00003000020000200002,0x94f2f22)
+] (by decide +kernel)
+private theorem R745 : Kept primes factorialAt 745 753 :=
+  Kept.chunk 745 [
+  (0x9500005,0x9f8602405f921e1),
+  (0x17500002,0x0),
+  (0x530000300003,0x937e661),
+  (0x110000b0000200002,0x1fc54e2),
+  (0x6b00007,0x5bef921082da7a1),
+  (0x500005000050000300002,0x0),
+  (0x2ef,0xa9490a1),
+  (0x2f00002000020000200002,0xb0006c1)
+] (by decide +kernel)
+private theorem R753 : Kept primes factorialAt 753 761 :=
+  Kept.chunk 753 [
+  (0xfb00003,0x359fe1),
+  (0x1d0000d00002,0x0),
+  (0x9700005,0x264468a04814382),
+  (0x70000300003000030000200002,0x9f44f82),
+  (0x2f5,0x4a745a1),
+  (0x17b00002,0x0),
+  (0x170000b00003,0xb6be3a1002905c3),
+  (0x1300005000020000200002,0x0)
+] (by decide +kernel)
+private theorem R761 : Kept primes factorialAt 761 769 :=
+  Kept.chunk 761 [
+  (0x2f9,0x30789a7),
+  (0x7f0000300002,0x53fa21),
+  (0x6d00007,0x8fdc2c1088deee1),
+  (0xbf0000200002,0x976f5e2),
+  (0x11000050000300003,0xa8e188206624ae1),
+  (0x17f00002,0x6a4d0a7),
+  (0x3b0000d,0xfbbfe109ce2d21),
+  (0x30000200002000020000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R769 : Kept primes factorialAt 769 777 :=
+  Kept.chunk 769 [
+  (0x301,0x8248983),
+  (0xb000070000500002,0xa6d5c02),
+  (0x10100003,0x730c763),
+  (0xc10000200002,0x6470f81),
+  (0x305,0x2cfdec5),
+  (0x2b000030000300002,0x0),
+  (0x1f0000500005,0x4809d610623fe22),
+  (0x61000020000200002,0x7082cc2)
+] (by decide +kernel)
+private theorem R777 : Kept primes factorialAt 777 785 :=
+  Kept.chunk 777 [
+  (0x250000700003,0x1509b820506b7e1),
+  (0x18500002,0x0),
+  (0x2900013,0x883d04307749481),
+  (0xd00005000030000200002,0x0),
+  (0x470000b,0x9c7934108e93601),
+  (0x170001100002,0x200b640488abe10910c1a1),
+  (0x1d000030000300003,0x66db863),
+  (0x70000700002000020000200002,0x45b0d25)
+] (by decide +kernel)
+private theorem R785 : Kept primes factorialAt 785 793 :=
+  Kept.chunk 785 [
+  (0x9d00005,0xa6dbae307140262),
+  (0x830000300002,0x0),
+  (0x313,0x35eda44),
+  (0xc50000200002,0x0),
+  (0x10700003,0x1c77443),
+  (0x4f0000500002,0x10ea261),
+  (0x7100007,0x284dfa1030c38a2083b8cc1),
+  (0xb0000300003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R793 : Kept primes factorialAt 793 801 :=
+  Kept.chunk 793 [
+  (0x3d0000d,0xa6ed5e108276de1),
+  (0x18d00002,0x0),
+  (0x350000500003,0x8ad6c810aa65b82),
+  (0xc70000200002,0x854f8e1),
+  (0x31d,0x9b458a1),
+  (0x13000070000300002,0x4f4b6e1),
+  (0x2f00011,0x5c0c8860661d681017ecbe5),
+  (0x5000050000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R801 : Kept primes factorialAt 801 809 :=
+  Kept.chunk 801 [
+  (0x590000300003,0xb19c8a1),
+  (0x19100002,0x4aeb601),
+  (0x490000b,0x2bae203061d6a81),
+  (0x43000030000200002,0x0),
+  (0x170000700005,0x47fef22073b4484074ceac2032a6d82),
+  (0x1f0000d00002,0x268b42),
+  (0x10d00003,0x4ba6c23),
+  (0x65000020000200002,0x0)
+] (by decide +kernel)
+private theorem R809 : Kept primes factorialAt 809 817 :=
+  Kept.chunk 809 [
+  (0x329,0xa7bf6c7),
+  (0x50000300003000030000300002,0x0),
+  (0x32b,0x76598a1),
+  (0x1d000070000200002,0x2253dc4),
+  (0x10f00003,0x3153c62),
+  (0x250000b00002,0x0),
+  (0xa300005,0x6ef51610042cec1),
+  (0x110000300002000020000200002,0xaca55a7)
+] (by decide +kernel)
+private theorem R817 : Kept primes factorialAt 817 825 :=
+  Kept.chunk 817 [
+  (0x2b00013,0x20ff4030b41c5a1),
+  (0x19900002,0x81dca02),
+  (0xd000070000300003,0x237a8a400fc4643),
+  (0x29000050000200002,0x1a4b7c1),
+  (0x335,0xa2a02e1),
+  (0x890000300002,0x78ae9a2),
+  (0x337,0x7f2bba1),
+  (0x67000020000200002,0x7c2e21)
+] (by decide +kernel)
+private theorem R825 : Kept primes factorialAt 825 833 :=
+  Kept.chunk 825 [
+  (0xb000050000500003,0x28b3b8306da5782),
+  (0x3b0000700002,0x48ffba3),
+  (0x33b,0x77101e3),
+  (0x1700003000030000200002,0x350ed63),
+  (0x33d,0xd74041),
+  (0x530000500002,0x0),
+  (0x11500003,0x63efc1),
+  (0xd000020000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R833 : Kept primes factorialAt 833 841 :=
+  Kept.chunk 833 [
+  (0x110000700007,0xaeffb81013aaea2087b6dc2),
+  (0x8b0000300002,0x0),
+  (0xa700005,0xe5626209b30223),
+  (0x130000b0000200002,0x0),
+  (0x1f000030000300003,0x105f4e1),
+  (0x1a300002,0x0),
+  (0x347,0x57fd462),
+  (0x70000500003000020000200002,0x8e894a1)
+] (by decide +kernel)
+private theorem R841 : Kept primes factorialAt 841 849 :=
+  Kept.chunk 841 [
+  (0x1d0001d,0x10ad624),
+  (0x1a500002,0x0),
+  (0x11900003,0x8f9a783),
+  (0xd30000200002,0x0),
+  (0xd0000d00005,0x30591210437ccc2),
+  (0x2f000030000300002,0x911a1a3),
+  (0xb0000b00007,0x41017820afc3846),
+  (0x3500002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R849 : Kept primes factorialAt 849 857 :=
+  Kept.chunk 849 [
+  (0x11b00003,0xb551222),
+  (0x11000050000500002,0xb098dc2),
+  (0x2500017,0x7964302079b6181),
+  (0x47000030000200002,0x5c34861),
+  (0x355,0xaae15e1),
+  (0x3d0000700002,0xa230141),
+  (0x13000050000300003,0x97f1e6104c08c02),
+  (0x6b000020000200002,0x0)
+] (by decide +kernel)
+private theorem R857 : Kept primes factorialAt 857 865 :=
+  Kept.chunk 857 [
+  (0x359,0xd6101),
+  (0xd0000b0000300002,0x0),
+  (0x35b,0xab34cc1),
+  (0x2b000050000200002,0x0),
+  (0x290000700003,0xa0c27c10a8e3a61043d8321),
+  (0x1af00002,0x7c04b42),
+  (0x35f,0x2a48a81),
+  (0x300003000030000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R865 : Kept primes factorialAt 865 873 :=
+  Kept.chunk 865 [
+  (0xad00005,0x4db27a1078ec702),
+  (0x1b100002,0x1d59da6),
+  (0x110001100003,0x6c328a1),
+  (0x1f000070000200002,0x90882203c2d04308586061),
+  (0x4f0000b,0x170902106e2c7a1),
+  (0x1d000050000300002,0x0),
+  (0x430000d,0x82fb7c20115bb04),
+  (0x6d000020000200002,0x0)
+] (by decide +kernel)
+private theorem R873 : Kept primes factorialAt 873 881 :=
+  Kept.chunk 873 [
+  (0x610000300003,0x6505c02),
+  (0x170001300002,0x13ce3a1),
+  (0x7000050000500005,0x3b5a242002c8981),
+  (0x49000030000200002,0x1995da4),
+  (0x36d,0x9e7fe84),
+  (0x1b700002,0x6a82b63),
+  (0x12500003,0x29a35a2),
+  (0xb0000500002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R881 : Kept primes factorialAt 881 889 :=
+  Kept.chunk 881 [
+  (0x371,0x5985723),
+  (0x700007000030000300002,0xc6b862),
+  (0x373,0x8b47281),
+  (0x110000d0000200002,0x86d0a01),
+  (0x3b0000500003,0x70657630249d321),
+  (0x1bb00002,0x0),
+  (0x377,0x15228c3),
+  (0x2500003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R889 : Kept primes factorialAt 889 897 :=
+  Kept.chunk 889 [
+  (0x7f00007,0x710a6030b4fefa201695a41),
+  (0x590000500002,0x7848ae3),
+  (0xb00003000030000300003,0x5eb8be1),
+  (0xdf0000200002,0x531c641),
+  (0x2f00013,0x3a5db81001d6aa2),
+  (0x950000300002,0x0),
+  (0xb300005,0xa768e0107248b62),
+  (0x700002000020000200002000020000200002,0x820a3a4)
+] (by decide +kernel)
+private theorem R897 : Kept primes factorialAt 897 905 :=
+  Kept.chunk 897 [
+  (0x170000d00003,0x3f78ba10a09ab03),
+  (0x1c100002,0xa2f5044),
+  (0x1f0001d,0x73d3621097de321),
+  (0x50000500003000030000200002,0x0),
+  (0x3500011,0x88ba3c309e81561),
+  (0x290000b00002,0x46f5aa1),
+  (0x2b0000700003,0xa48410207bcb781),
+  (0x71000020000200002,0x36d71c1)
+] (by decide +kernel)
+private theorem R905 : Kept primes factorialAt 905 913 :=
+  Kept.chunk 905 [
+  (0xb500005,0xa63096402bb22e1),
+  (0x970000300002,0xa11ae01),
+  (0x38b,0x34e3241),
+  (0xe30000200002,0x0),
+  (0x650000300003,0xa5aa3c1),
+  (0xd000070000500002,0x5b6d662),
+  (0x38f,0x7fe3a01),
+  (0x130000300002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R913 : Kept primes factorialAt 913 921 :=
+  Kept.chunk 913 [
+  (0x530000b,0x2ab2b0302da9963),
+  (0x1c900002,0x433882),
+  (0x3d0000500003,0x8c7bca103047702),
+  (0xe50000200002,0x0),
+  (0x8300007,0x26af722089c13e5),
+  (0x1100003000030000300002,0x8a36ba6),
+  (0x397,0x25bdd41),
+  (0x1700005000020000200002,0x99d2644)
+] (by decide +kernel)
+private theorem R921 : Kept primes factorialAt 921 929 :=
+  Kept.chunk 921 [
+  (0x13300003,0xb3d5be1),
+  (0x1cd00002,0x0),
+  (0x470000d,0x921024107539e41),
+  (0xb00007000030000200002,0x90782e2),
+  (0x250000500005,0x82848c2038b2d63),
+  (0x1cf00002,0x5140501),
+  (0x670000300003,0xd074e5),
+  (0x1d0000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R929 : Kept primes factorialAt 929 937 :=
+  Kept.chunk 929 [
+  (0x3a1,0x94f4941),
+  (0x1f000050000300002,0x4559a2),
+  (0x130000700007,0x1c1768308235ce7),
+  (0xe90000200002,0x7e348c2),
+  (0x13700003,0x89ff801),
+  (0x1d300002,0x0),
+  (0x110000b00005,0x23e30010715a44201a1d162),
+  (0xd0000300003000020000200002,0x0)
+] (by decide +kernel)
+private theorem R937 : Kept primes factorialAt 937 945 :=
+  Kept.chunk 937 [
+  (0x3a9,0xa7a4aa1),
+  (0x430000700002,0x4fed4e1),
+  (0x13900003,0xcb2922),
+  (0x2f000050000200002,0xa8ce181),
+  (0x3ad,0x1862ea1),
+  (0x9d0000300002,0x0),
+  (0x2900017,0x92e46230139a4410734e302),
+  (0x3b00002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R945 : Kept primes factorialAt 945 953 :=
+  Kept.chunk 945 [
+  (0x700005000030000300003,0x84bc5420655e5e1),
+  (0x2b0000b00002,0x0),
+  (0x3b3,0x3a9c3a1),
+  (0x4f000030000200002,0x63b5482),
+  (0x490000d,0xa30e54305d18e41),
+  (0x13000050000500002,0x0),
+  (0x13d00003,0x1b8c584),
+  (0x1100007000020000200002,0xa97930102f8564101f0db22)
+] (by decide +kernel)
+private theorem R953 : Kept primes factorialAt 953 961 :=
+  Kept.chunk 953 [
+  (0x3b9,0x5231181),
+  (0x35000030000300002,0x0),
+  (0xbf00005,0x1228ba10adc41c3),
+  (0xef0000200002,0x89c8c01),
+  (0x1d0000b00003,0x36aae01090c84c1),
+  (0x1df00002,0x5370e41),
+  (0x8900007,0x2fe390106684fc504ec9de2),
+  (0x500003000020000200002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R961 : Kept primes factorialAt 961 969 :=
+  Kept.chunk 961 [
+  (0x1f0001f,0x979a121),
+  (0x250000d00002,0x0),
+  (0x6b0000300003,0xa18a721),
+  (0xf10000200002,0x3df5a41),
+  (0xc100005,0x51a0b0404622543),
+  (0x17000070000300002,0x1ac4f61051d02220ad13ccb),
+  (0x3c7,0xa885821),
+  (0xb0000b000020000200002,0x0)
+] (by decide +kernel)
+private theorem R969 : Kept primes factorialAt 969 977 :=
+  Kept.chunk 969 [
+  (0x130001100003,0x722f5a1080226a3),
+  (0x610000500002,0x8037804),
+  (0x3cb,0x52e3c3),
+  (0x3000030000300003000030000200002,0x0),
+  (0x8b00007,0x30c36240854c841),
+  (0x1e700002,0xb03e2c1),
+  (0xd000050000500003,0x4af541011a2cc4),
+  (0x3d00002000020000200002,0x0)
+] (by decide +kernel)
+private theorem R977 : Kept primes factorialAt 977 985 :=
+  Kept.chunk 977 [
+  (0x3d1,0x33a2b61),
+  (0xa30000300002,0x0),
+  (0x590000b,0xb51d24102de25a1),
+  (0x700007000050000200002,0x9d21361),
+  (0x6d0000300003,0x7452081),
+  (0x1eb00002,0x0),
+  (0x3d7,0x16183a2),
+  (0x2900003000020000200002,0xa0979a1)
+] (by decide +kernel)
+private theorem R985 : Kept primes factorialAt 985 993 :=
+  Kept.chunk 985 [
+  (0xc500005,0xa67fba2008b8763),
+  (0x1d0001100002,0x661db81),
+  (0x2f0000700003,0x1a49d84015e79820b3126c1),
+  (0x130000d0000200002,0x0),
+  (0x2b00017,0x7dd4b6107e4c7a2),
+  (0xb00005000030000300002,0x0),
+  (0x3df,0x9163443),
+  (0x1f0000200002000020000200002,0x1922c43)
+] (by decide +kernel)
+private theorem R993 : Kept primes factorialAt 993 1001 :=
+  Kept.chunk 993 [
+  (0x14b00003,0xac80ee4),
+  (0x470000700002,0x4b29ec20384b4210b214a64),
+  (0xc700005,0x7af74230699be41),
+  (0x53000030000200002,0x0),
+  (0x3e5,0x318da3),
+  (0x1f300002,0x0),
+  (0x25000030000300003,0x3471761),
+  (0x50000500005000020000200002,0x0)
+] (by decide +kernel)
+private theorem R1001 : Kept primes factorialAt 1001 1009 :=
+  Kept.chunk 1001 [
+  (0xd0000b00007,0xc0e42104fc1bc303e6c321),
+  (0xa70000300002,0xb437587),
+  (0x3b00011,0x8af8c63017e9bc1),
+  (0xfb0000200002,0x0),
+  (0x430000500003,0x1a95701026ae346),
+  (0x1f700002,0x4523c61),
+  (0x3500013,0x3be1f8100c7cdc1),
+  (0x7000030000300002000020000200002,0x93bbe84)
+] (by decide +kernel)
+private theorem R1009 : Kept primes factorialAt 1009 1017 :=
+  Kept.chunk 1009 [
+  (0x3f1,0x9c4dd45),
+  (0x650000500002,0x0),
+  (0x15100003,0xb55d7c6),
+  (0x170000b0000200002,0x8a01781),
+  (0x3f5,0xe79e41),
+  (0xd0000d0000300002,0x0),
+  (0x1d0000700005,0x68c5ba104639e61079ed5a1),
+  (0x7f000020000200002,0x28b4503)
+] (by decide +kernel)
+private theorem R1017 : Kept primes factorialAt 1017 1025 :=
+  Kept.chunk 1017 [
+  (0x710000300003,0x9e51a3),
+  (0x1fd00002,0x0),
+  (0x3fb,0x5afb847),
+  (0x1100005000030000200002,0x38c0501),
+  (0x3fd,0xa120363),
+  (0x490000700002,0x67d94410abda1e103287da1),
+  (0x1f0000b00003,0xa5c424104ea3703),
+  (0x2000020000200002000020000200002000020000200002,0x0)
+] (by decide +kernel)
+theorem K000001 : Kept primes factorialAt 1 1025 := (Kept.join (Kept.join (Kept.join (Kept.join (Kept.join (Kept.join (Kept.join R1 R9) (Kept.join R17 R25)) (Kept.join (Kept.join R33 R41) (Kept.join R49 R57))) (Kept.join (Kept.join (Kept.join R65 R73) (Kept.join R81 R89)) (Kept.join (Kept.join R97 R105) (Kept.join R113 R121)))) (Kept.join (Kept.join (Kept.join (Kept.join R129 R137) (Kept.join R145 R153)) (Kept.join (Kept.join R161 R169) (Kept.join R177 R185))) (Kept.join (Kept.join (Kept.join R193 R201) (Kept.join R209 R217)) (Kept.join (Kept.join R225 R233) (Kept.join R241 R249))))) (Kept.join (Kept.join (Kept.join (Kept.join (Kept.join R257 R265) (Kept.join R273 R281)) (Kept.join (Kept.join R289 R297) (Kept.join R305 R313))) (Kept.join (Kept.join (Kept.join R321 R329) (Kept.join R337 R345)) (Kept.join (Kept.join R353 R361) (Kept.join R369 R377)))) (Kept.join (Kept.join (Kept.join (Kept.join R385 R393) (Kept.join R401 R409)) (Kept.join (Kept.join R417 R425) (Kept.join R433 R441))) (Kept.join (Kept.join (Kept.join R449 R457) (Kept.join R465 R473)) (Kept.join (Kept.join R481 R489) (Kept.join R497 R505)))))) (Kept.join (Kept.join (Kept.join (Kept.join (Kept.join (Kept.join R513 R521) (Kept.join R529 R537)) (Kept.join (Kept.join R545 R553) (Kept.join R561 R569))) (Kept.join (Kept.join (Kept.join R577 R585) (Kept.join R593 R601)) (Kept.join (Kept.join R609 R617) (Kept.join R625 R633)))) (Kept.join (Kept.join (Kept.join (Kept.join R641 R649) (Kept.join R657 R665)) (Kept.join (Kept.join R673 R681) (Kept.join R689 R697))) (Kept.join (Kept.join (Kept.join R705 R713) (Kept.join R721 R729)) (Kept.join (Kept.join R737 R745) (Kept.join R753 R761))))) (Kept.join (Kept.join (Kept.join (Kept.join (Kept.join R769 R777) (Kept.join R785 R793)) (Kept.join (Kept.join R801 R809) (Kept.join R817 R825))) (Kept.join (Kept.join (Kept.join R833 R841) (Kept.join R849 R857)) (Kept.join (Kept.join R865 R873) (Kept.join R881 R889)))) (Kept.join (Kept.join (Kept.join (Kept.join R897 R905) (Kept.join R913 R921)) (Kept.join (Kept.join R929 R937) (Kept.join R945 R953))) (Kept.join (Kept.join (Kept.join R961 R969) (Kept.join R977 R985)) (Kept.join (Kept.join R993 R1001) (Kept.join R1009 R1017)))))))
+
+end GaussOddKernelGenerated

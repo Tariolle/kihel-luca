@@ -1,1 +1,0 @@
-'OAI.NumberTheory.Beal.Cyclic.Kihel.GapTwo.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

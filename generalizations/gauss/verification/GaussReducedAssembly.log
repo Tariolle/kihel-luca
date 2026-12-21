@@ -1,1 +1,0 @@
-'KihelGauss.finiteInputs_of_reduced_covers' depends on axioms: [propext, Classical.choice, Quot.sound]

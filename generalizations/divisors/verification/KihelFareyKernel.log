@@ -1,1 +1,0 @@
-'KihelFarey.Gap.sound' depends on axioms: [propext, Quot.sound]

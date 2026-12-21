@@ -1,9 +1,0 @@
-.literal/src/KihelDivisorsSetup.lean:89:32: warning: Unused tactic linter: `<;>` can be replaced with `;`.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-.literal/src/KihelDivisorsSetup.lean:89:32: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-'KihelDivisors.quotient_factorization_off_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KihelDivisors.prime_dvd_T' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KihelDivisors.quotient_split_square' depends on axioms: [propext, Classical.choice, Quot.sound]
