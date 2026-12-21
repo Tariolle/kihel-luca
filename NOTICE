@@ -1,0 +1,37 @@
+Lean Proofs of Two Generalizations of the Brocard–Ramanujan Conjecture
+Copyright 2026 Florent Tariolle
+
+The original proof code in this repository is licensed under the Apache
+License, Version 2.0 (see LICENSE). It was developed with AI agents; see
+README.md and the automation section of formalization.yaml.
+
+This repository also contains the third-party material described below.
+Each part keeps its own copyright and licence notices.
+
+OAI/
+  The OAI/ tree is the 806-file transitive source subset of
+  https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean
+  licensed under the Apache License, Version 2.0. A copy of that licence
+  is in provenance/OpenAI-Math-Apache-2.0.txt, and the upstream Git blob
+  hashes are recorded in provenance/oai-blobs.txt. Copyright and licence
+  headers in these files, including those that credit Mathlib
+  contributors, are kept unchanged.
+
+  43 of these files were changed for Lean v4.36.0 and Mathlib v4.36.0
+  (with proof and import updates only), as packaged in
+  https://github.com/Tariolle/brocard-ramanujan/tree/064826230832ae3fdbad50cc0b242df1a528839b.
+  The complete diff is provenance/oai-port-v4.36.0.patch.
+
+LowJets.lean, HeightBridge.lean, PrimeBook.lean, Erdos398Pure.lean, BrocardKernel/
+  From https://github.com/Tariolle/brocard-ramanujan/tree/064826230832ae3fdbad50cc0b242df1a528839b
+  (Copyright 2026 Florent Tariolle, Apache-2.0).
+
+Lake dependencies
+  Mathlib and the other packages pinned in lake-manifest.json are fetched
+  at build time. They are not part of this repository and remain under
+  their own licences.
+
+Paper
+  The accompanying paper (notes/brocard-generalizations.tex and
+  notes/brocard-generalizations.pdf on main) is not included in this branch
+  and is not covered by LICENSE or this notice.

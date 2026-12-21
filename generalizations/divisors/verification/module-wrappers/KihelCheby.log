@@ -1,3 +1,0 @@
-'Kihel.Cheby.T_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Kihel.Cheby.psi_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Kihel.Cheby.psi_upper' depends on axioms: [propext, Classical.choice, Quot.sound]

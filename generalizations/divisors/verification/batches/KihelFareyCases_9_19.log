@@ -1,8 +1,0 @@
-'KihelFarey.exclude_11' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KihelFarey.exclude_13' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KihelFarey.exclude_14' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KihelFarey.exclude_15' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KihelFarey.exclude_16' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KihelFarey.exclude_17' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KihelFarey.exclude_18' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KihelFarey.band_9_19' depends on axioms: [propext, Classical.choice, Quot.sound]

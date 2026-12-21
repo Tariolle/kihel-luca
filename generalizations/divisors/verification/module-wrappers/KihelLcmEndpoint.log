@@ -1,2 +1,0 @@
-'KihelDivisors.L_ge_8000' depends on axioms: [propext, Classical.choice, Quot.sound]
-'KihelDivisors.L_ge_40000' depends on axioms: [propext, Classical.choice, Quot.sound]

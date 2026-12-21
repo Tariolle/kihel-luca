@@ -1,0 +1,105 @@
+version: "v0.4"
+project:
+  name: "Factorial Divisor-Quotient Generalization of Brocard–Ramanujan (Kihel–Luca Equation (9))"
+  description: >-
+    Unconditional Lean 4 proof of the complete two-parameter classification of
+    factorial divisor quotients n!/Q + 1 = y² for positive integers n, Q with
+    Q | T(n) = ∏_{d|n} d and y ∈ ℕ, showing that exactly nine triples satisfy
+    the equation. Specializing Q = T(n) resolves equation (9) of Kihel and
+    Luca (2008). Analytically, weighted spectral height inequalities at gap 1
+    are combined with self-contained Chebyshev and least-common-multiple
+    estimates to prove n < 8000; the remaining range is discharged inside the
+    Lean kernel via exact Farey-interval certificates over squarefree divisor
+    cores.
+  authors: ["Florent Tariolle"]
+  responsible_maintainers: ["Florent Tariolle"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT", "cs.LO"]
+  msc2020: ["11D61", "11Y50", "68V20"]
+sources:
+  - title: "Lean Proofs of Two Generalizations of the Brocard–Ramanujan Conjecture"
+    authors: ["Florent Tariolle"]
+    type: "paper"
+    location: "https://github.com/Tariolle/kihel-luca/blob/44f4bc5/notes/brocard-generalizations.pdf"
+    relationship: "formalizes"
+    note: >-
+      Accompanying paper (Theorem 1 and Corollary 1), also archived at
+      https://doi.org/10.5281/zenodo.25448144.
+  - title: "Variants of the Brocard–Ramanujan equation"
+    authors: ["Omar Kihel", "Florian Luca"]
+    type: "paper"
+    location: "https://doi.org/10.7146/math.scand.a-15058"
+    relationship: "background"
+    note: "Introduced equation (9), resolved unconditionally here."
+related_formalizations:
+  - id: "https://github.com/Tariolle/kihel-luca/tree/44f4bc5"
+    relationship: "adapts"
+    note: >-
+      Source repository containing the paper, certificate generators, replay
+      scripts, and SHA-256 manifests. This branch materializes the divisor-quotient
+      proof into a self-contained Lake package on Lean v4.36.0 with Mathlib v4.36.0.
+  - id: "https://github.com/Tariolle/brocard-ramanujan/tree/064826230832ae3fdbad50cc0b242df1a528839b"
+    relationship: "builds-on"
+    note: >-
+      Provides the Lean v4.36.0 port of the OpenAI Math spectral-bound subset
+      (OAI/), LowJets, HeightBridge, and PrimeBook.
+  - id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean"
+    relationship: "builds-on"
+    note: >-
+      Upstream cyclic spectral inequality (OAI/), ported to Lean v4.36.0 as
+      recorded in provenance/oai-port-v4.36.0.patch.
+status:
+  scope: "Exact unconditional classification over natural numbers with no upper bound hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: >-
+        Collaborating agents identified equation (9) of Kihel and Luca (2008),
+        proposed the two-parameter divisor-quotient family, developed the
+        analytic reduction and Farey-interval certificate strategy, and
+        implemented the Lean 4 formalization.
+      cost:
+        wall_time: "Several days of research; aggregate inference time not tracked"
+        spend_usd: "not tracked"
+        hardware: "Cloud and local computers"
+      prompting_notes: >-
+        Florent Tariolle initiated and directed the project, asking whether
+        the spectral method from the Brocard–Ramanujan proof could be
+        extended to open generalizations in the literature.
+  spend_usd: "not tracked"
+  notes: >-
+    The upstream OpenAI Math formalization and the brocard-ramanujan Lean
+    v4.36.0 port are distinct from the project-specific formalization agents.
+fidelity:
+  divergences: >-
+    No change in the mathematical statements. The sole intentional sorries
+    are in the separate statement file Challenge.lean. Legacy non-module
+    analytic files carry storage-only module headers without altering any
+    definition or proof term.
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: >-
+    Built and verified on Lean v4.36.0 with Mathlib v4.36.0; all declarations
+    depend solely on propext, Classical.choice, and Quot.sound. This is not
+    human peer review.
+alignment:
+  namespace: "KihelDivisors"
+  statements:
+    - source: "Factorial divisor-quotient classification (Theorem 1)"
+      lean: "KihelDivisors.classification"
+      module: "Solution"
+      status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
+      note: "Exact division n! / Q in Nat (since Q | T(n) | n!)."
+    - source: "Kihel–Luca equation (9) (Corollary 1)"
+      lean: "KihelDivisors.kihel_luca_9"
+      module: "Solution"
+      status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
+      note: "Product of non-divisors of n in {1, ..., n} plus 1 is a square iff n in {4, 5}."
+acknowledgements: "OpenAI Math, the Lean and Mathlib communities."
