@@ -29,13 +29,13 @@ sources:
   - title: "Variants of the Brocard–Ramanujan equation"
     authors: ["Omar Kihel", "Florian Luca"]
     type: "paper"
-    location: "https://doi.org/10.7146/math.scand.a-15058"
+    location: "https://doi.org/10.5802/jtnb.631"
     relationship: "background"
     note: "Introduced equation (10), resolved unconditionally here."
-  - title: "Some observations on the Diophantine equation x!! + A = y²"
+  - title: "Some observations on the Diophantine equation y² = x! + A and related results"
     authors: ["Maciej Ulas"]
     type: "paper"
-    location: "https://doi.org/10.1017/S0004972711003285"
+    location: "https://doi.org/10.1017/S0004972712000512"
     relationship: "background"
     note: "Studied x!! + A = y²; odd case resolved by KihelGauss.odd_double_factorial."
 related_formalizations:
@@ -101,7 +101,7 @@ alignment:
       module: "Solution"
       status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
       note: "Unconditional for all positive n, d with d | n."
-    - source: "Kihel–Luca equation (10) (Corollary 3(2))"
+    - source: "Kihel–Luca equation (10) (Corollary 3(3))"
       lean: "KihelGauss.kihel_luca_10"
       module: "Solution"
       status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
