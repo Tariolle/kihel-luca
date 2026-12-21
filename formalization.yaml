@@ -24,12 +24,12 @@ sources:
     location: "https://github.com/Tariolle/kihel-luca/blob/44f4bc5/notes/brocard-generalizations.pdf"
     relationship: "formalizes"
     note: >-
-      Accompanying paper (Theorem 1 and Corollary 1), also archived at
+      Accompanying paper (Theorem 1 and Corollary 3(2)), also archived at
       https://doi.org/10.5281/zenodo.25448144.
   - title: "Variants of the Brocard–Ramanujan equation"
     authors: ["Omar Kihel", "Florian Luca"]
     type: "paper"
-    location: "https://doi.org/10.7146/math.scand.a-15058"
+    location: "https://doi.org/10.5802/jtnb.631"
     relationship: "background"
     note: "Introduced equation (9), resolved unconditionally here."
 related_formalizations:
@@ -97,7 +97,7 @@ alignment:
       module: "Solution"
       status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
       note: "Exact division n! / Q in Nat (since Q | T(n) | n!)."
-    - source: "Kihel–Luca equation (9) (Corollary 1)"
+    - source: "Kihel–Luca equation (9) (Corollary 3(2))"
       lean: "KihelDivisors.kihel_luca_9"
       module: "Solution"
       status: "Proved on Lean v4.36.0 with Mathlib v4.36.0"
