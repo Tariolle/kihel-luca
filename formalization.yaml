@@ -21,7 +21,7 @@ sources:
   - title: "Lean Proofs of Two Generalizations of the Brocard–Ramanujan Conjecture"
     authors: ["Florent Tariolle"]
     type: "paper"
-    location: "https://github.com/Tariolle/kihel-luca/blob/44f4bc5/notes/brocard-generalizations.pdf"
+    location: "https://arxiv.org/abs/2612.33466"
     relationship: "formalizes"
     note: >-
       Accompanying paper (Theorem 1 and Corollary 3(2)), also archived at
