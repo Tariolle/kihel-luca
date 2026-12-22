@@ -1,69 +1,130 @@
 # Lean Proofs of Two Generalizations of the Brocard–Ramanujan Conjecture
 
-[![DOI (Generalizations v2.0.0)](https://zenodo.org/badge/DOI/10.5281/zenodo.25448144.svg)](https://doi.org/10.5281/zenodo.25448144)
-[![DOI (Equations 9–10)](https://zenodo.org/badge/DOI/10.5281/zenodo.25425632.svg)](https://doi.org/10.5281/zenodo.25425632)
+<p align="center">
+  <b>[ <a href="https://arxiv.org/abs/2612.33466">arXiv</a> | <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000104">Palomar</a> | <a href="https://doi.org/10.5281/zenodo.25448144">Zenodo</a> ]</b>
+</p>
 
-**Paper:** [PDF](notes/brocard-generalizations.pdf) · [LaTeX source](notes/brocard-generalizations.tex) · [Bibliography](notes/brocard-generalizations.bib)
+`n! + 1` is a square exactly when `n` is 4, 5 or 7 ([previous paper](https://github.com/Tariolle/brocard-ramanujan)). This repository solves two families of equations obtained by removing factors from `n!`.
 
-Unconditional, kernel-checked Lean 4 classifications for two two-parameter generalizations of the Brocard–Ramanujan conjecture that resolve equations (9) and (10) of O. Kihel and F. Luca, [*Variants of the Brocard–Ramanujan equation* (2008), p. 362](https://www.numdam.org/item/10.5802/jtnb.631.pdf#page=11), as well as the odd double-factorial equation $(2m-1)!! + 1 = y^2$ (M. Ulas, 2012), together with the earlier standalone formalizations of equations (9) and (10).
+**Divisor quotients.** Let `T(n)` be the product of the divisors of `n`. For `n ≥ 1` and `Q ∣ T(n)`, **`n!/Q + 1 = y²` has exactly nine solutions `(n, Q, y)`.**
 
-## Main results
+```lean
+theorem KihelDivisors.classification (n Q y : ℕ) (hn : 0 < n) (hQ : 0 < Q)
+    (hd : Q ∣ ∏ d ∈ n.divisors, d) :
+    n.factorial / Q + 1 = y ^ 2 ↔
+      (n = 4 ∧ Q = 1 ∧ y = 5) ∨ (n = 4 ∧ Q = 8 ∧ y = 2) ∨
+      (n = 5 ∧ Q = 1 ∧ y = 11) ∨ (n = 5 ∧ Q = 5 ∧ y = 5) ∨
+      (n = 6 ∧ Q = 2 ∧ y = 19) ∨ (n = 6 ∧ Q = 6 ∧ y = 11) ∨
+      (n = 6 ∧ Q = 9 ∧ y = 9) ∨ (n = 7 ∧ Q = 1 ∧ y = 71) ∨
+      (n = 8 ∧ Q = 8 ∧ y = 71)
+```
 
-| Family | Equation | Complete solution set | Lean theorem | Verification log |
-| --- | --- | --- | --- | --- |
-| **Factorial divisor quotients** | $\frac{n!}{Q} + 1 = y^2$, $n \ge 1$, $Q \mid T(n) := \prod_{d \mid n} d$ | $(4,1,5),\,(4,8,2),\,(5,1,11),\,(5,5,5),\,(6,2,19),\,(6,6,11),\,(6,9,9),\,(7,1,71),\,(8,8,71)$ | [`KihelDivisors.classification`](generalizations/divisors/KihelFareyLiteral.lean) | [`CheckKihelFareyLiteral.log`](generalizations/divisors/verification/CheckKihelFareyLiteral.log) |
-| **Gauss factorials** | $G(n,d) + 1 = y^2$, $n \ge 1$, $d \mid n$, $G(n,d) := \prod_{\substack{1 \le k \le n \\ \gcd(k,d)=1}} k$ | $(4,1,5),\,(4,2,2),\,(4,4,2),\,(5,1,11),\,(5,5,5),\,(6,2,4),\,(7,1,71)$ | [`KihelGauss.classification`](generalizations/gauss/KihelGauss.lean) | [`check-axioms.log`](generalizations/gauss/verification/check-axioms.log) |
-| **Kihel–Luca (9)** (standalone) | $\bigl(\prod_{1 \le k \le n,\, k \nmid n} k\bigr) + 1 = y^2$, $n \ge 1$ | $(4,2),\,(5,5)$ | [`KihelLuca9.eq9`](equation-9/KihelLuca9.lean) | [`equation-9/verification_lean.txt`](equation-9/verification_lean.txt) |
-| **Kihel–Luca (10)** (standalone) | $G(n,n) + 1 = y^2$, $n \ge 1$ | $(4,2),\,(5,5)$ | [`KihelLuca.equation10`](equation-10/lean-app/KihelLuca10.lean) | [`equation-10/verification_lean.txt`](equation-10/verification_lean.txt) |
+**Gauss factorials.** Let `G(n, d)` be the product of the integers from 1 to `n` that are coprime to `d`. For `n ≥ 1` and `d ∣ n`, **`G(n, d) + 1 = y²` has exactly seven solutions `(n, d, y)`.**
 
-### Specializations and corollaries
+```lean
+theorem KihelGauss.classification (n d y : ℕ) (hn : 0 < n) (hd : 0 < d) (hdn : d ∣ n) :
+    (∏ k ∈ Finset.Icc 1 n with k.Coprime d, k) + 1 = y ^ 2 ↔
+      (n = 4 ∧ d = 1 ∧ y = 5) ∨ (n = 4 ∧ d = 2 ∧ y = 2) ∨
+      (n = 4 ∧ d = 4 ∧ y = 2) ∨ (n = 5 ∧ d = 1 ∧ y = 11) ∨
+      (n = 5 ∧ d = 5 ∧ y = 5) ∨ (n = 6 ∧ d = 2 ∧ y = 4) ∨
+      (n = 7 ∧ d = 1 ∧ y = 71)
+```
 
-- From **`KihelGauss.classification`** (kernel-verified in [`KihelGauss.lean`](generalizations/gauss/KihelGauss.lean) and [`check-axioms.log`](generalizations/gauss/verification/check-axioms.log)):
-  - `KihelGauss.brocard` ($d = 1$): $n! + 1 = y^2 \iff (n,y) \in \{(4,5),(5,11),(7,71)\}$ (importing the pinned Brocard–Ramanujan proof).
-  - `KihelGauss.kihel_luca_10` ($d = n$): $G(n,n) + 1 = y^2 \iff (n,y) \in \{(4,2),(5,5)\}$.
-  - `KihelGauss.odd_double_factorial` ($d = 2$, $n$ even): $(n-1)!! + 1 = y^2 \iff (n,y) \in \{(4,2),(6,4)\}$.
-- From **`KihelDivisors.classification`** (specialization lemmas verified in [`KihelDivisorsCorollariesCore.lean`](generalizations/divisors/KihelDivisorsCorollariesCore.lean) / [`KihelDivisorsCorollariesCore.log`](generalizations/divisors/verification/KihelDivisorsCorollariesCore.log), instantiated in [`KihelDivisorsCorollaries.lean`](generalizations/divisors/KihelDivisorsCorollaries.lean)):
-  - `KihelDivisors.brocard` ($Q = 1$): $n! + 1 = y^2 \iff (n,y) \in \{(4,5),(5,11),(7,71)\}$.
-  - `KihelDivisors.kihel_luca_9` ($Q = T(n)$): $\bigl(\prod_{1 \le k \le n,\, k \nmid n} k\bigr) + 1 = y^2 \iff (n,y) \in \{(4,2),(5,5)\}$.
+## What they solve
 
-## What Lean checks
+| Equation | Special case | Solutions | Lean |
+| --- | --- | --- | --- |
+| Brocard–Ramanujan, `n! + 1 = y²` | `Q = 1` or `d = 1` | `n = 4, 5, 7` | [`KihelDivisors.brocard`](generalizations/divisors/KihelDivisorsCorollaries.lean#L8) · [`KihelGauss.brocard`](generalizations/gauss/KihelGauss.lean#L39) |
+| [Kihel–Luca (2008)](https://doi.org/10.5802/jtnb.631), equation (9): product of the `k ≤ n` that do not divide `n` | `Q = T(n)` | `n = 4, 5` | [`KihelDivisors.kihel_luca_9`](generalizations/divisors/KihelDivisorsCorollaries.lean#L14) |
+| [Kihel–Luca (2008)](https://doi.org/10.5802/jtnb.631), equation (10): product of the `k ≤ n` coprime to `n` | `d = n` | `n = 4, 5` | [`KihelGauss.kihel_luca_10`](generalizations/gauss/KihelGauss.lean#L43) |
+| Odd double factorials, `(2m−1)!! + 1 = y²` | `d = 2`, `n = 2m` | `3!!, 5!!` | [`KihelGauss.odd_double_factorial`](generalizations/gauss/KihelGauss.lean#L48) |
 
-Every proof is **unconditional** (no *abc* or Beal conjecture) and depends solely on the three standard axioms `[propext, Classical.choice, Quot.sound]`, with no `sorry`, no `native_decide`, and no extra axioms. All large finite checks use Lean kernel evaluation (`decide +kernel`).
+[Ulas (2012)](https://doi.org/10.1017/S0004972712000512) studied `x!! + A = y²`. [Mingze Gao](https://github.com/JonahGao786/even-double-factorial-brocard) solved the even case for `A = 1` in Lean. Together, the two results show that `x!! + 1` is a square exactly when `x` is 3, 4, 5 or 6.
 
-- **`generalizations/divisors/` (Factorial divisor quotients):**
-  - *Analytic cutoff ($n < 8000$):* Combines the weighted $q = 13/4$ spectral-height inequality with explicit Chebyshev bounds for $n \ge 40\,000$ and 800 kernel-checked `lcm` bit-length inequalities covering $8000 \le n < 40\,000$.
-  - *Finite verification ($1 \le n < 8000$):* Writing $U = T(n)/Q = r s^2$ with $r$ squarefree and $F(n) = n!/T(n)$, a single exact Farey-interval witness $a/b < c/d$ ($cb - ad = 1$, $b + d > \lfloor \sqrt{T(n)} \rfloor$, $a^2 \le F(n) r b^2$, $(F(n)r + 1)d^2 < c^2$) excludes an entire squarefree core $r$ for all $s$ simultaneously (`KihelFareyKernel.lean`). Across $1 \le n < 8000$, $49\,978$ core checks exclude $259\,727\,755$ pairs and direct square checks cover the remaining $70$ pairs ($n \le 10$ or $n = 12$).
-- **`generalizations/gauss/` (Gauss factorials):**
-  - Reduces $G(n, d) = G(n, \operatorname{rad}(d))$ to $r = \operatorname{rad}(d)$: even $r > 2$ is ruled out modulo $4$; $r = 1$ imports the pinned Brocard theorem.
-  - *Gap-2 branch ($r = 2$, odd double factorials):* Formalizes the gap-2 spectral-height specialization (`GaussGapTwo.lean`) and applies a balanced Chebyshev-type period-$360\,360$ factorial weight profile (`GaussProfile.lean`, 188 integer weights) yielding $n < 2.5 \times 10^8$ without external prime-counting constants; a modulo-$4096$ jump filter (period $2048$, $216$ accepted classes) reduces the finite check to $13\,183\,594$ candidates across $477$ kernel-checked shards.
-  - *Odd branch ($r \ge 3$ odd):* Uses Wilson/CRT congruences ($p \equiv \pm 1 \pmod 8$ for prime divisors of composite $r$ or prime $r$ with $n/r$ even), a period-$2520$ profile (`GaussOddProfile.lean`, 48 weights) tightening $r \ne 3$ to $188\,386$ kept pairs ($188\,385$ modular obstructions plus $(5,5)$), and a dedicated $245$-shard recurrence cover ($41$ early + $204$ subsequent) for $r = 3$ up to $n < 6 \times 10^6$.
-- **`equation-9/` and `equation-10/`:** Original standalone proofs of Kihel–Luca equations (9) and (10) (each covering $n < 10^6$ via modular nonsquareness certificates).
+## How the proofs work
 
-## Reproduce
+**Bounding `n`.** As in the [Brocard–Ramanujan proof](https://github.com/Tariolle/brocard-ramanujan#how-the-proof-works), a large solution splits the product into two close coprime factors, and OpenAI's spectral height inequality is applied to them in both orientations. Some primes may now be missing from the product, so the proofs use [Hotta's weighted estimates](https://hexagonmath.org/2612.02559v1), which still work when 3 does not divide it.
 
-All proofs target **Lean `v4.36.0`** (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`), **Mathlib `v4.36.0`** (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`), and the [pinned Brocard Palomar snapshot](https://github.com/Tariolle/brocard-ramanujan/tree/064826230832ae3fdbad50cc0b242df1a528839b). Detailed single-host replay instructions are provided in each directory's README:
+- *Divisor quotients.* The [weighted bound](generalizations/divisors/original-analytic/KihelDivisorsSpectral.lean#L35), Chebyshev estimates and 800 checked bounds on `lcm(1, …, i)` give [`n < 8,000`](generalizations/divisors/original-analytic/KihelLcmDispatch.lean#L2536).
+- *Gauss factorials.* Only the radical `r` of `d` matters. The case `r = 1` is Brocard–Ramanujan, and [even `r > 2` is impossible modulo 4](generalizations/gauss/GaussEven.lean#L69). For `r = 2` the two factors are odd and differ by 2, which needs a [gap-2 version of the bound](generalizations/gauss/GaussSpectral.lean#L15) and gives [`n < 250,000,000`](generalizations/gauss/GaussDoubleLarge.lean#L190). For odd `r ≥ 3`, [congruences](generalizations/gauss/GaussCore.lean#L157) extending Kihel and Luca's Theorem 6 limit the primes dividing `r`, and `n` is below [6,000,000 for `r = 3`](generalizations/gauss/GaussOddLarge.lean#L241) and [350,000 otherwise](generalizations/gauss/GaussOddTight.lean#L218).
 
-- **Divisor quotients:** see [`generalizations/divisors/README.md`](generalizations/divisors/README.md) (`replay_farey_parallel.py`, `stage_cutoff_core.py`, `moduleize_analytic_join.py`).
-- **Gauss factorials:** see [`generalizations/gauss/README.md`](generalizations/gauss/README.md) (`GAUSS_JOBS=2 bash replay_local.sh`). To preserve byte-for-byte parity with the Zenodo v2.0.0 manifest (`SHA256SUMS.txt`), `replay_local.sh` is left unmodified and asserts that `KIHEL_REPO` is checked out at input commit `927929b7a62949cc539679772aafe18cdd0842fc` (for `equation-10/lean-app/`).
-- **Standalone equations (9) and (10):**
-  ```sh
-  bash equation-9/replay9.sh /tmp/kihel-replay9 2
-  bash equation-10/replay10.sh
-  ```
+**Checking the remaining cases.** Lean's kernel checks every certificate, so the programs that generate them need not be trusted.
 
-### Integrity manifests
+- *Divisor quotients.* There are 259,727,825 pairs `(n, Q)` left. Write `T(n)/Q = r s²` with `r` squarefree. One [Farey interval](generalizations/divisors/KihelFareyKernel.lean#L43) excludes a value of `r` for every `s` at once, so 49,978 checks cover all but 70 pairs, which are [checked directly](generalizations/divisors/KihelFareySmall.lean).
+- *Gauss factorials.* As in the previous proof, a certificate gives a prime `p ≡ 3 (mod 4)` and a nonzero residue `a` with `G(n, d) + 1 ≡ −a² (mod p)`, which is impossible for a square. For `r = 2`, a filter modulo 4096 first reduces 125,000,000 indices to 13,183,594.
 
-- Checked-in archive manifests matching Zenodo v2.0.0 (`10.5281/zenodo.25448144`):
-  - `sha256sum -c generalizations/divisors/SHA256SUMS.txt` (883 files)
-  - `sha256sum -c generalizations/gauss/SHA256SUMS.txt` (80 files)
-- Generated raw certificate SHA-256 hashes (recreated locally during replay, not committed to Git):
-  ```text
-  equation-9  (certificate9.bin)            7bc51abc42ab766f62066090889ff3f1c40548082c1bfa47e07da293604eb727
-  equation-10 (certificate.bin)             542931eedbbbbeb7b804ea2b875085d6a8b788840674bf1bdc8f125de8c63671
-  gauss       (.build/double-certificate.bin) ac7f05d35968a320efc9fd2535df2f6f73f22f6896af7268ce7c54d464ba4c9f
-  gauss       (.build/odd-certificate.bin)    23c4b2cef33b6c35ad5dd0ddb776c96649847927e97cbeb101d49bb1f91ac50e
-  ```
+## Verification
+
+Both classifications and their corollaries use only Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry`, `native_decide` or extra hypotheses.
+
+| Verification | Lean | Details |
+| --- | --- | --- |
+| Divisor quotients, component replay | 4.36.0 | [Statement and axioms](generalizations/divisors/verification/CheckKihelFareyLiteral.log) · [All logs](generalizations/divisors/verification) |
+| Gauss factorials, component replay | 4.36.0 | [Statements and axioms](generalizations/gauss/verification/check-axioms.log) · [All logs](generalizations/gauss/verification) |
+| Gauss factorials, [Palomar Registry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000104) | 4.36.0 | [Self-contained package at `ef4c64b`](https://github.com/Tariolle/kihel-luca/tree/ef4c64bff8aa3d4ea9351d47e6cb2df40558b24f) |
+
+<details>
+<summary>Scope of the checks</summary>
+
+- The two replays were run component by component, not as one build on a single machine. The directory READMEs give the details.
+- The two divisor corollaries are proved in [`KihelDivisorsCorollariesCore.lean`](generalizations/divisors/KihelDivisorsCorollariesCore.lean) as consequences of the classification ([log](generalizations/divisors/verification/KihelDivisorsCorollariesCore.log)), then instantiated in [`KihelDivisorsCorollaries.lean`](generalizations/divisors/KihelDivisorsCorollaries.lean).
+- Palomar registered version 1 of the Gauss proof on 21 December 2026. It covers the classification, equation (10) and the odd double factorials.
+
+</details>
+
+## Reproducing the proofs
+
+The simplest way is to build the self-contained Lake packages. Each branch contains one classification, its generated certificates and all sources other than Mathlib. You need [Elan](https://github.com/leanprover/elan).
+
+```sh
+git clone --branch palomar/divisors --single-branch https://github.com/Tariolle/kihel-luca divisors
+cd divisors
+lake exe cache get
+lake build Challenge Solution
+```
+
+For the Gauss factorials, use the branch `palomar/gauss` instead. `Challenge.lean` states the theorems and `Solution.lean` proves them.
+
+<details>
+<summary>Replaying from the certificate generators</summary>
+
+The sources on `main` regenerate the certificates before checking them. They use Linux, [Lean 4.36.0](https://github.com/leanprover/lean4/commit/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), [Mathlib 4.36.0](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) and the [Brocard–Ramanujan package at `0648262`](https://github.com/Tariolle/brocard-ramanujan/tree/064826230832ae3fdbad50cc0b242df1a528839b).
+
+- **Divisor quotients:** follow [`generalizations/divisors/README.md`](generalizations/divisors/README.md).
+- **Gauss factorials:** follow [`generalizations/gauss/README.md`](generalizations/gauss/README.md). The script `replay_local.sh` expects the repository to be checked out at commit [`927929b`](https://github.com/Tariolle/kihel-luca/tree/927929b7a62949cc539679772aafe18cdd0842fc), with the Gauss directory copied into it.
+
+The directories also contain the SHA-256 manifests of the [Zenodo archive](https://doi.org/10.5281/zenodo.25448144). On Linux or macOS, check them from the repository root.
+
+```sh
+(cd generalizations/divisors && sha256sum -c SHA256SUMS.txt)
+(cd generalizations/gauss && sha256sum -c SHA256SUMS.txt)
+```
+
+</details>
+
+## Additional material
+
+[`equation-9/`](equation-9) and [`equation-10/`](equation-10) contain the earlier standalone proofs of Kihel and Luca's two equations, each with a finite check up to `n < 1,000,000` ([Zenodo](https://doi.org/10.5281/zenodo.25425632)). To replay them on Linux, run:
+
+```sh
+bash equation-9/replay9.sh /tmp/kihel-replay9 2
+bash equation-10/replay10.sh
+```
+
+## Citation
+
+```bibtex
+@misc{tariolle2026generalizations,
+  title  = {{Lean} Proofs of Two Generalizations of the {Brocard-Ramanujan} Conjecture},
+  author = {Florent Tariolle},
+  year   = {2026},
+  eprint = {2612.33466},
+  archivePrefix = {arXiv},
+  primaryClass = {math.NT},
+  url    = {https://arxiv.org/abs/2612.33466}
+}
+```
 
 ## License
 
-The original work in this repository is licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE.md](NOTICE.md) and [`generalizations/gauss/vendor-matveev-LICENSE.txt`](generalizations/gauss/vendor-matveev-LICENSE.txt) for third-party attributions and license terms.
+Released under [Apache 2.0](LICENSE). [NOTICE.md](NOTICE.md) lists the adapted sources, including OpenAI's Lean library and [Javier Cobos del Álamo's `lean-matveev-theorem`](https://github.com/jcobosmeta/lean-matveev-theorem).

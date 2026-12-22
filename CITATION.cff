@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this repository or refer to these proofs, please cite the arXiv preprint below."
+type: software
+title: "Lean Proofs of Two Generalizations of the Brocard-Ramanujan Conjecture"
+authors:
+  - family-names: Tariolle
+    given-names: Florent
+    orcid: "https://orcid.org/0009-0007-4877-3845"
+repository-code: "https://github.com/Tariolle/kihel-luca"
+url: "https://tariolle.com/"
+date-released: "2026-12-20"
+keywords:
+  - Brocard-Ramanujan problem
+  - Kihel-Luca equations
+  - Gauss factorials
+  - double factorials
+  - Lean 4
+  - formal verification
+  - number theory
+preferred-citation:
+  type: article
+  title: "Lean Proofs of Two Generalizations of the Brocard-Ramanujan Conjecture"
+  authors:
+    - family-names: Tariolle
+      given-names: Florent
+      orcid: "https://orcid.org/0009-0007-4877-3845"
+  journal: "arXiv preprint arXiv:2612.33466"
+  year: 2026
+  month: 12
+  date-released: "2026-12-20"
+  doi: "10.48550/arXiv.2612.33466"
+  url: "https://arxiv.org/abs/2612.33466"
+  identifiers:
+    - type: doi
+      value: "10.48550/arXiv.2612.33466"
+      description: "arXiv DOI"
+    - type: other
+      value: "arXiv:2612.33466"
+      description: "arXiv identifier (math.NT)"
