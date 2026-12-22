@@ -1,7 +1,7 @@
-# Lean Proofs of Two Generalizations of the Brocard–Ramanujan Conjecture
+<h1 align="center">Lean Proofs of Two Generalizations of the Brocard–Ramanujan Conjecture</h1>
 
 <p align="center">
-  <b>[ <a href="https://arxiv.org/abs/2612.33466">arXiv</a> | <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000104">Palomar</a> | <a href="https://doi.org/10.5281/zenodo.25448144">Zenodo</a> ]</b>
+  <b>[ <a href="https://arxiv.org/abs/2612.33466">arXiv</a> | <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000095">Palomar (divisors)</a> | <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000104">Palomar (Gauss)</a> ]</b>
 </p>
 
 `n! + 1` is a square exactly when `n` is 4, 5 or 7 ([previous paper](https://github.com/Tariolle/brocard-ramanujan)). This repository solves two families of equations obtained by removing factors from `n!`.
@@ -61,6 +61,7 @@ Both classifications and their corollaries use only Lean's three standard axioms
 | --- | --- | --- |
 | Divisor quotients, component replay | 4.36.0 | [Statement and axioms](generalizations/divisors/verification/CheckKihelFareyLiteral.log) · [All logs](generalizations/divisors/verification) |
 | Gauss factorials, component replay | 4.36.0 | [Statements and axioms](generalizations/gauss/verification/check-axioms.log) · [All logs](generalizations/gauss/verification) |
+| Divisor quotients, [Palomar Registry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000095) | 4.36.0 | [Self-contained package at `f53303c`](https://github.com/Tariolle/kihel-luca/tree/f53303c93811b0f275d7348f88dce07f2d40792a) |
 | Gauss factorials, [Palomar Registry](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000104) | 4.36.0 | [Self-contained package at `ef4c64b`](https://github.com/Tariolle/kihel-luca/tree/ef4c64bff8aa3d4ea9351d47e6cb2df40558b24f) |
 
 <details>
@@ -68,6 +69,7 @@ Both classifications and their corollaries use only Lean's three standard axioms
 
 - The two replays were run component by component, not as one build on a single machine. The directory READMEs give the details.
 - The two divisor corollaries are proved in [`KihelDivisorsCorollariesCore.lean`](generalizations/divisors/KihelDivisorsCorollariesCore.lean) as consequences of the classification ([log](generalizations/divisors/verification/KihelDivisorsCorollariesCore.log)), then instantiated in [`KihelDivisorsCorollaries.lean`](generalizations/divisors/KihelDivisorsCorollaries.lean).
+- Palomar registered version 1 of the divisor-quotient proof on 22 December 2026. It covers the classification and equation (9).
 - Palomar registered version 1 of the Gauss proof on 21 December 2026. It covers the classification, equation (10) and the odd double factorials.
 
 </details>
